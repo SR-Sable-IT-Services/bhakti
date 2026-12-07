@@ -1,0 +1,96 @@
+import 'package:bhakti/app/app.dart';
+import 'package:bhakti/features/daily/data/daily_providers.dart';
+import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:flutter/widgets.dart' show ValueKey;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
+import 'package:shared_preferences/shared_preferences.dart';
+
+const _bundle = DailyBundle(
+  date: '2026-12-07',
+  lang: 'mr',
+  rashi: Rashi.karka,
+  location: 'pune',
+  cards: [RashiPredictionCard(headline: 'शुभ दिवस', overall: 'ठीक')],
+);
+
+Future<ProviderContainer> pumpApp(
+  WidgetTester tester, {
+  Map<String, Object> prefs = const {},
+}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final sp = await SharedPreferences.getInstance();
+  final container = ProviderContainer(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(sp),
+      todayBundleProvider.overrideWith((_) async => _bundle),
+    ],
+  );
+  addTearDown(container.dispose);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(container: container, child: const BhaktiApp()),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
+
+void main() {
+  testWidgets('first run: onboarding with a manual rashi, then home', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    expect(find.text('स्वागत आहे'), findsOneWidget);
+
+    // Switch to English; the text changes immediately.
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pumpAndSettle();
+
+    // Next without a rashi shows an error and stays on the step.
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose your rashi to continue'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('rashi-karka')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('onboarding-next'))); // Start
+    await tester.pumpAndSettle();
+
+    final profile = container.read(profileProvider)!;
+    expect(profile.rashi, Rashi.karka);
+    expect(profile.lang, 'en');
+    expect(find.text('Your Day'), findsOneWidget); // home, in English
+  });
+
+  testWidgets(
+    'returning user lands on home; delete data returns to onboarding',
+    (tester) async {
+      await pumpApp(
+        tester,
+        prefs: {'profile': '{"lang":"mr","rashi":"karka"}'},
+      );
+      expect(find.text('आजचा दिवस'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.settings));
+      await tester.pumpAndSettle();
+      expect(find.text('सेटिंग्ज'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('delete-data')),
+        200,
+      );
+      await tester.tap(find.byKey(const ValueKey('delete-data')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('confirm-delete')));
+      await tester.pumpAndSettle();
+      expect(find.text('स्वागत आहे'), findsOneWidget);
+    },
+  );
+}

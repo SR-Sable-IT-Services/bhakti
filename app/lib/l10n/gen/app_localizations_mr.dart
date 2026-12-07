@@ -59,4 +59,154 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get retry => 'पुन्हा प्रयत्न करा';
+
+  @override
+  String get rashi_mesha => 'मेष';
+
+  @override
+  String get rashi_vrishabha => 'वृषभ';
+
+  @override
+  String get rashi_mithuna => 'मिथुन';
+
+  @override
+  String get rashi_karka => 'कर्क';
+
+  @override
+  String get rashi_simha => 'सिंह';
+
+  @override
+  String get rashi_kanya => 'कन्या';
+
+  @override
+  String get rashi_tula => 'तूळ';
+
+  @override
+  String get rashi_vrishchika => 'वृश्चिक';
+
+  @override
+  String get rashi_dhanu => 'धनु';
+
+  @override
+  String get rashi_makara => 'मकर';
+
+  @override
+  String get rashi_kumbha => 'कुंभ';
+
+  @override
+  String get rashi_meena => 'मीन';
+
+  @override
+  String get welcomeTitle => 'स्वागत आहे';
+
+  @override
+  String get chooseLanguage => 'भाषा निवडा';
+
+  @override
+  String get languageMarathi => 'मराठी';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get nameLabel => 'तुमचे नाव (ऐच्छिक)';
+
+  @override
+  String get next => 'पुढे';
+
+  @override
+  String get back => 'मागे';
+
+  @override
+  String get finish => 'सुरू करा';
+
+  @override
+  String get rashiStepTitle => 'तुमची रास';
+
+  @override
+  String get iKnowMyRashi => 'मला माझी रास माहीत आहे';
+
+  @override
+  String get findMyRashi => 'जन्मतपशीलावरून शोधा';
+
+  @override
+  String get birthDate => 'जन्मतारीख';
+
+  @override
+  String get birthTime => 'जन्मवेळ';
+
+  @override
+  String get pickDate => 'तारीख निवडा';
+
+  @override
+  String get pickTime => 'वेळ निवडा';
+
+  @override
+  String get dontKnowTime => 'जन्मवेळ माहीत नाही';
+
+  @override
+  String get findRashi => 'रास शोधा';
+
+  @override
+  String rashiResult(String rashi) {
+    return 'तुमची रास: $rashi';
+  }
+
+  @override
+  String rashiEither(String a, String b) {
+    return 'जन्मवेळेनुसार तुमची रास $a किंवा $b असू शकते. कृपया निवडा.';
+  }
+
+  @override
+  String get rashiBorderline =>
+      'जन्मवेळ राशीबदलाच्या जवळ आहे. कृपया तुमच्या कुंडलीतून खात्री करा.';
+
+  @override
+  String get rashiApprox =>
+      'अंदाजे गणना (भारतीय प्रमाणवेळ गृहीत). रास माहीत असल्यास ती थेट निवडा.';
+
+  @override
+  String get rashiRequired => 'पुढे जाण्यासाठी रास निवडा';
+
+  @override
+  String get notifyStepTitle => 'सकाळची सूचना';
+
+  @override
+  String get notifyTime => 'सूचनेची वेळ';
+
+  @override
+  String get voiceMessage => 'आवाजात सारांश ऐका';
+
+  @override
+  String get settingsTitle => 'सेटिंग्ज';
+
+  @override
+  String get settingsLanguage => 'भाषा';
+
+  @override
+  String get settingsRashi => 'रास';
+
+  @override
+  String get settingsName => 'नाव';
+
+  @override
+  String get deleteData => 'माझा डेटा हटवा';
+
+  @override
+  String get deleteConfirmTitle => 'सर्व डेटा हटवायचा?';
+
+  @override
+  String get deleteConfirmBody =>
+      'तुमची रास आणि सेटिंग्ज या फोनवरून हटवली जातील.';
+
+  @override
+  String get cancel => 'रद्द करा';
+
+  @override
+  String get save => 'जतन करा';
+
+  @override
+  String greeting(String name) {
+    return 'नमस्कार, $name';
+  }
 }

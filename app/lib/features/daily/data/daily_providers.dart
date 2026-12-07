@@ -3,6 +3,7 @@ import 'package:bhakti/features/daily/data/bundle_cache.dart';
 import 'package:bhakti/features/daily/data/daily_api.dart';
 import 'package:bhakti/features/daily/data/daily_repository.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,15 +47,17 @@ String formatDate(DateTime d) =>
     '${d.month.toString().padLeft(2, '0')}-'
     '${d.day.toString().padLeft(2, '0')}';
 
-/// Placeholder until onboarding (M2) stores the real profile.
-final bundleQueryProvider = Provider<BundleQuery>(
-  (ref) => BundleQuery(
+/// What to fetch today, from the saved profile (Marathi/Mesha/Pune if the
+/// profile is missing, which only happens transiently while resetting).
+final bundleQueryProvider = Provider<BundleQuery>((ref) {
+  final profile = ref.watch(profileProvider);
+  return BundleQuery(
     date: formatDate(ref.watch(clockProvider)()),
-    lang: 'mr',
-    rashi: Rashi.mesha,
-    location: 'pune',
-  ),
-);
+    lang: profile?.lang ?? 'mr',
+    rashi: profile?.rashi ?? Rashi.mesha,
+    location: profile?.location ?? 'pune',
+  );
+});
 
 final todayBundleProvider = FutureProvider<DailyBundle>(
   (ref) => ref

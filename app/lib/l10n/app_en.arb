@@ -57,5 +57,76 @@
         "type": "String"
       }
     }
+  },
+  "rashi_mesha": "Mesha (Aries)",
+  "rashi_vrishabha": "Vrishabha (Taurus)",
+  "rashi_mithuna": "Mithuna (Gemini)",
+  "rashi_karka": "Karka (Cancer)",
+  "rashi_simha": "Simha (Leo)",
+  "rashi_kanya": "Kanya (Virgo)",
+  "rashi_tula": "Tula (Libra)",
+  "rashi_vrishchika": "Vrishchika (Scorpio)",
+  "rashi_dhanu": "Dhanu (Sagittarius)",
+  "rashi_makara": "Makara (Capricorn)",
+  "rashi_kumbha": "Kumbha (Aquarius)",
+  "rashi_meena": "Meena (Pisces)",
+  "welcomeTitle": "Welcome",
+  "chooseLanguage": "Choose your language",
+  "languageMarathi": "मराठी",
+  "languageEnglish": "English",
+  "nameLabel": "Your name (optional)",
+  "next": "Next",
+  "back": "Back",
+  "finish": "Start",
+  "rashiStepTitle": "Your rashi",
+  "iKnowMyRashi": "I know my rashi",
+  "findMyRashi": "Find it from birth details",
+  "birthDate": "Birth date",
+  "birthTime": "Birth time",
+  "pickDate": "Choose date",
+  "pickTime": "Choose time",
+  "dontKnowTime": "I don't know the birth time",
+  "findRashi": "Find my rashi",
+  "rashiResult": "Your rashi: {rashi}",
+  "@rashiResult": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
+  "rashiEither": "Depending on birth time, your rashi could be {a} or {b}. Please choose.",
+  "@rashiEither": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "rashiBorderline": "Your birth time is close to a sign change. Please check against your kundali.",
+  "rashiApprox": "Approximate calculation (IST assumed). If you know your rashi, choose it directly.",
+  "rashiRequired": "Choose your rashi to continue",
+  "notifyStepTitle": "Morning update",
+  "notifyTime": "Notification time",
+  "voiceMessage": "Play a spoken summary",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsRashi": "Rashi",
+  "settingsName": "Name",
+  "deleteData": "Delete my data",
+  "deleteConfirmTitle": "Delete all your data?",
+  "deleteConfirmBody": "Your rashi and settings will be removed from this phone.",
+  "cancel": "Cancel",
+  "save": "Save",
+  "greeting": "Namaste, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

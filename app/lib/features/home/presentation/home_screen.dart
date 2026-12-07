@@ -2,6 +2,7 @@ import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -12,7 +13,16 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final bundle = ref.watch(todayBundleProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.homeTitle)),
+      appBar: AppBar(
+        title: Text(l10n.homeTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.settingsTitle,
+            icon: const Icon(Icons.settings),
+            onPressed: () => context.push('/settings'),
+          ),
+        ],
+      ),
       body: bundle.when(
         data: (b) => ListView(
           padding: const EdgeInsets.all(16),

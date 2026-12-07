@@ -172,6 +172,288 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'पुन्हा प्रयत्न करा'**
   String get retry;
+
+  /// No description provided for @rashi_mesha.
+  ///
+  /// In mr, this message translates to:
+  /// **'मेष'**
+  String get rashi_mesha;
+
+  /// No description provided for @rashi_vrishabha.
+  ///
+  /// In mr, this message translates to:
+  /// **'वृषभ'**
+  String get rashi_vrishabha;
+
+  /// No description provided for @rashi_mithuna.
+  ///
+  /// In mr, this message translates to:
+  /// **'मिथुन'**
+  String get rashi_mithuna;
+
+  /// No description provided for @rashi_karka.
+  ///
+  /// In mr, this message translates to:
+  /// **'कर्क'**
+  String get rashi_karka;
+
+  /// No description provided for @rashi_simha.
+  ///
+  /// In mr, this message translates to:
+  /// **'सिंह'**
+  String get rashi_simha;
+
+  /// No description provided for @rashi_kanya.
+  ///
+  /// In mr, this message translates to:
+  /// **'कन्या'**
+  String get rashi_kanya;
+
+  /// No description provided for @rashi_tula.
+  ///
+  /// In mr, this message translates to:
+  /// **'तूळ'**
+  String get rashi_tula;
+
+  /// No description provided for @rashi_vrishchika.
+  ///
+  /// In mr, this message translates to:
+  /// **'वृश्चिक'**
+  String get rashi_vrishchika;
+
+  /// No description provided for @rashi_dhanu.
+  ///
+  /// In mr, this message translates to:
+  /// **'धनु'**
+  String get rashi_dhanu;
+
+  /// No description provided for @rashi_makara.
+  ///
+  /// In mr, this message translates to:
+  /// **'मकर'**
+  String get rashi_makara;
+
+  /// No description provided for @rashi_kumbha.
+  ///
+  /// In mr, this message translates to:
+  /// **'कुंभ'**
+  String get rashi_kumbha;
+
+  /// No description provided for @rashi_meena.
+  ///
+  /// In mr, this message translates to:
+  /// **'मीन'**
+  String get rashi_meena;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'स्वागत आहे'**
+  String get welcomeTitle;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In mr, this message translates to:
+  /// **'भाषा निवडा'**
+  String get chooseLanguage;
+
+  /// No description provided for @languageMarathi.
+  ///
+  /// In mr, this message translates to:
+  /// **'मराठी'**
+  String get languageMarathi;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In mr, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुमचे नाव (ऐच्छिक)'**
+  String get nameLabel;
+
+  /// No description provided for @next.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढे'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In mr, this message translates to:
+  /// **'मागे'**
+  String get back;
+
+  /// No description provided for @finish.
+  ///
+  /// In mr, this message translates to:
+  /// **'सुरू करा'**
+  String get finish;
+
+  /// No description provided for @rashiStepTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुमची रास'**
+  String get rashiStepTitle;
+
+  /// No description provided for @iKnowMyRashi.
+  ///
+  /// In mr, this message translates to:
+  /// **'मला माझी रास माहीत आहे'**
+  String get iKnowMyRashi;
+
+  /// No description provided for @findMyRashi.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्मतपशीलावरून शोधा'**
+  String get findMyRashi;
+
+  /// No description provided for @birthDate.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्मतारीख'**
+  String get birthDate;
+
+  /// No description provided for @birthTime.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्मवेळ'**
+  String get birthTime;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In mr, this message translates to:
+  /// **'तारीख निवडा'**
+  String get pickDate;
+
+  /// No description provided for @pickTime.
+  ///
+  /// In mr, this message translates to:
+  /// **'वेळ निवडा'**
+  String get pickTime;
+
+  /// No description provided for @dontKnowTime.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्मवेळ माहीत नाही'**
+  String get dontKnowTime;
+
+  /// No description provided for @findRashi.
+  ///
+  /// In mr, this message translates to:
+  /// **'रास शोधा'**
+  String get findRashi;
+
+  /// No description provided for @rashiResult.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुमची रास: {rashi}'**
+  String rashiResult(String rashi);
+
+  /// No description provided for @rashiEither.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्मवेळेनुसार तुमची रास {a} किंवा {b} असू शकते. कृपया निवडा.'**
+  String rashiEither(String a, String b);
+
+  /// No description provided for @rashiBorderline.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्मवेळ राशीबदलाच्या जवळ आहे. कृपया तुमच्या कुंडलीतून खात्री करा.'**
+  String get rashiBorderline;
+
+  /// No description provided for @rashiApprox.
+  ///
+  /// In mr, this message translates to:
+  /// **'अंदाजे गणना (भारतीय प्रमाणवेळ गृहीत). रास माहीत असल्यास ती थेट निवडा.'**
+  String get rashiApprox;
+
+  /// No description provided for @rashiRequired.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढे जाण्यासाठी रास निवडा'**
+  String get rashiRequired;
+
+  /// No description provided for @notifyStepTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सकाळची सूचना'**
+  String get notifyStepTitle;
+
+  /// No description provided for @notifyTime.
+  ///
+  /// In mr, this message translates to:
+  /// **'सूचनेची वेळ'**
+  String get notifyTime;
+
+  /// No description provided for @voiceMessage.
+  ///
+  /// In mr, this message translates to:
+  /// **'आवाजात सारांश ऐका'**
+  String get voiceMessage;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सेटिंग्ज'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In mr, this message translates to:
+  /// **'भाषा'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsRashi.
+  ///
+  /// In mr, this message translates to:
+  /// **'रास'**
+  String get settingsRashi;
+
+  /// No description provided for @settingsName.
+  ///
+  /// In mr, this message translates to:
+  /// **'नाव'**
+  String get settingsName;
+
+  /// No description provided for @deleteData.
+  ///
+  /// In mr, this message translates to:
+  /// **'माझा डेटा हटवा'**
+  String get deleteData;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सर्व डेटा हटवायचा?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुमची रास आणि सेटिंग्ज या फोनवरून हटवली जातील.'**
+  String get deleteConfirmBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In mr, this message translates to:
+  /// **'रद्द करा'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In mr, this message translates to:
+  /// **'जतन करा'**
+  String get save;
+
+  /// No description provided for @greeting.
+  ///
+  /// In mr, this message translates to:
+  /// **'नमस्कार, {name}'**
+  String greeting(String name);
 }
 
 class _AppLocalizationsDelegate

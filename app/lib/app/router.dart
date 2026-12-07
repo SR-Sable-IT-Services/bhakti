@@ -1,6 +1,33 @@
 import 'package:bhakti/features/home/presentation/home_screen.dart';
+import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/settings/presentation/settings_screen.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-GoRouter buildRouter() => GoRouter(
-  routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
-);
+/// One router for the app's lifetime; it re-evaluates redirects whenever the
+/// profile appears (onboarding finished) or disappears (data deleted).
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref
+    ..listen(profileProvider, (_, _) => refresh.value++)
+    ..onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final onboarded = ref.read(profileProvider) != null;
+      final atOnboarding = state.matchedLocation == '/onboarding';
+      if (!onboarded) return atOnboarding ? null : '/onboarding';
+      return atOnboarding ? '/' : null;
+    },
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

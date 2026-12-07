@@ -32,4 +32,5 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
+M2: onboarding (language, rashi by choice or computed from birth details, notification time), profile storage, settings, delete-my-data.
 Not yet done: iOS schemes/flavors (needs Xcode on macOS), release/CD pipelines (M7), backend.

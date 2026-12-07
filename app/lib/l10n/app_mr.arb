@@ -57,5 +57,76 @@
         "type": "String"
       }
     }
+  },
+  "rashi_mesha": "मेष",
+  "rashi_vrishabha": "वृषभ",
+  "rashi_mithuna": "मिथुन",
+  "rashi_karka": "कर्क",
+  "rashi_simha": "सिंह",
+  "rashi_kanya": "कन्या",
+  "rashi_tula": "तूळ",
+  "rashi_vrishchika": "वृश्चिक",
+  "rashi_dhanu": "धनु",
+  "rashi_makara": "मकर",
+  "rashi_kumbha": "कुंभ",
+  "rashi_meena": "मीन",
+  "welcomeTitle": "स्वागत आहे",
+  "chooseLanguage": "भाषा निवडा",
+  "languageMarathi": "मराठी",
+  "languageEnglish": "English",
+  "nameLabel": "तुमचे नाव (ऐच्छिक)",
+  "next": "पुढे",
+  "back": "मागे",
+  "finish": "सुरू करा",
+  "rashiStepTitle": "तुमची रास",
+  "iKnowMyRashi": "मला माझी रास माहीत आहे",
+  "findMyRashi": "जन्मतपशीलावरून शोधा",
+  "birthDate": "जन्मतारीख",
+  "birthTime": "जन्मवेळ",
+  "pickDate": "तारीख निवडा",
+  "pickTime": "वेळ निवडा",
+  "dontKnowTime": "जन्मवेळ माहीत नाही",
+  "findRashi": "रास शोधा",
+  "rashiResult": "तुमची रास: {rashi}",
+  "@rashiResult": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
+  "rashiEither": "जन्मवेळेनुसार तुमची रास {a} किंवा {b} असू शकते. कृपया निवडा.",
+  "@rashiEither": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "rashiBorderline": "जन्मवेळ राशीबदलाच्या जवळ आहे. कृपया तुमच्या कुंडलीतून खात्री करा.",
+  "rashiApprox": "अंदाजे गणना (भारतीय प्रमाणवेळ गृहीत). रास माहीत असल्यास ती थेट निवडा.",
+  "rashiRequired": "पुढे जाण्यासाठी रास निवडा",
+  "notifyStepTitle": "सकाळची सूचना",
+  "notifyTime": "सूचनेची वेळ",
+  "voiceMessage": "आवाजात सारांश ऐका",
+  "settingsTitle": "सेटिंग्ज",
+  "settingsLanguage": "भाषा",
+  "settingsRashi": "रास",
+  "settingsName": "नाव",
+  "deleteData": "माझा डेटा हटवा",
+  "deleteConfirmTitle": "सर्व डेटा हटवायचा?",
+  "deleteConfirmBody": "तुमची रास आणि सेटिंग्ज या फोनवरून हटवली जातील.",
+  "cancel": "रद्द करा",
+  "save": "जतन करा",
+  "greeting": "नमस्कार, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

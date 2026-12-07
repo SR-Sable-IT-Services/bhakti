@@ -4,9 +4,18 @@ import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<SharedPreferences> onboardedPrefs() {
+  SharedPreferences.setMockInitialValues({
+    'profile': '{"lang":"mr","rashi":"mesha"}',
+  });
+  return SharedPreferences.getInstance();
+}
 
 void main() {
   testWidgets('home shows today cards in Marathi', (tester) async {
+    final prefs = await onboardedPrefs();
     const bundle = DailyBundle(
       date: '2026-12-07',
       lang: 'mr',
@@ -16,7 +25,10 @@ void main() {
     );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [todayBundleProvider.overrideWith((_) async => bundle)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          todayBundleProvider.overrideWith((_) async => bundle),
+        ],
         child: const BhaktiApp(),
       ),
     );
@@ -26,9 +38,11 @@ void main() {
   });
 
   testWidgets('home shows retry on error', (tester) async {
+    final prefs = await onboardedPrefs();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
           todayBundleProvider.overrideWith((_) async => throw Exception('x')),
         ],
         child: const BhaktiApp(),

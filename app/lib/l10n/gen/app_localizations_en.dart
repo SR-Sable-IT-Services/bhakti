@@ -60,4 +60,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get rashi_mesha => 'Mesha (Aries)';
+
+  @override
+  String get rashi_vrishabha => 'Vrishabha (Taurus)';
+
+  @override
+  String get rashi_mithuna => 'Mithuna (Gemini)';
+
+  @override
+  String get rashi_karka => 'Karka (Cancer)';
+
+  @override
+  String get rashi_simha => 'Simha (Leo)';
+
+  @override
+  String get rashi_kanya => 'Kanya (Virgo)';
+
+  @override
+  String get rashi_tula => 'Tula (Libra)';
+
+  @override
+  String get rashi_vrishchika => 'Vrishchika (Scorpio)';
+
+  @override
+  String get rashi_dhanu => 'Dhanu (Sagittarius)';
+
+  @override
+  String get rashi_makara => 'Makara (Capricorn)';
+
+  @override
+  String get rashi_kumbha => 'Kumbha (Aquarius)';
+
+  @override
+  String get rashi_meena => 'Meena (Pisces)';
+
+  @override
+  String get welcomeTitle => 'Welcome';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get languageMarathi => 'मराठी';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get nameLabel => 'Your name (optional)';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get finish => 'Start';
+
+  @override
+  String get rashiStepTitle => 'Your rashi';
+
+  @override
+  String get iKnowMyRashi => 'I know my rashi';
+
+  @override
+  String get findMyRashi => 'Find it from birth details';
+
+  @override
+  String get birthDate => 'Birth date';
+
+  @override
+  String get birthTime => 'Birth time';
+
+  @override
+  String get pickDate => 'Choose date';
+
+  @override
+  String get pickTime => 'Choose time';
+
+  @override
+  String get dontKnowTime => 'I don\'t know the birth time';
+
+  @override
+  String get findRashi => 'Find my rashi';
+
+  @override
+  String rashiResult(String rashi) {
+    return 'Your rashi: $rashi';
+  }
+
+  @override
+  String rashiEither(String a, String b) {
+    return 'Depending on birth time, your rashi could be $a or $b. Please choose.';
+  }
+
+  @override
+  String get rashiBorderline =>
+      'Your birth time is close to a sign change. Please check against your kundali.';
+
+  @override
+  String get rashiApprox =>
+      'Approximate calculation (IST assumed). If you know your rashi, choose it directly.';
+
+  @override
+  String get rashiRequired => 'Choose your rashi to continue';
+
+  @override
+  String get notifyStepTitle => 'Morning update';
+
+  @override
+  String get notifyTime => 'Notification time';
+
+  @override
+  String get voiceMessage => 'Play a spoken summary';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsRashi => 'Rashi';
+
+  @override
+  String get settingsName => 'Name';
+
+  @override
+  String get deleteData => 'Delete my data';
+
+  @override
+  String get deleteConfirmTitle => 'Delete all your data?';
+
+  @override
+  String get deleteConfirmBody =>
+      'Your rashi and settings will be removed from this phone.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String greeting(String name) {
+    return 'Namaste, $name';
+  }
 }

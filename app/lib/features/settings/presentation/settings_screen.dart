@@ -1,0 +1,108 @@
+import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
+import 'package:bhakti/features/rashi/presentation/rashi_picker.dart';
+import 'package:bhakti/l10n/gen/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final profile = ref.watch(profileProvider);
+    final controller = ref.read(profileProvider.notifier);
+    if (profile == null) return const SizedBox.shrink();
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l10n.settingsLanguage),
+          const SizedBox(height: 8),
+          SegmentedButton<String>(
+            segments: [
+              ButtonSegment(value: 'mr', label: Text(l10n.languageMarathi)),
+              ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+            ],
+            selected: {profile.lang},
+            onSelectionChanged: (s) =>
+                controller.save(profile.copyWith(lang: s.first)),
+          ),
+          const SizedBox(height: 24),
+          Text('${l10n.settingsRashi}: ${l10n.rashiName(profile.rashi)}'),
+          const SizedBox(height: 8),
+          RashiPicker(
+            selected: profile.rashi,
+            onChanged: (r) => controller.save(profile.copyWith(rashi: r)),
+          ),
+          const SizedBox(height: 16),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.notifyTime),
+            trailing: Text(formatMinutes(context, profile.notifyMinutes)),
+            onTap: () async {
+              final t = await showTimePicker(
+                context: context,
+                initialTime: TimeOfDay(
+                  hour: profile.notifyMinutes ~/ 60,
+                  minute: profile.notifyMinutes % 60,
+                ),
+              );
+              if (t != null) {
+                await controller.save(
+                  profile.copyWith(notifyMinutes: t.hour * 60 + t.minute),
+                );
+              }
+            },
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.voiceMessage),
+            value: profile.voiceEnabled,
+            onChanged: (v) =>
+                controller.save(profile.copyWith(voiceEnabled: v)),
+          ),
+          const Divider(height: 32),
+          OutlinedButton(
+            key: const ValueKey('delete-data'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            onPressed: () => _confirmDelete(context, controller.deleteAll),
+            child: Text(l10n.deleteData),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    Future<void> Function() onConfirm,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.deleteConfirmTitle),
+        content: Text(l10n.deleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const ValueKey('confirm-delete'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.deleteData),
+          ),
+        ],
+      ),
+    );
+    if (ok ?? false) await onConfirm();
+  }
+}
