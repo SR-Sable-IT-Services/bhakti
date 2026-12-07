@@ -360,4 +360,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String notifTitleSpecial(String special, String tithi) {
     return '$special · $tithi';
   }
+
+  @override
+  String get telemetryConsentTitle => 'अ‍ॅप सुधारण्यासाठी मदत करा';
+
+  @override
+  String get telemetryConsentBody =>
+      'क्रॅश अहवाल आणि अनामिक वापराची माहिती पाठवा. तुमचे नाव, जन्मतपशील, रास किंवा शहर कधीही पाठवले जात नाही. केव्हाही बंद करता येते.';
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The only analytics events the app may send. Adding one is a deliberate,
 /// reviewable change; parameters are limited to non-personal values.
@@ -15,6 +14,9 @@ enum AppEvent {
 abstract class Telemetry {
   void recordError(Object error, StackTrace? stack, {bool fatal = false});
   void logEvent(AppEvent event, {Map<String, String> params = const {}});
+
+  /// Turns collection on or off at the SDK level (consent changes).
+  Future<void> setCollectionEnabled({required bool enabled});
 }
 
 /// Used when no backend is configured (tests, local runs).
@@ -26,6 +28,9 @@ class NoopTelemetry implements Telemetry {
 
   @override
   void logEvent(AppEvent event, {Map<String, String> params = const {}}) {}
+
+  @override
+  Future<void> setCollectionEnabled({required bool enabled}) async {}
 }
 
 /// Prints to the debug console. The default until a Firebase project is
@@ -40,9 +45,10 @@ class DebugTelemetry implements Telemetry {
   @override
   void logEvent(AppEvent event, {Map<String, String> params = const {}}) =>
       debugPrint('[telemetry] event ${event.name} $params');
-}
 
-final telemetryProvider = Provider<Telemetry>((_) => const DebugTelemetry());
+  @override
+  Future<void> setCollectionEnabled({required bool enabled}) async {}
+}
 
 /// Routes uncaught Flutter and platform errors to [telemetry].
 void installErrorHandlers(Telemetry telemetry) {
@@ -54,4 +60,27 @@ void installErrorHandlers(Telemetry telemetry) {
     telemetry.recordError(error, stack, fatal: true);
     return true;
   };
+}
+
+/// Sends nothing unless the user has opted in. Wraps the real backend so no
+/// call site can forget to check consent.
+class ConsentGatedTelemetry implements Telemetry {
+  ConsentGatedTelemetry(this.inner, {required this.isEnabled});
+
+  final Telemetry inner;
+  final bool Function() isEnabled;
+
+  @override
+  void recordError(Object error, StackTrace? stack, {bool fatal = false}) {
+    if (isEnabled()) inner.recordError(error, stack, fatal: fatal);
+  }
+
+  @override
+  void logEvent(AppEvent event, {Map<String, String> params = const {}}) {
+    if (isEnabled()) inner.logEvent(event, params: params);
+  }
+
+  @override
+  Future<void> setCollectionEnabled({required bool enabled}) =>
+      inner.setCollectionEnabled(enabled: enabled);
 }

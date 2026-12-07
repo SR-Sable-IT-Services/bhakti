@@ -1,4 +1,5 @@
 import 'package:app_settings/app_settings.dart';
+import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/ui/choice_row.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
@@ -75,6 +76,15 @@ class SettingsScreen extends ConsumerWidget {
             value: profile.voiceEnabled,
             onChanged: (v) =>
                 controller.save(profile.copyWith(voiceEnabled: v)),
+          ),
+          SwitchListTile(
+            key: const ValueKey('telemetry-consent'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.telemetryConsentTitle),
+            subtitle: Text(l10n.telemetryConsentBody),
+            value: ref.watch(telemetryConsentProvider),
+            onChanged: (v) =>
+                ref.read(telemetryConsentProvider.notifier).set(enabled: v),
           ),
           const _NotificationHelp(),
           const Divider(height: 32),

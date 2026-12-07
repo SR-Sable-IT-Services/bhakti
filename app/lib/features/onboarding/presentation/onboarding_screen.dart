@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/core/ui/choice_row.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
@@ -39,6 +40,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   RashiGuess? _guess;
   int _notifyMinutes = UserProfile.defaultNotifyMinutes;
   bool _voice = true;
+  bool _telemetry = false;
   String _city = defaultCityKey;
   bool _showRashiError = false;
 
@@ -101,6 +103,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     } on Object {
       // Can be turned on later in Settings.
     }
+    await ref.read(telemetryConsentProvider.notifier).set(enabled: _telemetry);
     await ref
         .read(profileProvider.notifier)
         .save(
@@ -330,6 +333,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         title: Text(l10n.voiceMessage),
         value: _voice,
         onChanged: (v) => setState(() => _voice = v),
+      ),
+      SwitchListTile(
+        key: const ValueKey('telemetry-consent'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(l10n.telemetryConsentTitle),
+        subtitle: Text(l10n.telemetryConsentBody),
+        value: _telemetry,
+        onChanged: (v) => setState(() => _telemetry = v),
       ),
     ],
   );

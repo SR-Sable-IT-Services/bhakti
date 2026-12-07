@@ -361,4 +361,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifTitleSpecial(String special, String tithi) {
     return '$special · $tithi';
   }
+
+  @override
+  String get telemetryConsentTitle => 'Help improve the app';
+
+  @override
+  String get telemetryConsentBody =>
+      'Send crash reports and anonymous usage counts. Your name, birth details, rashi and city are never sent. You can turn this off any time.';
 }

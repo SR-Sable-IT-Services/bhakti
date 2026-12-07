@@ -676,6 +676,18 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'{special} · {tithi}'**
   String notifTitleSpecial(String special, String tithi);
+
+  /// No description provided for @telemetryConsentTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'अ‍ॅप सुधारण्यासाठी मदत करा'**
+  String get telemetryConsentTitle;
+
+  /// No description provided for @telemetryConsentBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'क्रॅश अहवाल आणि अनामिक वापराची माहिती पाठवा. तुमचे नाव, जन्मतपशील, रास किंवा शहर कधीही पाठवले जात नाही. केव्हाही बंद करता येते.'**
+  String get telemetryConsentBody;
 }
 
 class _AppLocalizationsDelegate

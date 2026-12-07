@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bhakti/app/router.dart';
+import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';

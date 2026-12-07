@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';

@@ -1,3 +1,4 @@
+import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/profile/data/profile_repository.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
@@ -23,6 +24,7 @@ class ProfileController extends Notifier<UserProfile?> {
 
   Future<void> deleteAll() async {
     await ref.read(profileRepositoryProvider).deleteAll();
+    await ref.read(telemetryConsentProvider.notifier).set(enabled: false);
     state = null;
   }
 }
