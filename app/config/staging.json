@@ -1,6 +1,6 @@
 {
   "FLAVOR": "staging",
-  "API_BASE_URL": "https://api-staging.example.invalid",
+  "API_BASE_URL": "https://products.quantum-stack.com",
   "FIREBASE_API_KEY": "",
   "FIREBASE_APP_ID": "",
   "FIREBASE_PROJECT_ID": "",
