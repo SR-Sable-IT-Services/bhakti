@@ -77,6 +77,13 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## Status (M28)
+`GET /admin/api/status?days=7` and the **Status** tab of `/admin` show what needs attention: forecasts
+and Dinvishesh waiting for review, how many of the 12 rashis are approved for each of the next days
+and weeks (days where users would see no forecast are flagged), the draft provider, whether server
+voice is on, and when the drafting and ingest jobs last ran and how they went. Job history is in
+memory and resets on restart; "today" is the date in India.
+
 ## API conformance (M27)
 `python3 scripts/check_openapi.py http://localhost:8787` (needs `pyyaml`, `jsonschema`) validates
 responses against `docs/api/openapi.yaml`; see the root README. Run it after changing any response.

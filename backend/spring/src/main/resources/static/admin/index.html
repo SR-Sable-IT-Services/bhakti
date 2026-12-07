@@ -27,11 +27,17 @@
     <span id="status" class="muted"></span>
   </div>
   <div class="row">
+    <button data-tab="status">Status</button>
     <button data-tab="forecasts">Forecasts</button>
     <button data-tab="dinvishesh">Dinvishesh</button>
     <button data-tab="backup">Backup</button>
   </div>
 </fieldset>
+
+<section id="status-tab" hidden>
+  <div class="row"><button id="stload">Refresh status</button></div>
+  <div id="statusbox"></div>
+</section>
 
 <section id="forecasts">
   <div class="row">
@@ -144,6 +150,26 @@ $('draft').onclick = async () => {
     say(`drafted: ${r.created} new, ${r.skipped} already there` + (r.failed.length ? `; ${r.failed.length} failed: ${r.failed.join(' | ')}` : ''), r.failed.length > 0);
   } catch (e) { say(e.message, true); }
 };
+$('stload').onclick = async () => {
+  try {
+    const s = await api('/status?days=7');
+    const box = $('statusbox'); box.replaceChildren();
+    const line = (text, cls) => box.append(el('div', { className: cls || '', textContent: text }));
+    line(`Forecasts: ${s.forecasts.draft} to review, ${s.forecasts.approved} approved, ${s.forecasts.rejected} rejected`);
+    line(`Dinvishesh: ${s.dinvishesh.pending} to review, ${s.dinvishesh.approved} approved`);
+    line(`Draft source: ${s.provider}; server voice: ${s.voiceEnabled ? 'on' : 'off'}`, 'muted');
+    box.append(el('h3', { textContent: 'Approved forecasts, next 7 days' }));
+    for (const c of s.coverage) {
+      const full = c.approved === c.of;
+      line(`${c.period} ${c.key}: ${c.approved}/${c.of} rashis approved${full ? '' : ' (users see no forecast for the rest)'}`, full ? '' : 'err');
+    }
+    box.append(el('h3', { textContent: 'Background jobs (since last restart)' }));
+    const jobs = Object.entries(s.jobs);
+    if (!jobs.length) line('none has run yet', 'muted');
+    for (const [name, j] of jobs) line(`${name}: ${j.at} · ${j.summary}`, j.ok ? '' : 'err');
+    say('');
+  } catch (e) { say(e.message, true); }
+};
 $('import').onclick = async () => {
   try {
     const r = await api('/dinvishesh/import', 'POST', { monthDay: $('impday').value.trim(), source: $('impsrc').value });
@@ -186,6 +212,8 @@ $('dvload').onclick = async () => {
   } catch (e) { say(e.message, true); }
 };
 document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => {
+  $('status-tab').hidden = b.dataset.tab !== 'status';
+  if (b.dataset.tab === 'status') $('stload').click();
   $('forecasts').hidden = b.dataset.tab !== 'forecasts';
   $('dinvishesh').hidden = b.dataset.tab !== 'dinvishesh';
   $('backup').hidden = b.dataset.tab !== 'backup';

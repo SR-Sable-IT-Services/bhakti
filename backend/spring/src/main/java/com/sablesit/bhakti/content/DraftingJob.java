@@ -19,12 +19,14 @@ import org.springframework.stereotype.Component;
 public class DraftingJob {
     private static final Logger LOG = LoggerFactory.getLogger(DraftingJob.class);
     private final ForecastService forecasts;
+    private final JobStatus status;
     private final int days;
     private final int weeks;
 
-    public DraftingJob(ForecastService forecasts, @Value("${bhakti.content.drafting.days:7}") int days,
+    public DraftingJob(ForecastService forecasts, JobStatus status, @Value("${bhakti.content.drafting.days:7}") int days,
                        @Value("${bhakti.content.drafting.weeks:2}") int weeks) {
         this.forecasts = forecasts;
+        this.status = status;
         this.days = days;
         this.weeks = weeks;
     }
@@ -50,5 +52,6 @@ public class DraftingJob {
             failed += r.failed().size();
         }
         LOG.info("drafting: {} new drafts, {} failed", created, failed);
+        status.record("drafting", created + " new drafts, " + failed + " failed", failed == 0);
     }
 }

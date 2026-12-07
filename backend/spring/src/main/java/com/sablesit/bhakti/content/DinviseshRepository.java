@@ -7,4 +7,5 @@ public interface DinviseshRepository extends JpaRepository<DinviseshItem, String
     List<DinviseshItem> findByMonthDayAndStatus(String monthDay, String status);
 
     List<DinviseshItem> findByStatusOrderByMonthDayAscKindAsc(String status);
+    long countByStatus(String status);
 }

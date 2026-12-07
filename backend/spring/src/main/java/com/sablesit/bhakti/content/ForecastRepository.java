@@ -10,4 +10,7 @@ public interface ForecastRepository extends JpaRepository<ForecastEntry, Long> {
     List<ForecastEntry> findByPeriodAndPeriodKey(String period, String periodKey);
 
     List<ForecastEntry> findByStatusOrderByPeriodKeyAscRashiAsc(String status);
+    long countByStatus(String status);
+
+    List<ForecastEntry> findByPeriodAndPeriodKeyInAndStatus(String period, java.util.Collection<String> keys, String status);
 }

@@ -28,10 +28,13 @@ public class AdminController {
 
     private final DinviseshImporter importer;
     private final BackupService backup;
+    private final StatusService statusService;
     private final com.sablesit.bhakti.voice.VoiceService voice;
 
     public AdminController(ForecastService forecasts, DinviseshService dinvishesh, DinviseshImporter importer,
-                           BackupService backup, com.sablesit.bhakti.voice.VoiceService voice) {
+                           BackupService backup, com.sablesit.bhakti.voice.VoiceService voice,
+                           StatusService statusService) {
+        this.statusService = statusService;
         this.voice = voice;
         this.importer = importer;
         this.backup = backup;
@@ -102,6 +105,13 @@ public class AdminController {
         boolean force = body.path("force").asBoolean(false);
         var r = ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
         return Map.of("created", r.created(), "skipped", r.skipped(), "failed", r.failed());
+    }
+
+    /** Queues, upcoming coverage gaps, provider and job health. */
+    @GetMapping("/status")
+    public Map<String, Object> status(@RequestParam(defaultValue = "7") int days) {
+        if (days < 1 || days > 14) throw new IllegalArgumentException("days must be 1..14");
+        return statusService.status(days);
     }
 
     // ---- voice -------------------------------------------------------------------
