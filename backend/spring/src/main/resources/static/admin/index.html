@@ -29,6 +29,7 @@
   <div class="row">
     <button data-tab="forecasts">Forecasts</button>
     <button data-tab="dinvishesh">Dinvishesh</button>
+    <button data-tab="backup">Backup</button>
   </div>
 </fieldset>
 
@@ -44,8 +45,23 @@
 </section>
 
 <section id="dinvishesh" hidden>
-  <div class="row"><button id="dvload">Load pending items</button></div>
+  <div class="row">
+    <label>Day (MM-DD) <input id="impday" size="6" placeholder="12-08" pattern="\d\d-\d\d"></label>
+    <label>Source <select id="impsrc"><option value="both">both</option><option value="mr">Marathi Wikipedia</option><option value="en">English Wikipedia</option></select></label>
+    <button id="import">Import candidates</button>
+    <button id="dvload">Load pending items</button>
+  </div>
   <div id="items"></div>
+</section>
+
+<section id="backup" hidden>
+  <p class="muted">Export saves all forecasts and Dinvishesh items with their review history. Restore skips rows that already exist unless you tick overwrite.</p>
+  <div class="row"><button id="export">Download backup</button></div>
+  <div class="row">
+    <label>Backup file <input id="bfile" type="file" accept="application/json,.json"></label>
+    <label><input id="boverwrite" type="checkbox"> overwrite existing</label>
+    <button id="restore">Restore</button>
+  </div>
 </section>
 
 <script>
@@ -116,7 +132,7 @@ function render(entries) {
 }
 
 $('load').onclick = async () => {
-  try { render((await api(`/entries?period=${$('period').value}&key=${$('key').value}`)).entries); say(''); } catch (e) { say(e.message, true); }
+  try { render((await api(`/entries?period=${$('period').value}&key=${$('key').value}`)).entries); } catch (e) { say(e.message, true); }
 };
 $('pending').onclick = async () => {
   try { render((await api('/entries/pending')).entries); say(''); } catch (e) { say(e.message, true); }
@@ -124,7 +140,33 @@ $('pending').onclick = async () => {
 $('draft').onclick = async () => {
   try {
     const r = await api('/draft', 'POST', { period: $('period').value, key: $('key').value });
-    say(`drafted: ${r.created} new, ${r.skipped} already there`); $('load').click();
+    await $('load').onclick();
+    say(`drafted: ${r.created} new, ${r.skipped} already there` + (r.failed.length ? `; ${r.failed.length} failed: ${r.failed.join(' | ')}` : ''), r.failed.length > 0);
+  } catch (e) { say(e.message, true); }
+};
+$('import').onclick = async () => {
+  try {
+    const r = await api('/dinvishesh/import', 'POST', { monthDay: $('impday').value.trim(), source: $('impsrc').value });
+    await $('dvload').onclick();
+    say(r.results.map((x) => `${x.source}: ${x.added} new of ${x.candidates}` + (x.found ? '' : ' (page not found)')).join('; '));
+  } catch (e) { say(e.message, true); }
+};
+$('export').onclick = async () => {
+  try {
+    const data = await api('/export');
+    const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' })),
+      download: `bhakti-review-${new Date().toISOString().slice(0, 10)}.json` });
+    a.click(); URL.revokeObjectURL(a.href);
+    say(`exported ${data.forecasts.length} forecasts, ${data.dinvishesh.length} items`);
+  } catch (e) { say(e.message, true); }
+};
+$('restore').onclick = async () => {
+  const file = $('bfile').files[0];
+  if (!file) return say('choose a backup file first', true);
+  if ($('boverwrite').checked && !confirm('Overwrite existing entries with the file contents?')) return;
+  try {
+    const r = await api('/import?overwrite=' + $('boverwrite').checked, 'POST', JSON.parse(await file.text()));
+    say(`restored: ${r.added} added, ${r.replaced} replaced, ${r.kept} kept` + (r.rejected.length ? `; ${r.rejected.length} rejected: ${r.rejected.slice(0, 3).join(' | ')}` : ''), r.rejected.length > 0);
   } catch (e) { say(e.message, true); }
 };
 $('dvload').onclick = async () => {
@@ -133,7 +175,7 @@ $('dvload').onclick = async () => {
     const box = $('items'); box.replaceChildren();
     if (!items.length) box.append(el('p', { className: 'muted', textContent: 'No pending items.' }));
     for (const i of items) {
-      const decide = async (verb) => { try { await api(`/dinvishesh/${i.id}/${verb}`, 'POST', { reviewer: reviewer() }); $('dvload').click(); } catch (e) { say(e.message, true); } };
+      const decide = async (verb) => { try { await api(`/dinvishesh/${i.id}/${verb}`, 'POST', { reviewer: reviewer() }); await $('dvload').onclick(); say(verb === 'approve' ? 'item approved' : 'item rejected'); } catch (e) { say(e.message, true); } };
       box.append(el('div', { className: 'entry draft' },
         el('strong', { textContent: `${i.monthDay} · ${i.kind}${i.year ? ' · ' + i.year : ''}` }),
         el('div', { textContent: i.mr }), el('div', { textContent: i.en }),
@@ -146,6 +188,7 @@ $('dvload').onclick = async () => {
 document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => {
   $('forecasts').hidden = b.dataset.tab !== 'forecasts';
   $('dinvishesh').hidden = b.dataset.tab !== 'dinvishesh';
+  $('backup').hidden = b.dataset.tab !== 'backup';
 });
 </script>
 </body>

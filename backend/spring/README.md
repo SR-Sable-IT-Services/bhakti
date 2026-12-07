@@ -77,6 +77,12 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## Review page (M21)
+`/admin` has three tabs: **Forecasts** (draft, edit, approve, reject; draft failures shown),
+**Dinvishesh** (import Wikipedia candidates for a day, approve or reject) and **Backup**
+(download an export, restore a file). Checked in a headless browser against a stub Wikipedia
+server (draft, approve, import, item approve, export, restore); not tested on other browsers.
+
 ## Backup and restore (M20)
 - `GET /admin/api/export` downloads all forecast entries and Dinvishesh items (statuses, reviewers
   and history included) as one JSON document; `POST /admin/api/import[?overwrite=true]` restores
