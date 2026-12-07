@@ -44,8 +44,10 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
+M6: morning notification (next 14 days scheduled locally from cached bundles, re-planned on app open and settings change), tap opens "Your Day" and speaks a summary with on-device TTS; permission and battery guidance in Settings. Not verified on a device yet (see below).
 M5: Dinvishesh (curated + Marathi Wikipedia ingest, review UI, attribution in the app).
 M4: forecast pipeline (draft, validate, review tool, publish-only-approved) and forecast card in the app.
 M3: Panchang computed by `backend/panchang`, city selection, richer Panchang card.
 M2: onboarding (language, rashi by choice or computed from birth details, notification time), profile storage, settings, delete-my-data.
+M6 limits: the notification itself is silent text; the voice plays after the user taps it (a background app cannot reliably speak). Android uses inexact alarms, so delivery may drift a few minutes. Marathi voice depends on the phone having a Marathi TTS voice installed; if not, the app says so. Cloud-generated audio is a later step.
 Not yet done: iOS schemes/flavors (needs Xcode on macOS), release/CD pipelines (M7), backend.

@@ -586,6 +586,96 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'स्रोत: {name} (CC BY-SA 4.0)'**
   String dinviseshSource(String name);
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In mr, this message translates to:
+  /// **'सकाळची माहिती'**
+  String get notifChannelName;
+
+  /// No description provided for @notifChannelDesc.
+  ///
+  /// In mr, this message translates to:
+  /// **'दररोज सकाळी पंचांग आणि राशीभविष्य'**
+  String get notifChannelDesc;
+
+  /// No description provided for @voiceGreetingNamed.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ प्रभात, {name}.'**
+  String voiceGreetingNamed(String name);
+
+  /// No description provided for @voiceGreeting.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ प्रभात.'**
+  String get voiceGreeting;
+
+  /// No description provided for @voiceTithi.
+  ///
+  /// In mr, this message translates to:
+  /// **'आज {paksha}, {tithi}, {nakshatra} नक्षत्र.'**
+  String voiceTithi(String paksha, String tithi, String nakshatra);
+
+  /// No description provided for @voiceSpecials.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजचे विशेष: {names}.'**
+  String voiceSpecials(String names);
+
+  /// No description provided for @voiceDinvishesh.
+  ///
+  /// In mr, this message translates to:
+  /// **'दिनविशेष: {text}'**
+  String voiceDinvishesh(String text);
+
+  /// No description provided for @todayListen.
+  ///
+  /// In mr, this message translates to:
+  /// **'ऐका'**
+  String get todayListen;
+
+  /// No description provided for @todayStop.
+  ///
+  /// In mr, this message translates to:
+  /// **'थांबवा'**
+  String get todayStop;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In mr, this message translates to:
+  /// **'या फोनवर मराठी आवाज उपलब्ध नाही. फोनच्या टेक्स्ट-टू-स्पीच सेटिंग्जमध्ये मराठी आवाज डाउनलोड करा.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @notificationsSection.
+  ///
+  /// In mr, this message translates to:
+  /// **'सकाळची सूचना'**
+  String get notificationsSection;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In mr, this message translates to:
+  /// **'सूचना बंद आहेत. सकाळची माहिती मिळण्यासाठी त्या सुरू करा.'**
+  String get notificationsDenied;
+
+  /// No description provided for @openSystemSettings.
+  ///
+  /// In mr, this message translates to:
+  /// **'फोनच्या सेटिंग्ज उघडा'**
+  String get openSystemSettings;
+
+  /// No description provided for @batteryTips.
+  ///
+  /// In mr, this message translates to:
+  /// **'काही फोनमध्ये बॅटरी बचतीमुळे सूचना उशिरा येऊ शकतात. असे झाल्यास या अ‍ॅपसाठी बॅटरी निर्बंध काढा.'**
+  String get batteryTips;
+
+  /// No description provided for @notifTitleSpecial.
+  ///
+  /// In mr, this message translates to:
+  /// **'{special} · {tithi}'**
+  String notifTitleSpecial(String special, String tithi);
 }
 
 class _AppLocalizationsDelegate

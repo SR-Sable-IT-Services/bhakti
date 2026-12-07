@@ -302,4 +302,62 @@ class AppLocalizationsMr extends AppLocalizations {
   String dinviseshSource(String name) {
     return 'स्रोत: $name (CC BY-SA 4.0)';
   }
+
+  @override
+  String get notifChannelName => 'सकाळची माहिती';
+
+  @override
+  String get notifChannelDesc => 'दररोज सकाळी पंचांग आणि राशीभविष्य';
+
+  @override
+  String voiceGreetingNamed(String name) {
+    return 'शुभ प्रभात, $name.';
+  }
+
+  @override
+  String get voiceGreeting => 'शुभ प्रभात.';
+
+  @override
+  String voiceTithi(String paksha, String tithi, String nakshatra) {
+    return 'आज $paksha, $tithi, $nakshatra नक्षत्र.';
+  }
+
+  @override
+  String voiceSpecials(String names) {
+    return 'आजचे विशेष: $names.';
+  }
+
+  @override
+  String voiceDinvishesh(String text) {
+    return 'दिनविशेष: $text';
+  }
+
+  @override
+  String get todayListen => 'ऐका';
+
+  @override
+  String get todayStop => 'थांबवा';
+
+  @override
+  String get voiceUnavailable =>
+      'या फोनवर मराठी आवाज उपलब्ध नाही. फोनच्या टेक्स्ट-टू-स्पीच सेटिंग्जमध्ये मराठी आवाज डाउनलोड करा.';
+
+  @override
+  String get notificationsSection => 'सकाळची सूचना';
+
+  @override
+  String get notificationsDenied =>
+      'सूचना बंद आहेत. सकाळची माहिती मिळण्यासाठी त्या सुरू करा.';
+
+  @override
+  String get openSystemSettings => 'फोनच्या सेटिंग्ज उघडा';
+
+  @override
+  String get batteryTips =>
+      'काही फोनमध्ये बॅटरी बचतीमुळे सूचना उशिरा येऊ शकतात. असे झाल्यास या अ‍ॅपसाठी बॅटरी निर्बंध काढा.';
+
+  @override
+  String notifTitleSpecial(String special, String tithi) {
+    return '$special · $tithi';
+  }
 }

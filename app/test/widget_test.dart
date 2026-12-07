@@ -2,10 +2,13 @@ import 'package:bhakti/app/app.dart';
 import 'package:bhakti/core/config/app_config.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:flutter/widgets.dart' show UniqueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/fakes.dart';
 
 Future<SharedPreferences> onboardedPrefs() {
   SharedPreferences.setMockInitialValues({
@@ -29,6 +32,9 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           todayBundleProvider.overrideWith((_) async => bundle),
+          notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+          // The sync needs a real API config; MorningService has its own tests.
+          morningSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),
@@ -66,6 +72,9 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           todayBundleProvider.overrideWith((_) async => bundle),
+          notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+          // The sync needs a real API config; MorningService has its own tests.
+          morningSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),
@@ -152,6 +161,9 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           todayBundleProvider.overrideWith((_) async => bundle),
+          notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+          // The sync needs a real API config; MorningService has its own tests.
+          morningSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),

@@ -253,5 +253,64 @@
         "type": "String"
       }
     }
+  },
+  "notifChannelName": "Morning update",
+  "notifChannelDesc": "Daily Panchang and forecast each morning",
+  "voiceGreetingNamed": "Good morning, {name}.",
+  "@voiceGreetingNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceGreeting": "Good morning.",
+  "voiceTithi": "Today is {paksha}, {tithi}, nakshatra {nakshatra}.",
+  "@voiceTithi": {
+    "placeholders": {
+      "paksha": {
+        "type": "String"
+      },
+      "tithi": {
+        "type": "String"
+      },
+      "nakshatra": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSpecials": "Today's special: {names}.",
+  "@voiceSpecials": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDinvishesh": "On this day: {text}",
+  "@voiceDinvishesh": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "todayListen": "Listen",
+  "todayStop": "Stop",
+  "voiceUnavailable": "No Marathi voice is installed on this phone. Download one in the phone's text-to-speech settings.",
+  "notificationsSection": "Morning notification",
+  "notificationsDenied": "Notifications are off. Turn them on to get the morning update.",
+  "openSystemSettings": "Open phone settings",
+  "batteryTips": "On some phones, battery saving can delay notifications. If that happens, remove battery restrictions for this app.",
+  "notifTitleSpecial": "{special} · {tithi}",
+  "@notifTitleSpecial": {
+    "placeholders": {
+      "special": {
+        "type": "String"
+      },
+      "tithi": {
+        "type": "String"
+      }
+    }
   }
 }

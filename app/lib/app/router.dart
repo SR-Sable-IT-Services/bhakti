@@ -1,4 +1,6 @@
+import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/home/presentation/home_screen.dart';
+import 'package:bhakti/features/notifications/presentation/today_screen.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/settings/presentation/settings_screen.dart';
@@ -25,6 +27,15 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: '/today',
+        builder: (_, state) => TodayScreen(
+          date:
+              state.uri.queryParameters['date'] ??
+              formatDate(ref.read(clockProvider)()),
+          autoplay: state.uri.queryParameters['autoplay'] == '1',
+        ),
+      ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
     ],
   );

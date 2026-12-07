@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show immutable;
+
 /// The 12 rashis, keyed exactly as in the API contract (docs/api/openapi.yaml).
 enum Rashi {
   mesha,
@@ -15,6 +17,7 @@ enum Rashi {
 }
 
 /// What identifies one cached/downloaded bundle.
+@immutable
 class BundleQuery {
   const BundleQuery({
     required this.date,
@@ -33,6 +36,13 @@ class BundleQuery {
 
   BundleQuery onDate(String newDate) =>
       BundleQuery(date: newDate, lang: lang, rashi: rashi, location: location);
+
+  @override
+  bool operator ==(Object other) =>
+      other is BundleQuery && other.cacheKey == cacheKey;
+
+  @override
+  int get hashCode => cacheKey.hashCode;
 
   Map<String, String> toParams() => {
     'date': date,

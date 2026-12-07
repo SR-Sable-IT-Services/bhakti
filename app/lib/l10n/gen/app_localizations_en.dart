@@ -303,4 +303,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String dinviseshSource(String name) {
     return 'Source: $name (CC BY-SA 4.0)';
   }
+
+  @override
+  String get notifChannelName => 'Morning update';
+
+  @override
+  String get notifChannelDesc => 'Daily Panchang and forecast each morning';
+
+  @override
+  String voiceGreetingNamed(String name) {
+    return 'Good morning, $name.';
+  }
+
+  @override
+  String get voiceGreeting => 'Good morning.';
+
+  @override
+  String voiceTithi(String paksha, String tithi, String nakshatra) {
+    return 'Today is $paksha, $tithi, nakshatra $nakshatra.';
+  }
+
+  @override
+  String voiceSpecials(String names) {
+    return 'Today\'s special: $names.';
+  }
+
+  @override
+  String voiceDinvishesh(String text) {
+    return 'On this day: $text';
+  }
+
+  @override
+  String get todayListen => 'Listen';
+
+  @override
+  String get todayStop => 'Stop';
+
+  @override
+  String get voiceUnavailable =>
+      'No Marathi voice is installed on this phone. Download one in the phone\'s text-to-speech settings.';
+
+  @override
+  String get notificationsSection => 'Morning notification';
+
+  @override
+  String get notificationsDenied =>
+      'Notifications are off. Turn them on to get the morning update.';
+
+  @override
+  String get openSystemSettings => 'Open phone settings';
+
+  @override
+  String get batteryTips =>
+      'On some phones, battery saving can delay notifications. If that happens, remove battery restrictions for this app.';
+
+  @override
+  String notifTitleSpecial(String special, String tithi) {
+    return '$special · $tithi';
+  }
 }

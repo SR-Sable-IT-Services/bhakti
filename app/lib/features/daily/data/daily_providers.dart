@@ -65,3 +65,10 @@ final todayBundleProvider = FutureProvider<DailyBundle>(
       .getBundle(ref.watch(bundleQueryProvider)),
   retry: (_, _) => null,
 );
+
+/// Any single day's bundle (cache-first), e.g. the one a notification opens.
+// ignore: specify_nonobvious_property_types, family type is inferred
+final dayBundleProvider = FutureProvider.family<DailyBundle, BundleQuery>(
+  (ref, q) => ref.watch(dailyRepositoryProvider).getBundle(q),
+  retry: (_, _) => null,
+);

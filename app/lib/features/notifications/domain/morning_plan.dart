@@ -1,0 +1,108 @@
+import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/profile/domain/user_profile.dart';
+import 'package:bhakti/l10n/gen/app_localizations.dart';
+
+/// One scheduled morning notification.
+class PlannedNotification {
+  const PlannedNotification({
+    required this.id,
+    required this.at,
+    required this.title,
+    required this.body,
+    required this.payload,
+  });
+
+  /// Stable per date (`yyyymmdd`), so re-planning replaces, never duplicates.
+  final int id;
+
+  /// Local wall-clock time to fire.
+  final DateTime at;
+  final String title;
+  final String body;
+
+  /// In-app route opened when the notification is tapped.
+  final String payload;
+}
+
+/// Route for the "Your Day" screen of [date]; [autoplay] speaks the summary.
+String todayRoute(String date, {required bool autoplay}) =>
+    '/today?date=$date&autoplay=${autoplay ? 1 : 0}';
+
+/// Text for the notification itself: festival or tithi as the title, the
+/// forecast headline (or the nakshatra) as the body.
+({String title, String body}) notificationText(
+  AppLocalizations l10n,
+  DailyBundle b,
+) {
+  final p = b.card<PanchangCard>();
+  final r = b.card<RashiPredictionCard>();
+  final tithi = p == null ? l10n.homeTitle : _tithiLine(l10n, p);
+  final special = (p?.specials.isNotEmpty ?? false)
+      ? p!.specials.first.name
+      : null;
+  return (
+    title: special == null ? tithi : l10n.notifTitleSpecial(special, tithi),
+    body: r?.headline ?? (p == null ? '' : l10n.nakshatra(p.nakshatra)),
+  );
+}
+
+/// What is spoken: greeting, tithi/nakshatra, specials, forecast, Dinvishesh.
+String voiceScript(AppLocalizations l10n, DailyBundle b, {String? name}) {
+  final p = b.card<PanchangCard>();
+  final r = b.card<RashiPredictionCard>();
+  final d = b.card<DinviseshCard>();
+  final who = name?.trim();
+  return [
+    if (who != null && who.isNotEmpty)
+      l10n.voiceGreetingNamed(who)
+    else
+      l10n.voiceGreeting,
+    if (p != null) ...[
+      l10n.voiceTithi(_paksha(l10n, p), p.tithi, p.nakshatra),
+      if (p.specials.isNotEmpty)
+        l10n.voiceSpecials(p.specials.map((s) => s.name).join(', ')),
+    ],
+    if (r != null) ...[r.headline, r.overall],
+    if (d != null && d.items.isNotEmpty)
+      l10n.voiceDinvishesh(d.items.first.text),
+  ].join(' ');
+}
+
+String _paksha(AppLocalizations l10n, PanchangCard p) =>
+    p.paksha == 'shukla' ? l10n.paksha_shukla : l10n.paksha_krishna;
+
+String _tithiLine(AppLocalizations l10n, PanchangCard p) =>
+    '${_paksha(l10n, p)}, ${p.tithi}';
+
+/// Plans one notification per bundle whose fire time is still in the future.
+List<PlannedNotification> planMorningNotifications({
+  required List<DailyBundle> bundles,
+  required UserProfile profile,
+  required DateTime now,
+  required AppLocalizations l10n,
+}) {
+  final plan = <PlannedNotification>[];
+  for (final b in bundles) {
+    final day = DateTime.tryParse(b.date);
+    if (day == null) continue;
+    final at = DateTime(
+      day.year,
+      day.month,
+      day.day,
+      profile.notifyMinutes ~/ 60,
+      profile.notifyMinutes % 60,
+    );
+    if (!at.isAfter(now)) continue;
+    final text = notificationText(l10n, b);
+    plan.add(
+      PlannedNotification(
+        id: day.year * 10000 + day.month * 100 + day.day,
+        at: at,
+        title: text.title,
+        body: text.body,
+        payload: todayRoute(b.date, autoplay: profile.voiceEnabled),
+      ),
+    );
+  }
+  return plan;
+}

@@ -1,0 +1,57 @@
+import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
+import 'package:bhakti/features/notifications/data/voice_service.dart';
+import 'package:bhakti/features/notifications/domain/morning_plan.dart';
+
+class FakeScheduler implements NotificationScheduler {
+  FakeScheduler({this.enabled = true});
+
+  bool enabled;
+  bool permissionRequested = false;
+  bool cancelled = false;
+  List<PlannedNotification> scheduled = const [];
+  void Function(String route)? onTap;
+
+  @override
+  Future<void> init({required void Function(String route) onTap}) async {
+    this.onTap = onTap;
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequested = true;
+    return enabled;
+  }
+
+  @override
+  Future<bool> areEnabled() async => enabled;
+
+  @override
+  Future<void> replaceAll(
+    List<PlannedNotification> plan, {
+    required String channelName,
+    required String channelDescription,
+  }) async => scheduled = plan;
+
+  @override
+  Future<void> cancelAll() async {
+    cancelled = true;
+    scheduled = const [];
+  }
+}
+
+class FakeVoice implements VoiceService {
+  FakeVoice([this.status = VoiceStatus.done]);
+
+  final VoiceStatus status;
+  final spoken = <String>[];
+  int stops = 0;
+
+  @override
+  Future<VoiceStatus> speak(String text, {required String lang}) async {
+    spoken.add(text);
+    return status;
+  }
+
+  @override
+  Future<void> stop() async => stops++;
+}

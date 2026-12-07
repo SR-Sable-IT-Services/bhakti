@@ -1,4 +1,6 @@
+import 'package:app_settings/app_settings.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
+import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
@@ -74,6 +76,7 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 controller.save(profile.copyWith(voiceEnabled: v)),
           ),
+          const _NotificationHelp(),
           const Divider(height: 32),
           OutlinedButton(
             key: const ValueKey('delete-data'),
@@ -112,5 +115,66 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
     if (ok ?? false) await onConfirm();
+  }
+}
+
+/// Shows whether notifications are allowed and how to fix delivery problems.
+class _NotificationHelp extends ConsumerStatefulWidget {
+  const _NotificationHelp();
+
+  @override
+  ConsumerState<_NotificationHelp> createState() => _NotificationHelpState();
+}
+
+class _NotificationHelpState extends ConsumerState<_NotificationHelp> {
+  late final Future<bool> _enabled = ref
+      .read(notificationSchedulerProvider)
+      .areEnabled();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        Text(
+          l10n.notificationsSection,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        FutureBuilder<bool>(
+          future: _enabled,
+          builder: (context, snap) {
+            if (snap.data ?? true) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.notificationsDenied,
+                    key: const ValueKey('notifications-denied'),
+                  ),
+                  TextButton(
+                    onPressed: () => AppSettings.openAppSettings(
+                      type: AppSettingsType.notification,
+                    ),
+                    child: Text(l10n.openSystemSettings),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.batteryTips),
+        TextButton(
+          onPressed: () => AppSettings.openAppSettings(
+            type: AppSettingsType.batteryOptimization,
+          ),
+          child: Text(l10n.openSystemSettings),
+        ),
+      ],
+    );
   }
 }

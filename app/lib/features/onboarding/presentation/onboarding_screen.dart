@@ -4,6 +4,7 @@ import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/location/domain/city.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
+import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/rashi/domain/rashi_calculator.dart';
@@ -92,6 +93,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Future<void> _finish() async {
     final name = _name.text.trim();
     final date = _birthDate;
+    // Asked here, right after the user chose a time, so the reason is clear.
+    try {
+      await ref.read(notificationSchedulerProvider).requestPermission();
+    } on Object {
+      // Can be turned on later in Settings.
+    }
     await ref
         .read(profileProvider.notifier)
         .save(

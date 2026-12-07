@@ -29,7 +29,7 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             for (final card in b.cards)
-              _CardView(card: card, date: b.date, rashi: b.rashi),
+              DailyCardView(card: card, date: b.date, rashi: b.rashi),
           ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -51,8 +51,9 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _CardView extends StatelessWidget {
-  const _CardView({
+class DailyCardView extends StatelessWidget {
+  const DailyCardView({
+    super.key,
     required this.card,
     required this.date,
     required this.rashi,

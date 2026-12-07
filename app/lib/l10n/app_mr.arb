@@ -253,5 +253,64 @@
         "type": "String"
       }
     }
+  },
+  "notifChannelName": "सकाळची माहिती",
+  "notifChannelDesc": "दररोज सकाळी पंचांग आणि राशीभविष्य",
+  "voiceGreetingNamed": "शुभ प्रभात, {name}.",
+  "@voiceGreetingNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceGreeting": "शुभ प्रभात.",
+  "voiceTithi": "आज {paksha}, {tithi}, {nakshatra} नक्षत्र.",
+  "@voiceTithi": {
+    "placeholders": {
+      "paksha": {
+        "type": "String"
+      },
+      "tithi": {
+        "type": "String"
+      },
+      "nakshatra": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSpecials": "आजचे विशेष: {names}.",
+  "@voiceSpecials": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDinvishesh": "दिनविशेष: {text}",
+  "@voiceDinvishesh": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "todayListen": "ऐका",
+  "todayStop": "थांबवा",
+  "voiceUnavailable": "या फोनवर मराठी आवाज उपलब्ध नाही. फोनच्या टेक्स्ट-टू-स्पीच सेटिंग्जमध्ये मराठी आवाज डाउनलोड करा.",
+  "notificationsSection": "सकाळची सूचना",
+  "notificationsDenied": "सूचना बंद आहेत. सकाळची माहिती मिळण्यासाठी त्या सुरू करा.",
+  "openSystemSettings": "फोनच्या सेटिंग्ज उघडा",
+  "batteryTips": "काही फोनमध्ये बॅटरी बचतीमुळे सूचना उशिरा येऊ शकतात. असे झाल्यास या अ‍ॅपसाठी बॅटरी निर्बंध काढा.",
+  "notifTitleSpecial": "{special} · {tithi}",
+  "@notifTitleSpecial": {
+    "placeholders": {
+      "special": {
+        "type": "String"
+      },
+      "tithi": {
+        "type": "String"
+      }
+    }
   }
 }

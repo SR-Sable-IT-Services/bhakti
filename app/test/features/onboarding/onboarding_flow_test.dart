@@ -1,12 +1,15 @@
 import 'package:bhakti/app/app.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../support/fakes.dart';
 
 const _bundle = DailyBundle(
   date: '2026-12-07',
@@ -26,6 +29,9 @@ Future<ProviderContainer> pumpApp(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sp),
       todayBundleProvider.overrideWith((_) async => _bundle),
+      notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+      // The sync needs a real API config; MorningService has its own tests.
+      morningSyncProvider.overrideWithValue(null),
     ],
   );
   addTearDown(container.dispose);
