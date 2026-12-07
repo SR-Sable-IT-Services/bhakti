@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -6,7 +8,12 @@ plugins {
 
 android {
     namespace = "com.sablesit.bhakti"
-    compileSdk = flutter.compileSdkVersion
+    // androidx.core 1.19 and flutter_local_notifications need API 37.
+    compileSdk = 37
+    // AGP 9 turns this off by default; the flavors set app_name through it.
+    buildFeatures {
+        resValues = true
+    }
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -54,7 +61,7 @@ android {
     // BHAKTI_* environment variables (CI). Neither is committed. Without them
     // the release build falls back to the debug key so local runs still work;
     // CI refuses such a build (see .github/workflows/release.yml).
-    val keyProps = java.util.Properties().apply {
+    val keyProps = Properties().apply {
         val f = rootProject.file("key.properties")
         if (f.exists()) f.inputStream().use { load(it) }
     }

@@ -71,3 +71,6 @@ an Xcode dSYM upload step), and Remote Config. Update `docs/PRIVACY.md`
 
 ## Privacy page and About links
 Build the page with `backend/firebase/scripts/build-privacy.mjs` (see `docs/LAUNCH.md`), deploy Hosting, then set `PRIVACY_POLICY_URL` and `SUPPORT_EMAIL` in `app/config/<flavor>.json`.
+
+## Building an APK locally
+`scripts/build-apk.sh <flavor> [--publish]` (see the header for the SDK it needs). Built APKs checked in under `dist/` are debug-signed test builds. The first build here fixed three Gradle problems that CI had never exercised: a missing `Properties` import in the signing code, `resValues` being off by default in AGP 9, and `compileSdk` needing 37 for current androidx.
