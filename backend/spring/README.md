@@ -77,6 +77,13 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## App contract test (M22)
+`app/test/contract/backend_contract_test.dart` runs the Flutter app's own API client and parsers
+against a live backend: all 12 rashis x 2 languages x 3 cities, a 7-day window, and 12 calendar
+months. `BHAKTI_API=http://localhost:8787 BHAKTI_EXPECT_FORECASTS=1 flutter test test/contract`
+(passes against the Spring dev profile; against the Node mock set no `EXPECT`, since it
+correctly omits forecasts with no reviewed content). Skipped when `BHAKTI_API` is unset.
+
 ## Review page (M21)
 `/admin` has three tabs: **Forecasts** (draft, edit, approve, reject; draft failures shown),
 **Dinvishesh** (import Wikipedia candidates for a day, approve or reject) and **Backup**
