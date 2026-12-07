@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "bhakti-staging",
+    "staging": "bhakti-staging",
+    "prod": "bhakti-prod"
+  }
+}

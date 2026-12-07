@@ -1,0 +1,19 @@
+{
+  "name": "bhakti-functions",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "test": "node scripts/sync-shared.mjs && node --test \"test/*.test.mjs\"",
+    "review": "node scripts/sync-shared.mjs && node tools/review.mjs",
+    "seed-dev": "node scripts/sync-shared.mjs && node tools/seed-dev.mjs",
+    "seed-curated": "node scripts/sync-shared.mjs && node tools/seed-curated.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}

@@ -44,6 +44,7 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
+Backend on Firebase: shared API logic, Firestore stores, `api` function behind Hosting, nightly draft/ingest jobs, review tool against Firestore; see backend/firebase/README.md. Tested against a fake Firestore only.
 M8: dark theme, 200%-text/tap-target/contrast tests (fixed overflow in selectors and city dropdown), draft privacy policy, store listing and beta plan in docs/ (need your details and review).
 M7: release pipeline (staging -> Firebase App Distribution, tag -> Play internal), release signing hooks, telemetry port with crash handlers; see docs/RELEASE.md. Needs your Firebase/Play accounts and secrets before it can run.
 M6: morning notification (next 14 days scheduled locally from cached bundles, re-planned on app open and settings change), tap opens "Your Day" and speaks a summary with on-device TTS; permission and battery guidance in Settings. Not verified on a device yet (see below).

@@ -29,3 +29,8 @@ jobs:
       - name: Dev API server
         run: npm test
         working-directory: backend/mock
+      - name: Firebase functions (Firestore stores, API, jobs)
+        run: |
+          npm ci
+          npm test
+        working-directory: backend/firebase/functions

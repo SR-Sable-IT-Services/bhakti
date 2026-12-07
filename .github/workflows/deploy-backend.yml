@@ -1,0 +1,52 @@
+name: Deploy backend
+
+# Deploys functions, Firestore rules and Hosting rewrites to the staging
+# Firebase project on merge to main. Skips (with a warning) until the secrets
+# in backend/firebase/README.md exist. Production deploys are manual.
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/deploy-backend.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SECRETS: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON != '' && vars.FIREBASE_STAGING_PROJECT != '' }}
+    steps:
+      - name: Check configuration
+        run: |
+          [ "$HAS_SECRETS" = "true" ] || echo "::warning::Backend deploy skipped: FIREBASE_SERVICE_ACCOUNT_JSON secret / FIREBASE_STAGING_PROJECT variable not set."
+      - uses: actions/checkout@v4
+        if: env.HAS_SECRETS == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_SECRETS == 'true'
+        with:
+          node-version: "22"
+      - name: Test
+        if: env.HAS_SECRETS == 'true'
+        working-directory: backend/firebase/functions
+        run: |
+          npm ci
+          npm test
+      - name: Deploy
+        if: env.HAS_SECRETS == 'true'
+        working-directory: backend/firebase
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          echo "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@latest deploy \
+            --project "${{ vars.FIREBASE_STAGING_PROJECT }}" \
+            --only functions,firestore,hosting --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"

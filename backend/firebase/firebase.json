@@ -1,0 +1,29 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": ["node_modules", "test", "tools", ".git"],
+      "predeploy": ["node \"$PROJECT_DIR/functions/scripts/sync-shared.mjs\""]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "public",
+    "rewrites": [
+      { "source": "/v1/**", "function": { "functionId": "api", "region": "asia-south1" } }
+    ],
+    "headers": [
+      { "source": "/v1/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, s-maxage=1800" }] }
+    ]
+  },
+  "emulators": {
+    "functions": { "port": 5001 },
+    "firestore": { "port": 8080 },
+    "hosting": { "port": 5000 },
+    "ui": { "enabled": false }
+  }
+}
