@@ -493,4 +493,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get widgetDescription =>
       'Today\'s tithi, forecast and the next festival';
+
+  @override
+  String get devServerTitle => 'Server address (test builds only)';
+
+  @override
+  String get devServerHint => 'http://192.168.1.20:8787';
+
+  @override
+  String get devServerSave => 'Save';
+
+  @override
+  String get devServerInvalid =>
+      'Enter an address like http://192.168.1.20:8787';
+
+  @override
+  String get devServerSaved => 'Saved. Content will reload.';
 }

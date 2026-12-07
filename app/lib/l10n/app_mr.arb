@@ -436,5 +436,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "devServerTitle": "सर्व्हर पत्ता (फक्त चाचणी आवृत्ती)",
+  "devServerHint": "http://192.168.1.20:8787",
+  "devServerSave": "जतन करा",
+  "devServerInvalid": "असा पत्ता द्या: http://192.168.1.20:8787",
+  "devServerSaved": "जतन केले. मजकूर पुन्हा लोड होईल."
 }

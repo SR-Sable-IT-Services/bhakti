@@ -46,6 +46,9 @@ const COLOURS = {
     Friday: 'Pink', Saturday: 'Blue' },
 };
 
+/** The wording tables, exported so other implementations (backend/spring) use the same text. */
+export const TEMPLATE_DATA = { THEME, FRAME, POOL, COLOURS };
+
 export const templateProvider = {
   name: 'template',
   async generate(facts) {

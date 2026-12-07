@@ -436,5 +436,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "devServerTitle": "Server address (test builds only)",
+  "devServerHint": "http://192.168.1.20:8787",
+  "devServerSave": "Save",
+  "devServerInvalid": "Enter an address like http://192.168.1.20:8787",
+  "devServerSaved": "Saved. Content will reload."
 }

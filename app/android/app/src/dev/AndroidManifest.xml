@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Dev flavor only: lets the app talk plain HTTP to a backend on a laptop
+         or emulator host. Staging and prod stay HTTPS-only. -->
+    <application
+        android:usesCleartextTraffic="true"
+        tools:targetApi="m"/>
+</manifest>

@@ -1,4 +1,6 @@
 import 'package:app_settings/app_settings.dart';
+import 'package:bhakti/core/config/app_config.dart';
+import 'package:bhakti/core/config/server_override.dart';
 import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/ui/choice_row.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
@@ -100,6 +102,8 @@ class SettingsScreen extends ConsumerWidget {
                 ref.read(telemetryConsentProvider.notifier).set(enabled: v),
           ),
           const _NotificationHelp(),
+          if (ref.watch(appConfigProvider).flavor == Flavor.dev)
+            const _DevServerField(),
           ListTile(
             key: const ValueKey('open-about'),
             contentPadding: EdgeInsets.zero,
@@ -222,4 +226,68 @@ String _lastRefreshText(
   return l10n.lastRefresh(
     DateFormat.yMMMd(l10n.localeName).add_jm().format(at),
   );
+}
+
+/// Dev builds only: point the app at a backend on the same network.
+class _DevServerField extends ConsumerStatefulWidget {
+  const _DevServerField();
+
+  @override
+  ConsumerState<_DevServerField> createState() => _DevServerFieldState();
+}
+
+class _DevServerFieldState extends ConsumerState<_DevServerField> {
+  late final _controller = TextEditingController(
+    text: ref.read(devServerProvider) ?? '',
+  );
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l10n = AppLocalizations.of(context);
+    final text = _controller.text.trim();
+    if (text.isNotEmpty && !isValidServerUrl(text)) {
+      setState(() => _error = l10n.devServerInvalid);
+      return;
+    }
+    setState(() => _error = null);
+    await ref.read(devServerProvider.notifier).set(text);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.devServerSaved)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            key: const ValueKey('dev-server-field'),
+            controller: _controller,
+            keyboardType: TextInputType.url,
+            decoration: InputDecoration(
+              labelText: l10n.devServerTitle,
+              hintText: l10n.devServerHint,
+              errorText: _error,
+            ),
+            onSubmitted: (_) => _save(),
+          ),
+          TextButton(
+            key: const ValueKey('dev-server-save'),
+            onPressed: _save,
+            child: Text(l10n.devServerSave),
+          ),
+        ],
+      ),
+    );
+  }
 }

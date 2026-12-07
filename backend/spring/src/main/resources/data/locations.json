@@ -1,0 +1,20 @@
+[
+  { "key": "pune", "mr": "पुणे", "en": "Pune", "lat": 18.5204, "lon": 73.8567 },
+  { "key": "mumbai", "mr": "मुंबई", "en": "Mumbai", "lat": 19.076, "lon": 72.8777 },
+  { "key": "thane", "mr": "ठाणे", "en": "Thane", "lat": 19.2183, "lon": 72.9781 },
+  { "key": "nashik", "mr": "नाशिक", "en": "Nashik", "lat": 19.9975, "lon": 73.7898 },
+  { "key": "nagpur", "mr": "नागपूर", "en": "Nagpur", "lat": 21.1458, "lon": 79.0882 },
+  { "key": "chhatrapati-sambhajinagar", "mr": "छत्रपती संभाजीनगर", "en": "Chhatrapati Sambhajinagar", "lat": 19.8762, "lon": 75.3433 },
+  { "key": "kolhapur", "mr": "कोल्हापूर", "en": "Kolhapur", "lat": 16.705, "lon": 74.2433 },
+  { "key": "solapur", "mr": "सोलापूर", "en": "Solapur", "lat": 17.6599, "lon": 75.9064 },
+  { "key": "satara", "mr": "सातारा", "en": "Satara", "lat": 17.6805, "lon": 74.0183 },
+  { "key": "sangli", "mr": "सांगली", "en": "Sangli", "lat": 16.8524, "lon": 74.5815 },
+  { "key": "amravati", "mr": "अमरावती", "en": "Amravati", "lat": 20.9374, "lon": 77.7796 },
+  { "key": "delhi", "mr": "दिल्ली", "en": "Delhi", "lat": 28.6139, "lon": 77.209 },
+  { "key": "bengaluru", "mr": "बेंगळुरू", "en": "Bengaluru", "lat": 12.9716, "lon": 77.5946 },
+  { "key": "hyderabad", "mr": "हैदराबाद", "en": "Hyderabad", "lat": 17.385, "lon": 78.4867 },
+  { "key": "ahmedabad", "mr": "अहमदाबाद", "en": "Ahmedabad", "lat": 23.0225, "lon": 72.5714 },
+  { "key": "indore", "mr": "इंदूर", "en": "Indore", "lat": 22.7196, "lon": 75.8577 },
+  { "key": "kolkata", "mr": "कोलकाता", "en": "Kolkata", "lat": 22.5726, "lon": 88.3639 },
+  { "key": "chennai", "mr": "चेन्नई", "en": "Chennai", "lat": 13.0827, "lon": 80.2707 }
+]

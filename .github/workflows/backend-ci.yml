@@ -34,3 +34,23 @@ jobs:
           npm ci
           npm test
         working-directory: backend/firebase/functions
+
+  spring:
+    name: Spring Boot dev backend (Java 17)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Golden data is up to date with the Node sources
+        run: |
+          node backend/spring/scripts/export-data.mjs
+          git diff --exit-code -- backend/spring/src
+      - name: Build and test
+        run: ./gradlew test bootJar
+        working-directory: backend/spring

@@ -490,4 +490,19 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get widgetDescription => 'आजची तिथी, भविष्य आणि पुढील सण';
+
+  @override
+  String get devServerTitle => 'सर्व्हर पत्ता (फक्त चाचणी आवृत्ती)';
+
+  @override
+  String get devServerHint => 'http://192.168.1.20:8787';
+
+  @override
+  String get devServerSave => 'जतन करा';
+
+  @override
+  String get devServerInvalid => 'असा पत्ता द्या: http://192.168.1.20:8787';
+
+  @override
+  String get devServerSaved => 'जतन केले. मजकूर पुन्हा लोड होईल.';
 }

@@ -1,6 +1,7 @@
 import 'dart:ui' show Size;
 
 import 'package:bhakti/app/app.dart';
+import 'package:bhakti/core/config/app_config.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
@@ -50,6 +51,9 @@ Future<void> pump(WidgetTester tester, Map<String, Object> prefs) async {
         sharedPreferencesProvider.overrideWithValue(sp),
         todayBundleProvider.overrideWith((_) async => _bundle),
         notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+        appConfigProvider.overrideWithValue(
+          const AppConfig(flavor: Flavor.dev, apiBaseUrl: 'http://api.test'),
+        ),
         morningSyncProvider.overrideWithValue(null),
         backgroundSyncProvider.overrideWithValue(null),
       ],

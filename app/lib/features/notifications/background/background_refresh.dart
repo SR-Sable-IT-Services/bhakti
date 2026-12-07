@@ -1,6 +1,7 @@
 import 'dart:ui' show DartPluginRegistrant;
 
 import 'package:bhakti/core/config/app_config.dart';
+import 'package:bhakti/core/config/server_override.dart';
 import 'package:bhakti/features/calendar/data/calendar_repository.dart';
 import 'package:bhakti/features/daily/data/bundle_cache.dart';
 import 'package:bhakti/features/daily/data/daily_api.dart';
@@ -45,7 +46,7 @@ Future<bool> runBackgroundRefresh({
         dio ??
         Dio(
           BaseOptions(
-            baseUrl: config.apiBaseUrl,
+            baseUrl: effectiveApiBaseUrl(config, prefs),
             connectTimeout: const Duration(seconds: 10),
             receiveTimeout: const Duration(seconds: 15),
           ),

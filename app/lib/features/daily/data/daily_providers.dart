@@ -1,4 +1,5 @@
 import 'package:bhakti/core/config/app_config.dart';
+import 'package:bhakti/core/config/server_override.dart';
 import 'package:bhakti/features/daily/data/bundle_cache.dart';
 import 'package:bhakti/features/daily/data/daily_api.dart';
 import 'package:bhakti/features/daily/data/daily_repository.dart';
@@ -17,11 +18,37 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
       throw UnimplementedError('sharedPreferencesProvider must be overridden'),
 );
 
+/// The API address typed into a dev build (null when none); changing it
+/// rebuilds the HTTP client and everything fetched through it.
+class DevServerNotifier extends Notifier<String?> {
+  @override
+  String? build() =>
+      ref.watch(sharedPreferencesProvider).getString(devServerKey);
+
+  /// Saves [url], or clears the override when it is empty.
+  Future<void> set(String url) async {
+    final prefs = ref.read(sharedPreferencesProvider);
+    final value = url.trim();
+    if (value.isEmpty) {
+      await prefs.remove(devServerKey);
+      state = null;
+    } else {
+      await prefs.setString(devServerKey, value);
+      state = value;
+    }
+  }
+}
+
+final devServerProvider = NotifierProvider<DevServerNotifier, String?>(
+  DevServerNotifier.new,
+);
+
 final dioProvider = Provider<Dio>((ref) {
   final config = ref.watch(appConfigProvider);
+  ref.watch(devServerProvider);
   return Dio(
     BaseOptions(
-      baseUrl: config.apiBaseUrl,
+      baseUrl: effectiveApiBaseUrl(config, ref.read(sharedPreferencesProvider)),
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 15),
     ),

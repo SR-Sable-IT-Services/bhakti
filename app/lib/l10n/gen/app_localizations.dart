@@ -880,6 +880,36 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'आजची तिथी, भविष्य आणि पुढील सण'**
   String get widgetDescription;
+
+  /// No description provided for @devServerTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सर्व्हर पत्ता (फक्त चाचणी आवृत्ती)'**
+  String get devServerTitle;
+
+  /// No description provided for @devServerHint.
+  ///
+  /// In mr, this message translates to:
+  /// **'http://192.168.1.20:8787'**
+  String get devServerHint;
+
+  /// No description provided for @devServerSave.
+  ///
+  /// In mr, this message translates to:
+  /// **'जतन करा'**
+  String get devServerSave;
+
+  /// No description provided for @devServerInvalid.
+  ///
+  /// In mr, this message translates to:
+  /// **'असा पत्ता द्या: http://192.168.1.20:8787'**
+  String get devServerInvalid;
+
+  /// No description provided for @devServerSaved.
+  ///
+  /// In mr, this message translates to:
+  /// **'जतन केले. मजकूर पुन्हा लोड होईल.'**
+  String get devServerSaved;
 }
 
 class _AppLocalizationsDelegate

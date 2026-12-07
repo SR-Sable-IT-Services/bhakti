@@ -1,9 +1,10 @@
 import 'package:bhakti/app/app.dart';
+import 'package:bhakti/core/config/app_config.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
-import 'package:flutter/widgets.dart' show ValueKey;
+import 'package:flutter/widgets.dart' show Scrollable, ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
@@ -30,6 +31,9 @@ Future<ProviderContainer> pumpApp(
       sharedPreferencesProvider.overrideWithValue(sp),
       todayBundleProvider.overrideWith((_) async => _bundle),
       notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+      appConfigProvider.overrideWithValue(
+        const AppConfig(flavor: Flavor.dev, apiBaseUrl: 'http://api.test'),
+      ),
       // The sync needs a real API config; MorningService has its own tests.
       morningSyncProvider.overrideWithValue(null),
       backgroundSyncProvider.overrideWithValue(null),
@@ -99,6 +103,8 @@ void main() {
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('delete-data')),
         200,
+        // The dev-server text field has its own inner Scrollable.
+        scrollable: find.byType(Scrollable).first,
       );
       await tester.ensureVisible(find.byKey(const ValueKey('delete-data')));
       await tester.pumpAndSettle();
