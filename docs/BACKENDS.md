@@ -21,7 +21,11 @@ app does not care which it talks to.
   scripts); responses conform to the OpenAPI file (`scripts/check_openapi.py`); the app's parsers
   accept both (`app/test/contract`).
 - **Node:** unit tests pass (panchang 15, content 16, dinvishesh 15, mock 11, firebase functions 16).
-  **Never deployed**, so Firestore rules, Scheduler, Secret Manager and Hosting rewrites are untested.
+  **Never deployed**, but on the Firebase emulators (M30) the `api` function behind the Hosting
+  rewrite served 918 spec-conformant documents and passed the smoke test, the Firestore rules denied
+  client reads and writes, and the review tool approved a draft that then appeared in the API (other
+  rashis stayed hidden). That run found and fixed a bug that would have blocked `firebase deploy`
+  (see below). Still untested: Scheduler, Secret Manager, the real Hosting CDN, the scheduled jobs.
 - **Spring:** its test suite passes on H2 and the service ran on a real PostgreSQL 16 (draft, approve,
   restart-safe). **Docker image and compose file never built.** The admin page was driven in headless
   Chromium.

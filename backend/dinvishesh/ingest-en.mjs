@@ -71,7 +71,9 @@ export async function ingestDayEn({ store, monthDay, ...opts }) {
   return { monthDay, source: 'en', candidates: items.length, added, skipped };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Command line entry point. Kept in a function: a top-level `await` anywhere in this module
+// would stop it being require()d, which breaks Cloud Functions' trigger discovery.
+async function main() {
   const { parseArgs } = await import('node:util');
   const { DinviseshStore } = await import('./store.mjs');
   const { values } = parseArgs({ options: {
@@ -82,4 +84,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!contact) throw new Error('set BHAKTI_CONTACT to a contact URL or email for the User-Agent');
   if (!values.day) throw new Error('--day MM-DD is required');
   console.log(JSON.stringify(await ingestDayEn({ store: new DinviseshStore(values.dir), monthDay: values.day, contact })));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => {
+    console.error(e.message ?? e);
+    process.exitCode = 1;
+  });
 }

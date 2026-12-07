@@ -20,6 +20,24 @@ and deploy); that folder is generated and git-ignored.
 
 **Fast path:** after steps 1–4 below, run `backend/firebase/deploy-staging.sh <project-id>` (tests, secret, deploy, smoke test).
 
+## Try it locally on the emulators (no Google account)
+Verified in M30: the real `api` function through the Hosting rewrite, Firestore rules, and the
+review tool, on the Firebase emulators. Needs `firebase-tools` and Java 21 or newer.
+```bash
+cd backend/firebase/functions && npm ci
+echo "WIKIMEDIA_CONTACT=you@example.org" > .env.local   # params the emulator asks for
+echo "ANTHROPIC_API_KEY=dummy" > .secret.local           # not used unless a draft job runs
+cd .. && firebase emulators:start --only functions,firestore,hosting --project demo-bhakti
+# in another shell:
+cd functions && export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 GOOGLE_CLOUD_PROJECT=demo-bhakti
+npm run seed-curated && npm run seed-dev
+python3 ../../../scripts/check_openapi.py http://127.0.0.1:5000     # API matches the spec
+node scripts/smoke.mjs http://127.0.0.1:5000
+```
+(`.env.local` and `.secret.local` are for local use only; do not commit them.) The scheduled
+functions (drafting, ingest, voice) are skipped by the emulator unless the Pub/Sub emulator runs, so
+those, and the live Claude, Wikipedia and Text-to-Speech calls, are still untested.
+
 ## One-time setup (needs your Google account; nothing here exists yet)
 1. Create Firebase projects (staging, prod). Upgrade to the **Blaze** plan
    (Functions, Scheduler and Secret Manager require it; the free quota is

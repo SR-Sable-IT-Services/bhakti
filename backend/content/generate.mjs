@@ -98,7 +98,9 @@ export async function generateWeeks({ weeks = 1, weekStart, ...rest }) {
   return totals;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Command line entry point. Kept in a function: a top-level `await` anywhere in this module
+// would stop it being require()d, which breaks Cloud Functions' trigger discovery.
+async function main() {
   const { parseArgs } = await import('node:util');
   const { FileStore } = await import('./store.mjs');
   const { values } = parseArgs({ options: {
@@ -123,4 +125,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     });
   console.log(JSON.stringify(totals));
   if (totals.failed.length) process.exitCode = 1;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => {
+    console.error(e.message ?? e);
+    process.exitCode = 1;
+  });
 }
