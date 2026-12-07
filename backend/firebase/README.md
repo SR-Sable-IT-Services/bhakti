@@ -34,9 +34,18 @@ npm run seed-curated && npm run seed-dev
 python3 ../../../scripts/check_openapi.py http://127.0.0.1:5000     # API matches the spec
 node scripts/smoke.mjs http://127.0.0.1:5000
 ```
-(`.env.local` and `.secret.local` are for local use only; do not commit them.) The scheduled
-functions (drafting, ingest, voice) are skipped by the emulator unless the Pub/Sub emulator runs, so
-those, and the live Claude, Wikipedia and Text-to-Speech calls, are still untested.
+(`.env.local` and `.secret.local` are for local use only; do not commit them.) The emulator does not
+trigger the scheduled functions (they need the Pub/Sub emulator), so their logic is tested directly:
+
+```bash
+cd backend/firebase && firebase emulators:exec --only firestore,storage --project demo-bhakti \
+  "cd functions && npm run test:emulator --silent"
+```
+`functions/test-emulator/emulator.mjs` runs the real job functions, Firestore stores, Storage uploader
+and API handler against the emulators with stubbed Claude, Wikipedia and Text-to-Speech (8 steps:
+drafts hidden until approved, per-rashi approval, pending Dinvishesh, audio in Storage linked from the
+bundle, and the Storage rules). Still untested: the live Claude, Wikipedia and Text-to-Speech calls, and
+the Scheduler/Secret Manager wiring.
 
 ## One-time setup (needs your Google account; nothing here exists yet)
 1. Create Firebase projects (staging, prod). Upgrade to the **Blaze** plan

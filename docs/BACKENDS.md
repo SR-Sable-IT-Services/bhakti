@@ -25,7 +25,7 @@ app does not care which it talks to.
   rewrite served 918 spec-conformant documents and passed the smoke test, the Firestore rules denied
   client reads and writes, and the review tool approved a draft that then appeared in the API (other
   rashis stayed hidden). That run found and fixed a bug that would have blocked `firebase deploy`
-  (root README, M30). Still untested: Scheduler, Secret Manager, the real Hosting CDN, the scheduled jobs.
+  (root README, M30). The job functions, Firestore stores, Storage uploader and Storage rules were also run against the emulators (M31, with stubbed Claude, Wikipedia and Text-to-Speech). Still untested: Scheduler, Secret Manager, the real Hosting CDN, and the live external calls.
 - **Spring:** its test suite passes on H2 and the service ran on a real PostgreSQL 16 (draft, approve,
   restart-safe). **Docker image and compose file never built.** The admin page was driven in headless
   Chromium.
