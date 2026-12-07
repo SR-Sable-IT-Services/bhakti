@@ -17,6 +17,8 @@ Shared logic (`backend/api`, `panchang`, `content`, `dinvishesh`) is copied
 into `functions/shared` by `npm run sync` (also run automatically before test
 and deploy); that folder is generated and git-ignored.
 
+**Fast path:** after steps 1–4 below, run `backend/firebase/deploy-staging.sh <project-id>` (tests, secret, deploy, smoke test).
+
 ## One-time setup (needs your Google account; nothing here exists yet)
 1. Create Firebase projects (staging, prod). Upgrade to the **Blaze** plan
    (Functions, Scheduler and Secret Manager require it; the free quota is
