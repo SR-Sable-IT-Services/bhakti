@@ -116,14 +116,7 @@ class PluginNotificationScheduler implements NotificationScheduler {
         title: n.title,
         body: n.body,
         payload: n.payload,
-        scheduledDate: tz.TZDateTime(
-          tz.local,
-          n.at.year,
-          n.at.month,
-          n.at.day,
-          n.at.hour,
-          n.at.minute,
-        ),
+        scheduledDate: zonedInstant(n.at, tz.local),
         notificationDetails: details,
         // Inexact needs no exact-alarm permission; a few minutes' drift is
         // fine for a morning update.
@@ -135,3 +128,9 @@ class PluginNotificationScheduler implements NotificationScheduler {
   @override
   Future<void> cancelAll() => _plugin.cancelAllPendingNotifications();
 }
+
+/// The wall-clock time [at] in [zone]. A time that does not exist that day
+/// (spring-forward gap) moves forward; one that happens twice (fall-back)
+/// takes the first occurrence, so the notification never fires twice.
+tz.TZDateTime zonedInstant(DateTime at, tz.Location zone) =>
+    tz.TZDateTime(zone, at.year, at.month, at.day, at.hour, at.minute);
