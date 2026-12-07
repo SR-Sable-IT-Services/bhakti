@@ -98,7 +98,7 @@ The API serves APPROVED content only (the dev profile auto-approves; this setup 
 - Cost: VPS a few USD/month; AI drafting is per call (check current price before enabling); domain yearly.
 
 ## Proposed milestones (say "go" to start any)
-- M38 (repo): `deploy/` folder: systemd unit, Caddyfile, `/etc/bhakti.env.example`, `install.sh` for phases 1-4 (idempotent), checked with `shellcheck`/`systemd-analyze verify` and a dry run on a local Postgres + the real jar.
+- M38 (done): `backend/spring/deploy/` (install.sh, systemd unit, Caddyfile, env example, README); see its README for what was and was not tested.
 - M39 (repo): backup and restore scripts (pg_dump + export), cron example, restore tested on local Postgres.
 - M40 (repo): `deploy.yml` GitHub Actions workflow (build jar, scp, restart, health check, rollback to `.prev`).
 - M41: end-to-end run on your real VPS with the staging app build (needs a server from you; I cannot create one).

@@ -1,0 +1,5 @@
+# Replace the host with your domain (install.sh does it for you).
+api-staging.example.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:8787
+}
