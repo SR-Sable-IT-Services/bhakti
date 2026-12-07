@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/location/domain/city.dart';
@@ -113,6 +114,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             location: _city,
           ),
         );
+    ref.read(telemetryProvider).logEvent(AppEvent.onboardingCompleted);
     // The router redirects to home once the profile exists.
   }
 

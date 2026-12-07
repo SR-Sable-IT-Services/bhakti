@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bhakti/app/router.dart';
+import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
@@ -28,7 +29,10 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp> {
       await ref
           .read(notificationSchedulerProvider)
           .init(
-            onTap: (route) => unawaited(ref.read(routerProvider).push(route)),
+            onTap: (route) {
+              ref.read(telemetryProvider).logEvent(AppEvent.notificationOpened);
+              unawaited(ref.read(routerProvider).push(route));
+            },
           );
       if (mounted) setState(() => _notificationsReady = true);
     } on Object catch (e) {

@@ -50,11 +50,33 @@ android {
         }
     }
 
+    // Release signing comes from android/key.properties (local) or from
+    // BHAKTI_* environment variables (CI). Neither is committed. Without them
+    // the release build falls back to the debug key so local runs still work;
+    // CI refuses such a build (see .github/workflows/release.yml).
+    val keyProps = java.util.Properties().apply {
+        val f = rootProject.file("key.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    fun signing(name: String, env: String) =
+        keyProps.getProperty(name) ?: System.getenv(env)
+    val releaseStoreFile = signing("storeFile", "BHAKTI_KEYSTORE_FILE")
+
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = signing("storePassword", "BHAKTI_KEYSTORE_PASSWORD")
+                keyAlias = signing("keyAlias", "BHAKTI_KEY_ALIAS")
+                keyPassword = signing("keyPassword", "BHAKTI_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }

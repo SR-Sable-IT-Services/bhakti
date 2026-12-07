@@ -1,0 +1,71 @@
+name: CD staging
+
+# Every merge to main that touches the app builds a signed staging APK and
+# sends it to the internal testers group in Firebase App Distribution.
+# Needs the secrets listed in docs/RELEASE.md; without them the job skips.
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/cd-staging.yml"]
+
+concurrency:
+  group: cd-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  distribute:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      HAS_SECRETS: ${{ secrets.FIREBASE_APP_ID_STAGING != '' && secrets.FIREBASE_SERVICE_ACCOUNT_JSON != '' && secrets.BHAKTI_KEYSTORE_B64 != '' }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ "$HAS_SECRETS" != "true" ]; then
+            echo "::warning::Staging distribution skipped: Firebase/keystore secrets are not configured (docs/RELEASE.md)."
+          fi
+      - uses: actions/checkout@v4
+        if: env.HAS_SECRETS == 'true'
+      - uses: actions/setup-java@v4
+        if: env.HAS_SECRETS == 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        if: env.HAS_SECRETS == 'true'
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - name: Restore keystore
+        if: env.HAS_SECRETS == 'true'
+        run: |
+          echo "${{ secrets.BHAKTI_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/bhakti.jks"
+          echo "BHAKTI_KEYSTORE_FILE=$RUNNER_TEMP/bhakti.jks" >> "$GITHUB_ENV"
+      - name: Build staging APK
+        if: env.HAS_SECRETS == 'true'
+        env:
+          BHAKTI_KEYSTORE_PASSWORD: ${{ secrets.BHAKTI_KEYSTORE_PASSWORD }}
+          BHAKTI_KEY_ALIAS: ${{ secrets.BHAKTI_KEY_ALIAS }}
+          BHAKTI_KEY_PASSWORD: ${{ secrets.BHAKTI_KEY_PASSWORD }}
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter build apk --release --flavor staging \
+            --dart-define-from-file=config/staging.json \
+            --build-name "1.0.${{ github.run_number }}" \
+            --build-number "${{ github.run_number }}"
+      - uses: wzieba/Firebase-Distribution-Github-Action@v1
+        if: env.HAS_SECRETS == 'true'
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID_STAGING }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          groups: internal-testers
+          file: app/build/app/outputs/flutter-apk/app-staging-release.apk
+          releaseNotes: "Staging build from ${{ github.sha }}"

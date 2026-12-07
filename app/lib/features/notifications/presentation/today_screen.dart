@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/home/presentation/home_screen.dart';
@@ -48,6 +49,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       voiceScript(l10n, b, name: profile.name),
       lang: profile.lang,
     );
+    ref
+        .read(telemetryProvider)
+        .logEvent(
+          status == VoiceStatus.languageMissing
+              ? AppEvent.voiceUnavailable
+              : AppEvent.voicePlayed,
+          params: {'lang': profile.lang},
+        );
     if (!mounted) return;
     setState(() {
       _speaking = false;

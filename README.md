@@ -44,6 +44,7 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
+M7: release pipeline (staging -> Firebase App Distribution, tag -> Play internal), release signing hooks, telemetry port with crash handlers; see docs/RELEASE.md. Needs your Firebase/Play accounts and secrets before it can run.
 M6: morning notification (next 14 days scheduled locally from cached bundles, re-planned on app open and settings change), tap opens "Your Day" and speaks a summary with on-device TTS; permission and battery guidance in Settings. Not verified on a device yet (see below).
 M5: Dinvishesh (curated + Marathi Wikipedia ingest, review UI, attribution in the app).
 M4: forecast pipeline (draft, validate, review tool, publish-only-approved) and forecast card in the app.
