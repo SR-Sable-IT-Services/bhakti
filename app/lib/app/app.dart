@@ -16,13 +16,40 @@ class BhaktiApp extends ConsumerStatefulWidget {
   ConsumerState<BhaktiApp> createState() => _BhaktiAppState();
 }
 
-class _BhaktiAppState extends ConsumerState<BhaktiApp> {
+class _BhaktiAppState extends ConsumerState<BhaktiApp>
+    with WidgetsBindingObserver {
   bool _notificationsReady = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(_initNotifications());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Travelling across time zones while the app stays in memory: planned
+  // notifications are absolute instants, so re-plan when the zone changed.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !_notificationsReady) return;
+    unawaited(_replanIfZoneChanged());
+  }
+
+  Future<void> _replanIfZoneChanged() async {
+    try {
+      if (await ref.read(notificationSchedulerProvider).refreshTimeZone() &&
+          mounted) {
+        ref.invalidate(morningSyncProvider);
+      }
+    } on Object catch (e) {
+      debugPrint('Time zone check failed: $e');
+    }
   }
 
   Future<void> _initNotifications() async {

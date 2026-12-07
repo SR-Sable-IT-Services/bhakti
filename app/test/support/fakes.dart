@@ -16,6 +16,18 @@ class FakeScheduler implements NotificationScheduler {
     this.onTap = onTap;
   }
 
+  /// What the next [refreshTimeZone] reports.
+  bool zoneChanged = false;
+  int zoneChecks = 0;
+
+  @override
+  Future<bool> refreshTimeZone() async {
+    zoneChecks++;
+    final changed = zoneChanged;
+    zoneChanged = false;
+    return changed;
+  }
+
   @override
   Future<bool> requestPermission() async {
     permissionRequested = true;

@@ -12,6 +12,10 @@ abstract class NotificationScheduler {
   /// notification (also when the tap launched the app).
   Future<void> init({required void Function(String route) onTap});
 
+  /// Re-reads the device time zone; true when it differs from the one the
+  /// current schedule was planned in (so the caller must re-plan).
+  Future<bool> refreshTimeZone();
+
   /// Asks the OS for permission; returns whether notifications may be shown.
   Future<bool> requestPermission();
   Future<bool> areEnabled();
@@ -45,13 +49,7 @@ class PluginNotificationScheduler implements NotificationScheduler {
   @override
   Future<void> init({required void Function(String route) onTap}) async {
     tzdata.initializeTimeZones();
-    try {
-      final zone = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(zone.identifier));
-    } on Object catch (e) {
-      // Falls back to UTC; times would be off, so make it visible in logs.
-      debugPrint('Could not resolve local time zone: $e');
-    }
+    await refreshTimeZone();
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
@@ -72,6 +70,19 @@ class PluginNotificationScheduler implements NotificationScheduler {
     if ((launch?.didNotificationLaunchApp ?? false) && route != null) {
       onTap(route);
     }
+  }
+
+  @override
+  Future<bool> refreshTimeZone() async {
+    final before = tz.local.name;
+    try {
+      final zone = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(zone.identifier));
+    } on Object catch (e) {
+      // Keeps the previous zone; times could be off, so make it visible.
+      debugPrint('Could not resolve local time zone: $e');
+    }
+    return tz.local.name != before;
   }
 
   @override
