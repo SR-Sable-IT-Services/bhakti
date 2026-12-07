@@ -84,7 +84,13 @@ entry is invisible. Panchang is always computed.
   `BHAKTI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `BHAKTI_CONTACT`, `BHAKTI_INGEST=true`.
 - **The Dockerfile and compose file have not been built or run** (no Docker daemon in the
   authoring environment); CI builds the image and smoke-tests the jar on PostgreSQL.
-- Put HTTPS and real auth in front of `/admin` before exposing it.
+- **Reviewer accounts (M19):** set `REVIEWERS=Asha=<token>,Ravi=<token>` (tokens 12+ characters) so
+  each reviewer has a personal token; the history records the token's owner, ignoring any name in
+  the request. `REVIEW_TOKEN` still works as one shared token (the name then comes from the page).
+  After 10 wrong tokens from one address the API answers 429 for 15 minutes (counted per client
+  address in memory, per instance; behind a proxy that address is the proxy's, so also limit at
+  the proxy). Tokens are bearer secrets: serve `/admin` over HTTPS only. No user database,
+  expiry or revocation beyond changing the environment variable.
 
 ## What this is and is not
 - Forecasts depend on date and rashi only (computed for Pune as the reference city, like the

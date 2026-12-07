@@ -1,5 +1,5 @@
 # Staging-style stack: PostgreSQL + the Spring service in review mode.
-# Usage:  REVIEW_TOKEN=<12+ chars> POSTGRES_PASSWORD=<pw> docker compose up --build
+# Usage:  REVIEW_TOKEN=<12+ chars> (or REVIEWERS=Asha=<token>,Ravi=<token>) POSTGRES_PASSWORD=<pw> docker compose up --build
 # Optional: BHAKTI_PROVIDER=anthropic ANTHROPIC_API_KEY=... BHAKTI_CONTACT=you@example.org
 services:
   db:
@@ -22,7 +22,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bhakti
       SPRING_DATASOURCE_USERNAME: bhakti
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
-      REVIEW_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN (12+ chars)}
+      REVIEW_TOKEN: ${REVIEW_TOKEN:-}
+      REVIEWERS: ${REVIEWERS:-}   # Name=token,Name=token (12+ char tokens); set this or REVIEW_TOKEN
       BHAKTI_PROVIDER: ${BHAKTI_PROVIDER:-template}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       BHAKTI_CONTACT: ${BHAKTI_CONTACT:-}

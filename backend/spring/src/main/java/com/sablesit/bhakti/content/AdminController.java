@@ -66,31 +66,31 @@ public class AdminController {
 
     @PutMapping("/entries/{period}/{key}/{rashi}")
     public ObjectNode edit(@PathVariable String period, @PathVariable String key, @PathVariable String rashi,
-                           @RequestBody JsonNode body) {
+                           @RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) {
         checkPeriod(period, key);
         checkRashi(rashi);
-        return forecasts.edit(period, key, rashi, body.get("content"), body.path("reviewer").asText(null));
+        return forecasts.edit(period, key, rashi, body.get("content"), reviewer(req, body));
     }
 
     @PostMapping("/entries/{period}/{key}/{rashi}/approve")
     public ObjectNode approve(@PathVariable String period, @PathVariable String key, @PathVariable String rashi,
-                              @RequestBody JsonNode body) {
+                              @RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) {
         checkPeriod(period, key);
         checkRashi(rashi);
-        return forecasts.approve(period, key, rashi, body.path("reviewer").asText(null));
+        return forecasts.approve(period, key, rashi, reviewer(req, body));
     }
 
     @PostMapping("/entries/{period}/{key}/{rashi}/reject")
     public ObjectNode reject(@PathVariable String period, @PathVariable String key, @PathVariable String rashi,
-                             @RequestBody JsonNode body) {
+                             @RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) {
         checkPeriod(period, key);
         checkRashi(rashi);
-        return forecasts.reject(period, key, rashi, body.path("reviewer").asText(null), body.path("reason").asText(null));
+        return forecasts.reject(period, key, rashi, reviewer(req, body), body.path("reason").asText(null));
     }
 
     /** Drafts a day or a week now (the nightly job does this automatically when enabled). */
     @PostMapping("/draft")
-    public Map<String, Object> draft(@RequestBody JsonNode body) {
+    public Map<String, Object> draft(@RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) {
         String period = body.path("period").asText("day");
         String key = body.path("key").asText("");
         checkPeriod(period, key);
@@ -103,7 +103,7 @@ public class AdminController {
 
     /** Imports Wikipedia candidates for a day (as PENDING). Body: {monthDay: "MM-DD", source: "mr"|"en"|"both"}. */
     @PostMapping("/dinvishesh/import")
-    public Map<String, Object> dinviseshImport(@RequestBody JsonNode body) throws java.io.IOException {
+    public Map<String, Object> dinviseshImport(@RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) throws java.io.IOException {
         String monthDay = body.path("monthDay").asText("");
         String source = body.path("source").asText("both");
         var results = new java.util.ArrayList<Map<String, Object>>();
@@ -120,13 +120,13 @@ public class AdminController {
     }
 
     @PostMapping("/dinvishesh/{id}/approve")
-    public Map<String, Object> dinviseshApprove(@PathVariable String id, @RequestBody JsonNode body) {
-        return view(dinvishesh.approve(id, body.path("reviewer").asText(null)));
+    public Map<String, Object> dinviseshApprove(@PathVariable String id, @RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) {
+        return view(dinvishesh.approve(id, reviewer(req, body)));
     }
 
     @PostMapping("/dinvishesh/{id}/reject")
-    public Map<String, Object> dinviseshReject(@PathVariable String id, @RequestBody JsonNode body) {
-        return view(dinvishesh.reject(id, body.path("reviewer").asText(null)));
+    public Map<String, Object> dinviseshReject(@PathVariable String id, @RequestBody JsonNode body, jakarta.servlet.http.HttpServletRequest req) {
+        return view(dinvishesh.reject(id, reviewer(req, body)));
     }
 
     private Map<String, Object> view(DinviseshItem i) {
@@ -142,6 +142,12 @@ public class AdminController {
         m.put("status", i.getStatus().toLowerCase());
         m.put("reviewedBy", i.getReviewedBy());
         return m;
+    }
+
+    /** A named-token reviewer wins over whatever name the request claims. */
+    private static String reviewer(jakarta.servlet.http.HttpServletRequest req, JsonNode body) {
+        Object named = req.getAttribute(AdminAuth.REVIEWER_ATTR);
+        return named != null ? named.toString() : body.path("reviewer").asText(null);
     }
 
     // ---- errors ----------------------------------------------------------------
