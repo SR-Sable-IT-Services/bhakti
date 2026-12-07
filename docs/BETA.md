@@ -9,7 +9,7 @@ before production for new personal accounts; check current rules).
 - [ ] Backend deployed and the daily content pipeline producing approved bundles
 - [ ] Astrologer reviews the festival/vrat rule list and a sample of forecasts
 - [ ] Privacy policy filled in, hosted, linked in the store listing
-- [ ] App icon and screenshots
+- [ ] App icon (placeholder art) and screenshots (generated, see docs/store/screenshots; re-shoot after real art)
 
 ## Device checklist (nothing below has been verified on a device yet)
 Start with the 30-minute first run in `docs/DEVICE_TEST.md`.

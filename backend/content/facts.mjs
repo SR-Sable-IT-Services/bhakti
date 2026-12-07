@@ -33,6 +33,8 @@ export function buildFacts({ date, rashi, location = 'pune' }) {
 
   const house = ((morningSign - rashiIndex + 12) % 12) + 1;
   const pan = computePanchang({ date, location, lang: 'en' });
+  // Same specials, named in Marathi, so Marathi text never needs Latin-script names.
+  const panMr = computePanchang({ date, location, lang: 'mr' });
   return {
     date,
     weekday: WEEKDAY[new Date(Date.UTC(y, m - 1, d)).getUTCDay()],
@@ -47,6 +49,7 @@ export function buildFacts({ date, rashi, location = 'pune' }) {
       tithi: pan.tithi, paksha: pan.paksha, nakshatra: pan.nakshatra,
       yoga: pan.yoga, month: pan.marathiMonth,
       specials: pan.specials.map((s) => s.name),
+      specialsMr: panMr.specials.map((s) => s.name),
     },
   };
 }

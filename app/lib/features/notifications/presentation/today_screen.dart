@@ -30,7 +30,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   bool _voiceMissing = false;
   bool _autoplayed = false;
 
-  late final VoiceService _voice = ref.read(voiceServiceProvider);
+  // Read up front: a lazy read first happening in dispose() would use `ref`
+  // while the element is being unmounted (a StateError when the user leaves
+  // the screen without ever having used the voice).
+  late final VoiceService _voice;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice = ref.read(voiceServiceProvider);
+  }
 
   @override
   void dispose() {

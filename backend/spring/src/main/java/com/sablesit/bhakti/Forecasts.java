@@ -68,7 +68,8 @@ public final class Forecasts {
         int day = Integer.parseInt(date.substring(8, 10));
         String bala = f.chandraBala();
         Map<String, Object> out = new LinkedHashMap<>();
-        String special = f.specialsEn().isEmpty() ? null : f.specialsEn().get(0);
+        List<String> names = lang.equals("mr") ? f.specialsMr() : f.specialsEn();
+        String special = names.isEmpty() ? null : names.get(0);
         String theme = Data.TEMPLATES.get("THEME").get(lang).get(f.moonHouse() - 1).asText();
         out.put("headline", Data.TEMPLATES.get("FRAME").get(bala).get(lang).get(day % 2).asText());
         out.put("overall", special == null ? theme : special + ". " + theme);

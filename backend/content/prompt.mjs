@@ -9,7 +9,7 @@ Ground rules:
 - Offer gentle, practical guidance ("consider", "a good day to"). Never state certainties or guarantees.
 - Never predict death, illness, accidents, divorce, legal trouble, job loss or specific money amounts. No medical, legal or investment advice. Health lines are general wellbeing only (rest, water, a walk).
 - No fear, no pressure to buy anything, no remedies that cost money.
-- If a special day is listed (for example Ekadashi or Sankashti Chaturthi), mention it respectfully in "overall".
+- If a special day is listed (for example Ekadashi or Sankashti Chaturthi), mention it respectfully in "overall". In Marathi text use the Marathi names (specialsMr, or nameMr in the weekly facts), never Latin-script names.
 - Marathi text must be natural, simple Marathi in Devanagari - the way a thoughtful elder would say it - not a word-for-word translation of the English. English text is a faithful companion version.
 - Lengths (characters): ${Object.entries(MAX_LEN).map(([k, v]) => `${k} <= ${v}`).join(', ')}.
 - luckyColour is a colour name only. luckyNumber is an integer 1-9.

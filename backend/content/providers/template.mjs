@@ -57,7 +57,7 @@ export const templateProvider = {
     const luckyNumber = ((facts.rashiIndex + day) % 9) + 1;
     const out = {};
     for (const lang of ['mr', 'en']) {
-      const special = facts.panchang.specials[0];
+      const special = (lang === 'mr' ? facts.panchang.specialsMr : facts.panchang.specials)[0];
       const frame = FRAME[bala][lang][day % 2];
       const theme = THEME[lang][facts.moonHouseFromRashi - 1];
       out[lang] = {

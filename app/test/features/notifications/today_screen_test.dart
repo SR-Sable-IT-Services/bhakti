@@ -50,6 +50,14 @@ Future<FakeVoice> pump(
 }
 
 void main() {
+  testWidgets('leaving without speaking does not touch ref in dispose', (
+    tester,
+  ) async {
+    await pump(tester, autoplay: false);
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('autoplay speaks the summary once', (tester) async {
     final voice = await pump(tester, autoplay: true);
     expect(voice.spoken, hasLength(1));

@@ -279,3 +279,19 @@ test('review server: weekly entries use their own store, behind the same auth', 
     assert.equal((await weeklyStore.getApproved('2026-12-07', 'mesha')).reviewedBy, 'Asha');
   } finally { server.close(); }
 });
+
+test('Marathi text names special days in Marathi, never in Latin script', async () => {
+  // Every day of a year: wherever a special day is listed, the Marathi overall has no Latin letters.
+  let withSpecial = 0;
+  for (let d = Date.UTC(2026, 0, 1); d < Date.UTC(2027, 0, 1); d += 86400000) {
+    const date = new Date(d).toISOString().slice(0, 10);
+    const facts = buildFacts({ date, rashi: 'karka' });
+    assert.equal(facts.panchang.specialsMr.length, facts.panchang.specials.length, date);
+    if (!facts.panchang.specials.length) continue;
+    withSpecial++;
+    const out = await templateProvider.generate(facts);
+    assert.doesNotMatch(out.mr.overall, /[A-Za-z]/, `${date}: ${out.mr.overall}`);
+    assert.ok(out.en.overall.startsWith(facts.panchang.specials[0]), date);
+  }
+  assert.ok(withSpecial > 100);
+});

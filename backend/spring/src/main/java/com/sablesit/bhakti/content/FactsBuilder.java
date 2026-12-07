@@ -69,6 +69,10 @@ public final class FactsBuilder {
         p.put("month", (String) pan.get("marathiMonth"));
         ArrayNode sp = p.putArray("specials");
         for (Map<String, Object> s : (List<Map<String, Object>>) pan.get("specials")) sp.add((String) s.get("name"));
+        ArrayNode spMr = p.putArray("specialsMr");
+        for (Map<String, Object> s : (List<Map<String, Object>>) Panchang.compute(date, CITY, "mr").get("specials")) {
+            spMr.add((String) s.get("name"));
+        }
         return n;
     }
 
