@@ -12,6 +12,7 @@ before production for new personal accounts; check current rules).
 - [ ] App icon and screenshots
 
 ## Device checklist (nothing below has been verified on a device yet)
+Start with the 30-minute first run in `docs/DEVICE_TEST.md`.
 - [ ] Android 13/14/15: permission prompt, notification fires at set time
 - [ ] Reboot: notifications still scheduled; airplane mode: cached days still notify
 - [ ] Tap notification: opens Your Day, speaks; Marathi voice absent -> message shown

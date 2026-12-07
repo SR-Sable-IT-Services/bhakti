@@ -18,3 +18,5 @@ shown as "Bhakti Dev", so it installs next to the real app later.
 - Verify the download: `sha256sum -c bhakti-dev-1.0.0+1-arm64.apk.sha256`.
 - Rebuild: `scripts/build-apk.sh dev --publish`. Prefer rebuilding over trusting
   a binary in git: CI builds are the source of truth.
+
+First-run test script: `docs/DEVICE_TEST.md`.
