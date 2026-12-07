@@ -1,17 +1,29 @@
 package com.sablesit.bhakti;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import com.sablesit.bhakti.content.DinviseshItem;
+import com.sablesit.bhakti.content.DinviseshService;
+import com.sablesit.bhakti.content.ForecastEntry;
+import com.sablesit.bhakti.content.ForecastService;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.stereotype.Service;
 
 /** Builds the API's JSON documents (docs/api/openapi.yaml). Mirrors backend/api/handler.mjs. */
-public final class Bundles {
-    private Bundles() {}
+@Service
+public class Bundles {
+    private final ForecastService forecasts;
+    private final DinviseshService dinvishesh;
 
-    private static final Map<String, Integer> KIND_ORDER = Map.of("festival", 0, "event", 1, "birth", 2, "death", 3);
+    public Bundles(ForecastService forecasts, DinviseshService dinvishesh) {
+        this.forecasts = forecasts;
+        this.dinvishesh = dinvishesh;
+    }
+
+    private static final com.fasterxml.jackson.databind.ObjectMapper MAPPER = new com.fasterxml.jackson.databind.ObjectMapper();
+    private static final com.fasterxml.jackson.core.type.TypeReference<LinkedHashMap<String, Object>> MAP_TYPE =
+        new com.fasterxml.jackson.core.type.TypeReference<>() {};
 
     private static Map<String, Object> card(String type, Object payload) {
         Map<String, Object> c = new LinkedHashMap<>();
@@ -21,38 +33,38 @@ public final class Bundles {
         return c;
     }
 
-    /** Curated Dinvishesh for the date's month-day, best first, at most five. */
-    static List<Map<String, Object>> dinvishesh(String date, String lang) {
-        String monthDay = date.substring(5);
-        List<JsonNode> rows = new ArrayList<>();
-        for (JsonNode r : Data.DINVISHESH) {
-            if (monthDay.equals(r.get("monthDay").asText()) && r.hasNonNull(lang)) rows.add(r);
-        }
-        rows.sort(Comparator
-            .<JsonNode>comparingInt(r -> KIND_ORDER.get(r.get("kind").asText()))
-            .thenComparing(Comparator.<JsonNode>comparingInt(r -> r.path("year").asInt(0)).reversed()));
+    /** Approved Dinvishesh items for the date, shaped as in the API. */
+    private List<Map<String, Object>> dinviseshItems(String date, String lang) {
         List<Map<String, Object>> items = new ArrayList<>();
-        for (JsonNode r : rows.subList(0, Math.min(5, rows.size()))) {
+        for (DinviseshItem i : dinvishesh.approved(date.substring(5), lang)) {
             Map<String, Object> item = new LinkedHashMap<>();
-            item.put("kind", r.get("kind").asText());
-            if (r.path("year").asInt(0) != 0) item.put("year", r.get("year").asInt());
-            item.put("text", r.get(lang).asText());
+            item.put("kind", i.getKind());
+            if (i.getYear() != null && i.getYear() != 0) item.put("year", i.getYear());
+            item.put("text", DinviseshService.text(i, lang));
+            if (i.getLicense() != null && !i.getLicense().isBlank()) {
+                item.put("source", i.getSourceName());
+                item.put("sourceUrl", i.getSourceUrl());
+            }
             items.add(item);
         }
         return items;
     }
 
-    public static Map<String, Object> bundle(String date, String lang, String rashi, String location) {
+    public Map<String, Object> bundle(String date, String lang, String rashi, String location) {
         List<Map<String, Object>> cards = new ArrayList<>();
         cards.add(card("panchang", Panchang.compute(date, location, lang)));
-        cards.add(card("rashi_prediction", Forecasts.daily(date, rashi, lang)));
+        // Only reviewed (approved) forecasts are ever served; otherwise the card is omitted.
+        forecasts.approvedContent(ForecastEntry.DAY, date, rashi, lang)
+            .ifPresent(c -> cards.add(card("rashi_prediction", MAPPER.convertValue(c, MAP_TYPE))));
         String weekStart = Weeks.weekStartOf(date);
-        Map<String, Object> weekly = new LinkedHashMap<>();
-        weekly.put("weekStart", weekStart);
-        weekly.put("weekEnd", Weeks.weekEndOf(weekStart));
-        weekly.putAll(Forecasts.weekly(weekStart, rashi, lang));
-        cards.add(card("rashi_weekly", weekly));
-        List<Map<String, Object>> items = dinvishesh(date, lang);
+        forecasts.approvedContent(ForecastEntry.WEEK, weekStart, rashi, lang).ifPresent(c -> {
+            Map<String, Object> weekly = new LinkedHashMap<>();
+            weekly.put("weekStart", weekStart);
+            weekly.put("weekEnd", Weeks.weekEndOf(weekStart));
+            weekly.putAll(MAPPER.convertValue(c, MAP_TYPE));
+            cards.add(card("rashi_weekly", weekly));
+        });
+        List<Map<String, Object>> items = dinviseshItems(date, lang);
         if (!items.isEmpty()) cards.add(card("dinvishesh", Map.of("items", items)));
 
         Map<String, Object> b = new LinkedHashMap<>();

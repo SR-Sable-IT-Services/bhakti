@@ -1,0 +1,145 @@
+package com.sablesit.bhakti.content;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.sablesit.bhakti.Forecasts;
+import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Review API. Auth is enforced by {@link AdminAuth}. */
+@RestController
+@RequestMapping("/admin/api")
+public class AdminController {
+    private final ForecastService forecasts;
+    private final DinviseshService dinvishesh;
+
+    public AdminController(ForecastService forecasts, DinviseshService dinvishesh) {
+        this.forecasts = forecasts;
+        this.dinvishesh = dinvishesh;
+    }
+
+    private static void checkRashi(String rashi) {
+        if (!Forecasts.RASHIS.contains(rashi)) throw new IllegalArgumentException("unknown rashi: " + rashi);
+    }
+
+    private static void checkPeriod(String period, String key) {
+        if (!ForecastEntry.DAY.equals(period) && !ForecastEntry.WEEK.equals(period)) {
+            throw new IllegalArgumentException("period must be day or week");
+        }
+        try {
+            LocalDate.parse(key);
+        } catch (java.time.format.DateTimeParseException e) {
+            throw new IllegalArgumentException("key must be YYYY-MM-DD");
+        }
+    }
+
+    // ---- forecasts ----------------------------------------------------------
+
+    /** Entries for a date (period=day) or a week's Monday (period=week). */
+    @GetMapping("/entries")
+    public Map<String, Object> entries(@RequestParam(defaultValue = "day") String period,
+                                       @RequestParam String key) {
+        checkPeriod(period, key);
+        return Map.of("entries", forecasts.list(period, key));
+    }
+
+    @GetMapping("/entries/pending")
+    public Map<String, Object> pending() {
+        return Map.of("entries", forecasts.listByStatus(ForecastEntry.DRAFT));
+    }
+
+    @PutMapping("/entries/{period}/{key}/{rashi}")
+    public ObjectNode edit(@PathVariable String period, @PathVariable String key, @PathVariable String rashi,
+                           @RequestBody JsonNode body) {
+        checkPeriod(period, key);
+        checkRashi(rashi);
+        return forecasts.edit(period, key, rashi, body.get("content"), body.path("reviewer").asText(null));
+    }
+
+    @PostMapping("/entries/{period}/{key}/{rashi}/approve")
+    public ObjectNode approve(@PathVariable String period, @PathVariable String key, @PathVariable String rashi,
+                              @RequestBody JsonNode body) {
+        checkPeriod(period, key);
+        checkRashi(rashi);
+        return forecasts.approve(period, key, rashi, body.path("reviewer").asText(null));
+    }
+
+    @PostMapping("/entries/{period}/{key}/{rashi}/reject")
+    public ObjectNode reject(@PathVariable String period, @PathVariable String key, @PathVariable String rashi,
+                             @RequestBody JsonNode body) {
+        checkPeriod(period, key);
+        checkRashi(rashi);
+        return forecasts.reject(period, key, rashi, body.path("reviewer").asText(null), body.path("reason").asText(null));
+    }
+
+    /** Drafts a day or a week now (the nightly job does this automatically when enabled). */
+    @PostMapping("/draft")
+    public Map<String, Object> draft(@RequestBody JsonNode body) {
+        String period = body.path("period").asText("day");
+        String key = body.path("key").asText("");
+        checkPeriod(period, key);
+        boolean force = body.path("force").asBoolean(false);
+        var r = ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
+        return Map.of("created", r.created(), "skipped", r.skipped());
+    }
+
+    // ---- dinvishesh ------------------------------------------------------------
+
+    @GetMapping("/dinvishesh")
+    public Map<String, Object> dinviseshList(@RequestParam(defaultValue = "pending") String status) {
+        List<DinviseshItem> items = dinvishesh.listByStatus(status.toUpperCase());
+        return Map.of("items", items.stream().map(this::view).toList());
+    }
+
+    @PostMapping("/dinvishesh/{id}/approve")
+    public Map<String, Object> dinviseshApprove(@PathVariable String id, @RequestBody JsonNode body) {
+        return view(dinvishesh.approve(id, body.path("reviewer").asText(null)));
+    }
+
+    @PostMapping("/dinvishesh/{id}/reject")
+    public Map<String, Object> dinviseshReject(@PathVariable String id, @RequestBody JsonNode body) {
+        return view(dinvishesh.reject(id, body.path("reviewer").asText(null)));
+    }
+
+    private Map<String, Object> view(DinviseshItem i) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("id", i.getId());
+        m.put("monthDay", i.getMonthDay());
+        m.put("kind", i.getKind());
+        m.put("year", i.getYear());
+        m.put("mr", i.getTextMr());
+        m.put("en", i.getTextEn());
+        m.put("origin", i.getOrigin());
+        m.put("source", i.getSourceName());
+        m.put("status", i.getStatus().toLowerCase());
+        m.put("reviewedBy", i.getReviewedBy());
+        return m;
+    }
+
+    // ---- errors ----------------------------------------------------------------
+
+    @ExceptionHandler(ForecastService.ReviewException.class)
+    ResponseEntity<Map<String, String>> review(ForecastService.ReviewException e) {
+        return ResponseEntity.status(e.isNotFound() ? HttpStatus.NOT_FOUND : HttpStatus.BAD_REQUEST)
+            .body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler({IllegalArgumentException.class, org.springframework.web.bind.MissingServletRequestParameterException.class,
+        org.springframework.http.converter.HttpMessageNotReadableException.class})
+    ResponseEntity<Map<String, String>> bad(Exception e) {
+        return ResponseEntity.badRequest().body(Map.of("error", String.valueOf(e.getMessage())));
+    }
+}

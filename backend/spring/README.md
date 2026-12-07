@@ -31,11 +31,36 @@ a festival rule in Node fails the Java build until it is ported:
 node scripts/export-data.mjs   # after changing the Node side; commit the result
 ```
 
+## Content store and review (M16)
+Forecasts and Dinvishesh live in a database (Flyway migration `V1__content.sql`).
+The public API serves **only approved** content; a draft, edited or rejected
+entry is invisible. Panchang is always computed.
+
+| Mode | How | Forecasts |
+|---|---|---|
+| Dev (default for `run-dev.sh`) | profile `dev` | template text generated on demand and auto-approved as `dev-auto` |
+| Review workflow | no profile, `REVIEW_TOKEN` set | nothing public until a reviewer approves |
+
+- **Database:** H2 file `./data/bhakti` by default. For PostgreSQL set
+  `SPRING_DATASOURCE_URL=jdbc:postgresql://host/db`, `SPRING_DATASOURCE_USERNAME`,
+  `SPRING_DATASOURCE_PASSWORD`. The migration uses portable SQL, but **only H2 has been run**.
+- **Review page:** open `/admin`, enter the `REVIEW_TOKEN` (12+ characters; with no token the
+  review API answers 503 and stays off) and your name. Pick a day or a week (its Monday),
+  *Draft this period*, then edit / approve / reject each rashi. Validation (banned phrases,
+  length, script, lucky number) blocks approval until fixed; any edit returns the entry to draft.
+  The Dinvishesh tab approves or rejects pending items.
+- **API** (Bearer token): `GET /admin/api/entries?period=day|week&key=YYYY-MM-DD`,
+  `GET /admin/api/entries/pending`, `PUT|POST .../entries/{period}/{key}/{rashi}[/approve|/reject]`,
+  `POST /admin/api/draft {period,key,force}`, `GET /admin/api/dinvishesh?status=pending`,
+  `POST /admin/api/dinvishesh/{id}/approve|reject`.
+- **Nightly drafting:** `bhakti.content.drafting.enabled=true` drafts the next 7 days and 2
+  weeks at 01:30 IST as DRAFT, never overwriting existing entries. The text is the
+  **template wording**; an AI provider (the Node `anthropic` one) has not been ported.
+- Curated Dinvishesh is loaded as approved at startup (git review is its approval).
+  Wikipedia importers have not been ported; `DinviseshService.addPending` is the hook.
+
 ## What this is and is not
-- Forecast text is the **template wording**, not reviewed or AI-written content;
-  every date is served as if approved. It is for development and demos only.
-- No database, no review workflow, no voice audio. Those live in
-  `backend/firebase` (production path). A production Spring deployment would add
-  a content store and the review step first.
-- Forecasts depend on date and rashi only (computed for Pune as the reference
-  city, like the content pipeline); Panchang depends on the chosen city.
+- Forecasts depend on date and rashi only (computed for Pune as the reference city, like the
+  content pipeline); Panchang depends on the chosen city.
+- No voice audio and no user accounts. The review token is a single shared secret: put the
+  service behind HTTPS and real auth before exposing `/admin`.

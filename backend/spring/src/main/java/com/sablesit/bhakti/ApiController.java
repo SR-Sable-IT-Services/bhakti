@@ -17,6 +17,12 @@ import org.springframework.web.bind.annotation.RestController;
 /** GET /v1/bundle, /v1/bundles, /v1/calendar. Bad input is a 400 with {"error": "..."}. */
 @RestController
 public class ApiController {
+    private final Bundles bundles;
+
+    public ApiController(Bundles bundles) {
+        this.bundles = bundles;
+    }
+
     private static final List<String> LANGS = List.of("mr", "en");
     private static final Pattern MONTH = Pattern.compile("^\\d{4}-(0[1-9]|1[0-2])$");
     private static final Pattern DATE = Pattern.compile("^\\d{4}-\\d{2}-\\d{2}$");
@@ -61,11 +67,11 @@ public class ApiController {
                                       @RequestParam(defaultValue = "mr") String lang,
                                       @RequestParam(required = false) String rashi,
                                       @RequestParam(defaultValue = "pune") String location) {
-        return Bundles.bundle(date(date), lang(lang), rashi(rashi), location(location));
+        return bundles.bundle(date(date), lang(lang), rashi(rashi), location(location));
     }
 
     @GetMapping("/v1/bundles")
-    public Map<String, Object> bundles(@RequestParam(required = false) String date,
+    public Map<String, Object> bundleRange(@RequestParam(required = false) String date,
                                        @RequestParam(defaultValue = "7") String days,
                                        @RequestParam(defaultValue = "mr") String lang,
                                        @RequestParam(required = false) String rashi,
@@ -82,7 +88,7 @@ public class ApiController {
         }
         if (n < 1 || n > 14) throw new BadRequest("days must be 1..14");
         List<Map<String, Object>> out = new ArrayList<>();
-        for (int i = 0; i < n; i++) out.add(Bundles.bundle(Weeks.addDays(d, i), l, r, loc));
+        for (int i = 0; i < n; i++) out.add(bundles.bundle(Weeks.addDays(d, i), l, r, loc));
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("bundles", out);
         return body;

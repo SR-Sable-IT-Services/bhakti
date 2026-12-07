@@ -1,0 +1,45 @@
+package com.sablesit.bhakti.content;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+/**
+ * Nightly (01:30 IST): drafts the coming days and weeks as DRAFT for review.
+ * Existing entries, approved or not, are never overwritten. The text comes from
+ * the template provider; an AI provider can replace it behind {@link ForecastService}.
+ */
+@Component
+@ConditionalOnProperty(name = "bhakti.content.drafting.enabled", havingValue = "true")
+public class DraftingJob {
+    private static final Logger LOG = LoggerFactory.getLogger(DraftingJob.class);
+    private final ForecastService forecasts;
+    private final int days;
+    private final int weeks;
+
+    public DraftingJob(ForecastService forecasts, @Value("${bhakti.content.drafting.days:7}") int days,
+                       @Value("${bhakti.content.drafting.weeks:2}") int weeks) {
+        this.forecasts = forecasts;
+        this.days = days;
+        this.weeks = weeks;
+    }
+
+    @Scheduled(cron = "0 30 1 * * *", zone = "Asia/Kolkata")
+    public void nightly() {
+        run(LocalDate.now(ZoneId.of("Asia/Kolkata")));
+    }
+
+    /** Drafts [today, today + days) and the weeks that start on or after this week's Monday. */
+    public void run(LocalDate today) {
+        int created = 0;
+        for (int i = 0; i < days; i++) created += forecasts.draftDay(today.plusDays(i).toString(), false).created();
+        LocalDate monday = LocalDate.parse(com.sablesit.bhakti.Weeks.weekStartOf(today.toString()));
+        for (int i = 0; i < weeks; i++) created += forecasts.draftWeek(monday.plusWeeks(i).toString(), false).created();
+        LOG.info("drafting: {} new drafts", created);
+    }
+}
