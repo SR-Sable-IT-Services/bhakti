@@ -82,11 +82,15 @@ test('nightly draft job: tomorrow onwards, drafts only, idempotent', async () =>
   assert.equal((await run()).created, 0);
 });
 
-test('Dinvishesh ingest job asks for the next days, as pending', async () => {
+test('Dinvishesh ingest job asks both sources for the next days; one failing does not stop the other', async () => {
   const asked = [];
-  await runDinviseshIngest({
+  const results = await runDinviseshIngest({
     store: {}, contact: 'x', now: new Date('2026-12-07T20:30:00Z'), days: 2,
-    ingest: async ({ monthDay }) => { asked.push(monthDay); return {}; },
+    sources: {
+      mr: async ({ monthDay }) => { asked.push(`mr ${monthDay}`); return {}; },
+      en: async ({ monthDay }) => { asked.push(`en ${monthDay}`); throw new Error('429'); },
+    },
   });
-  assert.deepEqual(asked, ['12-09', '12-10']);
+  assert.deepEqual(asked, ['mr 12-09', 'en 12-09', 'mr 12-10', 'en 12-10']);
+  assert.equal(results.filter((r) => r.error).length, 2);
 });

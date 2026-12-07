@@ -50,7 +50,10 @@ export const draftForecasts = onSchedule(
 export const ingestDinvishesh = onSchedule(
   { region: REGION, schedule: '0 2 * * *', timeZone: 'Asia/Kolkata', timeoutSeconds: 300 },
   async () => {
-    console.log(JSON.stringify(await runDinviseshIngest({ store: stores().dinviseshStore, contact: contact.value() })));
+    const results = await runDinviseshIngest({ store: stores().dinviseshStore, contact: contact.value() });
+    console.log(JSON.stringify(results));
+    const failed = results.filter((r) => r.error);
+    if (failed.length === results.length) throw new Error('all Dinvishesh ingests failed');
   },
 );
 

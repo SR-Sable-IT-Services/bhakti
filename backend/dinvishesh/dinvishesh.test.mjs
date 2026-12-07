@@ -171,3 +171,46 @@ test('fetch: sends an identifying User-Agent, retries on 429, handles missing pa
   const always429 = async () => new Response('', { status: 429 });
   await assert.rejects(fetchDayPage('12-08', { fetchImpl: always429, contact: 'c', retries: 2, sleep: async () => {} }), /HTTP 429/);
 });
+
+// ---- English source ----
+import { readFileSync } from 'node:fs';
+import { fetchEnglishFeed, ingestDayEn, parseEnglishFeed } from './ingest-en.mjs';
+
+const enFeed = JSON.parse(readFileSync(new URL('./fixtures/en-onthisday-12-08.json', import.meta.url), 'utf8'));
+
+test('English feed: parses kinds, drops BCE/short/long/Devanagari, ranks Indian items first', () => {
+  const { items, skipped } = parseEnglishFeed(enFeed, '12-08');
+  assert.equal(skipped, 3); // BCE, too short, too long
+  const events = items.filter((i) => i.kind === 'event');
+  assert.equal(events.length, 2);
+  assert.match(events[0].text.en, /Indian Parliament/); // relevance first
+  assert.equal(events[0].year, 1956);
+  assert.ok(items.some((i) => i.kind === 'festival' && i.year === undefined));
+  assert.ok(items.every((i) => i.text.en && !i.text.mr && i.source.license === 'CC BY-SA 4.0'));
+  assert.equal(items[0].source.url, 'https://en.wikipedia.org/wiki/December_8');
+  assert.ok(items.every((i) => validateItem(i).length === 0), 'every candidate passes validation');
+});
+
+test('English ingest: pending until approved, idempotent, shown only to English users', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'bhakti-dv-en-'));
+  const store = new DinviseshStore(dir);
+  const fetchImpl = async () => ({ ok: true, status: 200, json: async () => enFeed });
+  const first = await ingestDayEn({ store, monthDay: '12-08', contact: 'test', fetchImpl });
+  assert.ok(first.added > 0);
+  assert.equal((await ingestDayEn({ store, monthDay: '12-08', contact: 'test', fetchImpl })).added, 0);
+  assert.deepEqual(await store.getApproved('12-08', 'en'), []); // nothing public yet
+  const day = await store.load('12-08');
+  await approveItem(store, { monthDay: '12-08', id: day.items[0].id, reviewer: 'tester' });
+  assert.equal((await store.getApproved('12-08', 'en')).length, 1);
+  assert.equal((await store.getApproved('12-08', 'mr')).length, 0); // no Marathi text
+});
+
+test('English fetch retries on 429 and needs a contact', async () => {
+  await assert.rejects(fetchEnglishFeed('12-08', {}), /contact/);
+  let calls = 0;
+  const fetchImpl = async () => (++calls === 1
+    ? { ok: false, status: 429, headers: { get: () => '1' } }
+    : { ok: true, status: 200, json: async () => ({}) });
+  await fetchEnglishFeed('12-08', { fetchImpl, contact: 'x', sleep: async () => {} });
+  assert.equal(calls, 2);
+});
