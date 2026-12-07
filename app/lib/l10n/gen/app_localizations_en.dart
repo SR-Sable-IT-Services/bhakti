@@ -368,4 +368,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get telemetryConsentBody =>
       'Send crash reports and anonymous usage counts. Your name, birth details, rashi and city are never sent. You can turn this off any time.';
+
+  @override
+  String yamaganda(String value) {
+    return 'Yamaganda: $value';
+  }
+
+  @override
+  String gulika(String value) {
+    return 'Gulika kaal: $value';
+  }
+
+  @override
+  String abhijit(String value) {
+    return 'Abhijit muhurta: $value';
+  }
+
+  @override
+  String brahmaMuhurta(String value) {
+    return 'Brahma muhurta: $value';
+  }
+
+  @override
+  String moonRashi(String value) {
+    return 'Moon sign: $value';
+  }
 }

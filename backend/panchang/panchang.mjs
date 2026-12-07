@@ -33,6 +33,9 @@ export function lunarMonth(ms) {
 
 // Rahu's slot (0-based, of 8 equal parts of the day) by weekday, Sunday = 0.
 const RAHU_SLOT = [7, 1, 6, 4, 5, 3, 2];
+// Same eighths-of-daylight scheme, Sunday first (0-based slot of the 8).
+const YAMAGANDA_SLOT = [4, 3, 2, 1, 0, 6, 5];
+const GULIKA_SLOT = [6, 5, 4, 3, 2, 1, 0];
 
 function karanaName(elong, lang) {
   const k = Math.floor(elong / 6);
@@ -152,6 +155,13 @@ export function computePanchang({ date, location, lang }) {
     sunrise: hhmm(sunrise),
     sunset: hhmm(sunset),
     rahukaal: `${hhmm(rahuStart)}-${hhmm(rahuStart + part)}`,
+    yamaganda: `${hhmm(sunrise + YAMAGANDA_SLOT[weekday] * part)}-${hhmm(sunrise + (YAMAGANDA_SLOT[weekday] + 1) * part)}`,
+    gulika: `${hhmm(sunrise + GULIKA_SLOT[weekday] * part)}-${hhmm(sunrise + (GULIKA_SLOT[weekday] + 1) * part)}`,
+    // Abhijit: the 8th of the 15 daytime muhurtas, i.e. centred on local solar noon.
+    abhijit: `${hhmm((sunrise + sunset) / 2 - (sunset - sunrise) / 30)}-${hhmm((sunrise + sunset) / 2 + (sunset - sunrise) / 30)}`,
+    // Brahma muhurta: 96 to 48 minutes before sunrise.
+    brahmaMuhurta: `${hhmm(sunrise - 96 * 60000)}-${hhmm(sunrise - 48 * 60000)}`,
+    moonRashi: N.RASHI[lang][Math.floor(moonSid / 30)],
     tithiEndsAt: localIso(tithiEnd(sunrise)),
     specials: found.map((s) => ({ name: s[lang] })),
   };

@@ -137,6 +137,11 @@ components:
         sunrise: { type: string, description: "HH:mm local" }
         sunset: { type: string, description: "HH:mm local" }
         rahukaal: { type: string, description: "HH:mm-HH:mm local" }
+        yamaganda: { type: string, description: "HH:mm-HH:mm local (inauspicious)" }
+        gulika: { type: string, description: "HH:mm-HH:mm local (inauspicious)" }
+        abhijit: { type: string, description: "HH:mm-HH:mm local, around solar noon" }
+        brahmaMuhurta: { type: string, description: "HH:mm-HH:mm local, before sunrise" }
+        moonRashi: { type: string, description: "Moon sign at sunrise, named in the request language" }
         tithiEndsAt: { type: string, description: "Local time the sunrise tithi ends, YYYY-MM-DDTHH:mm (may be the next day)" }
         specials:
           type: array

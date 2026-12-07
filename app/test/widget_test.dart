@@ -62,6 +62,8 @@ void main() {
           karana: 'बव',
           marathiMonth: 'कार्तिक',
           rahukaal: '08:00-09:30',
+          abhijit: '12:03-12:48',
+          moonRashi: 'तूळ',
           tithiEndsAt: '2026-12-08T04:10',
           specials: [PanchangSpecial(name: 'संकष्टी चतुर्थी')],
         ),
@@ -87,6 +89,8 @@ void main() {
     );
     expect(find.text('मास: कार्तिक'), findsOneWidget);
     expect(find.text('राहूकाळ: 08:00-09:30'), findsOneWidget);
+    expect(find.text('अभिजित मुहूर्त: 12:03-12:48'), findsOneWidget);
+    expect(find.text('चंद्र रास: तूळ'), findsOneWidget);
   });
 
   testWidgets('home shows the reviewed forecast, or no forecast card', (

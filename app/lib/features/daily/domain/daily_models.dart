@@ -83,6 +83,11 @@ class PanchangCard extends DailyCard {
     this.marathiMonth,
     this.rahukaal,
     this.tithiEndsAt,
+    this.yamaganda,
+    this.gulika,
+    this.abhijit,
+    this.brahmaMuhurta,
+    this.moonRashi,
   });
 
   factory PanchangCard.fromPayload(Map<String, dynamic> p) => PanchangCard(
@@ -95,6 +100,11 @@ class PanchangCard extends DailyCard {
     karana: p['karana'] as String?,
     marathiMonth: p['marathiMonth'] as String?,
     rahukaal: p['rahukaal'] as String?,
+    yamaganda: p['yamaganda'] as String?,
+    gulika: p['gulika'] as String?,
+    abhijit: p['abhijit'] as String?,
+    brahmaMuhurta: p['brahmaMuhurta'] as String?,
+    moonRashi: p['moonRashi'] as String?,
     specials: [
       for (final s in (p['specials'] as List<dynamic>))
         PanchangSpecial.fromJson(s as Map<String, dynamic>),
@@ -110,6 +120,11 @@ class PanchangCard extends DailyCard {
   final String? karana;
   final String? marathiMonth;
   final String? rahukaal;
+  final String? yamaganda;
+  final String? gulika;
+  final String? abhijit;
+  final String? brahmaMuhurta;
+  final String? moonRashi;
 
   /// Local `YYYY-MM-DDTHH:mm` when the sunrise tithi ends.
   final String? tithiEndsAt;

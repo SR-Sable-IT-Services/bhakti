@@ -314,5 +314,45 @@
     }
   },
   "telemetryConsentTitle": "अ‍ॅप सुधारण्यासाठी मदत करा",
-  "telemetryConsentBody": "क्रॅश अहवाल आणि अनामिक वापराची माहिती पाठवा. तुमचे नाव, जन्मतपशील, रास किंवा शहर कधीही पाठवले जात नाही. केव्हाही बंद करता येते."
+  "telemetryConsentBody": "क्रॅश अहवाल आणि अनामिक वापराची माहिती पाठवा. तुमचे नाव, जन्मतपशील, रास किंवा शहर कधीही पाठवले जात नाही. केव्हाही बंद करता येते.",
+  "yamaganda": "यमगंड: {value}",
+  "@yamaganda": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gulika": "गुलिक काळ: {value}",
+  "@gulika": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "abhijit": "अभिजित मुहूर्त: {value}",
+  "@abhijit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "brahmaMuhurta": "ब्रह्म मुहूर्त: {value}",
+  "@brahmaMuhurta": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "moonRashi": "चंद्र रास: {value}",
+  "@moonRashi": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

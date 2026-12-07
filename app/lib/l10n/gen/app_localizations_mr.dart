@@ -367,4 +367,29 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get telemetryConsentBody =>
       'क्रॅश अहवाल आणि अनामिक वापराची माहिती पाठवा. तुमचे नाव, जन्मतपशील, रास किंवा शहर कधीही पाठवले जात नाही. केव्हाही बंद करता येते.';
+
+  @override
+  String yamaganda(String value) {
+    return 'यमगंड: $value';
+  }
+
+  @override
+  String gulika(String value) {
+    return 'गुलिक काळ: $value';
+  }
+
+  @override
+  String abhijit(String value) {
+    return 'अभिजित मुहूर्त: $value';
+  }
+
+  @override
+  String brahmaMuhurta(String value) {
+    return 'ब्रह्म मुहूर्त: $value';
+  }
+
+  @override
+  String moonRashi(String value) {
+    return 'चंद्र रास: $value';
+  }
 }

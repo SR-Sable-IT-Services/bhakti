@@ -81,3 +81,38 @@ test('lunarMonth is consistent across a month boundary', () => {
 test('unknown location is rejected', () => {
   assert.throws(() => computePanchang({ date: '2026-12-07', location: 'nowhere', lang: 'en' }));
 });
+
+test('muhurta windows: well-formed, ordered and consistent with sunrise/sunset', () => {
+  const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  for (const loc of LOCATIONS) {
+    const r = computePanchang({ date: '2026-12-07', location: loc.key, lang: 'en' });
+    const rise = toMin(r.sunrise);
+    const set = toMin(r.sunset);
+    for (const k of ['rahukaal', 'yamaganda', 'gulika', 'abhijit', 'brahmaMuhurta']) {
+      assert.match(r[k], /^\d\d:\d\d-\d\d:\d\d$/, `${loc.key} ${k}`);
+    }
+    for (const k of ['rahukaal', 'yamaganda', 'gulika']) {
+      const [a, b] = r[k].split('-').map(toMin);
+      assert.ok(a >= rise - 1 && b <= set + 1 && b > a, `${loc.key} ${k} within daylight`);
+    }
+    const [a, b] = r.abhijit.split('-').map(toMin);
+    assert.ok(Math.abs((a + b) / 2 - (rise + set) / 2) <= 1, 'abhijit centred on solar noon');
+    assert.ok(Math.abs(b - a - (set - rise) / 15) <= 1.5, `abhijit is one daytime muhurta (1/15 of daylight), got ${b - a}`);
+    const [c, d] = r.brahmaMuhurta.split('-').map(toMin);
+    assert.ok(Math.abs(rise - d - 48) <= 1 && Math.abs(d - c - 48) <= 1);
+  }
+});
+
+test('rahu, yamaganda and gulika never overlap on a day', () => {
+  const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  for (let d = 7; d <= 13; d++) {
+    const r = computePanchang({ date: `2026-12-${String(d).padStart(2, '0')}`, location: 'pune', lang: 'en' });
+    const spans = ['rahukaal', 'yamaganda', 'gulika'].map((k) => r[k].split('-').map(toMin)).sort((x, y) => x[0] - y[0]);
+    for (let i = 1; i < spans.length; i++) assert.ok(spans[i][0] >= spans[i - 1][1] - 1, `day ${d}`);
+  }
+});
+
+test('moon rashi is named in both languages', () => {
+  assert.match(p('2026-12-07', 'pune', 'mr').moonRashi, /^[\u0900-\u097F]+$/);
+  assert.match(p('2026-12-07', 'pune', 'en').moonRashi, /\(/);
+});

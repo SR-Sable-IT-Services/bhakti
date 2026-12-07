@@ -688,6 +688,36 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'क्रॅश अहवाल आणि अनामिक वापराची माहिती पाठवा. तुमचे नाव, जन्मतपशील, रास किंवा शहर कधीही पाठवले जात नाही. केव्हाही बंद करता येते.'**
   String get telemetryConsentBody;
+
+  /// No description provided for @yamaganda.
+  ///
+  /// In mr, this message translates to:
+  /// **'यमगंड: {value}'**
+  String yamaganda(String value);
+
+  /// No description provided for @gulika.
+  ///
+  /// In mr, this message translates to:
+  /// **'गुलिक काळ: {value}'**
+  String gulika(String value);
+
+  /// No description provided for @abhijit.
+  ///
+  /// In mr, this message translates to:
+  /// **'अभिजित मुहूर्त: {value}'**
+  String abhijit(String value);
+
+  /// No description provided for @brahmaMuhurta.
+  ///
+  /// In mr, this message translates to:
+  /// **'ब्रह्म मुहूर्त: {value}'**
+  String brahmaMuhurta(String value);
+
+  /// No description provided for @moonRashi.
+  ///
+  /// In mr, this message translates to:
+  /// **'चंद्र रास: {value}'**
+  String moonRashi(String value);
 }
 
 class _AppLocalizationsDelegate

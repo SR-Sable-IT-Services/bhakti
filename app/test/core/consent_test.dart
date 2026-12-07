@@ -22,9 +22,7 @@ class _Backend implements Telemetry {
 }
 
 Future<(ProviderContainer, _Backend)> make([bool? stored]) async {
-  SharedPreferences.setMockInitialValues({
-    TelemetryConsent.prefsKey: ?stored,
-  });
+  SharedPreferences.setMockInitialValues({TelemetryConsent.prefsKey: ?stored});
   final backend = _Backend();
   final c = ProviderContainer(
     overrides: [

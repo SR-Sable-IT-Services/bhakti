@@ -152,6 +152,11 @@ List<String> _panchangLines(
     if (c.yoga != null && c.karana != null) l10n.yogaKarana(c.yoga!, c.karana!),
     if (c.marathiMonth != null) l10n.lunarMonth(c.marathiMonth!),
     l10n.sunriseSunset(c.sunrise, c.sunset),
+    if (c.moonRashi != null) l10n.moonRashi(c.moonRashi!),
+    if (c.brahmaMuhurta != null) l10n.brahmaMuhurta(c.brahmaMuhurta!),
+    if (c.abhijit != null) l10n.abhijit(c.abhijit!),
     if (c.rahukaal != null) l10n.rahukaal(c.rahukaal!),
+    if (c.yamaganda != null) l10n.yamaganda(c.yamaganda!),
+    if (c.gulika != null) l10n.gulika(c.gulika!),
   ];
 }

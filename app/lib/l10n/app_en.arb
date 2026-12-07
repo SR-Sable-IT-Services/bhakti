@@ -314,5 +314,45 @@
     }
   },
   "telemetryConsentTitle": "Help improve the app",
-  "telemetryConsentBody": "Send crash reports and anonymous usage counts. Your name, birth details, rashi and city are never sent. You can turn this off any time."
+  "telemetryConsentBody": "Send crash reports and anonymous usage counts. Your name, birth details, rashi and city are never sent. You can turn this off any time.",
+  "yamaganda": "Yamaganda: {value}",
+  "@yamaganda": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gulika": "Gulika kaal: {value}",
+  "@gulika": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "abhijit": "Abhijit muhurta: {value}",
+  "@abhijit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "brahmaMuhurta": "Brahma muhurta: {value}",
+  "@brahmaMuhurta": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "moonRashi": "Moon sign: {value}",
+  "@moonRashi": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }
