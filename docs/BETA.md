@@ -33,3 +33,10 @@ notification time reliable? Is the voice summary too long?
 - Compare festival dates for the current year with a trusted Marathi panchang (esp. Holi, Dussehra, Diwali days, Raksha Bandhan, Sankranti) and report differences.
 - Turn on Settings → Festival reminders; the evening before a festival (20:00) a reminder should arrive; tapping it opens that month.
 - Airplane mode: a month already opened still shows.
+
+## Home-screen widget (M15, Android)
+- Long-press the home screen → Widgets → Bhakti → add it. It should show today's tithi (festival first on a festival day), the rashi headline and "Next: <festival>, <date>". Tap opens the app.
+- Leave the phone overnight: after ~00:01 the widget should show the new date's entry without opening the app. Note on phones with aggressive battery saving whether it flips late.
+- Turn notifications off in system settings, open the app once: the widget should still update.
+- Airplane mode for a few days after opening the app online: the widget keeps working for the downloaded 14 days, then shows "Open Bhakti".
+- Settings → Delete my data: the widget should go blank/"Open Bhakti".
