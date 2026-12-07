@@ -77,6 +77,12 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## HTTP caching (M25)
+Public `GET /v1/**` responses carry an `ETag` (revalidate with `If-None-Match` for a 304) and
+`Cache-Control: public, max-age=300` (`bhakti.http.max-age-seconds`, 0 turns it off); errors and
+`/admin/api/**` are never cached. Five minutes is deliberate: a reviewer's edit should reach users
+quickly. A CDN in front can use this to absorb the morning peak; not tested behind a real CDN.
+
 ## App contract test (M22)
 `app/test/contract/backend_contract_test.dart` runs the Flutter app's own API client and parsers
 against a live backend: all 12 rashis x 2 languages x 3 cities, a 7-day window, and 12 calendar
