@@ -43,7 +43,7 @@ entry is invisible. Panchang is always computed.
 
 - **Database:** H2 file `./data/bhakti` by default. For PostgreSQL set
   `SPRING_DATASOURCE_URL=jdbc:postgresql://host/db`, `SPRING_DATASOURCE_USERNAME`,
-  `SPRING_DATASOURCE_PASSWORD`. The migration uses portable SQL, but **only H2 has been run**.
+  `SPRING_DATASOURCE_PASSWORD`. Verified on PostgreSQL 16 (migration, drafting, review flow, packaged jar).
 - **Review page:** open `/admin`, enter the `REVIEW_TOKEN` (12+ characters; with no token the
   review API answers 503 and stays off) and your name. Pick a day or a week (its Monday),
   *Draft this period*, then edit / approve / reject each rashi. Validation (banned phrases,
@@ -76,6 +76,15 @@ entry is invisible. Panchang is always computed.
   Approving an item now runs the Node `validateItem` checks (kind, year, length 220, script).
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
+
+## Deploying (M18)
+- `GET /healthz` returns 200 `{"status":"ok"}` only while the database answers (503 otherwise).
+- `docker compose up --build` (in this folder, with `POSTGRES_PASSWORD` and `REVIEW_TOKEN` set)
+  starts PostgreSQL plus the service in review mode with nightly drafting on. Optional:
+  `BHAKTI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `BHAKTI_CONTACT`, `BHAKTI_INGEST=true`.
+- **The Dockerfile and compose file have not been built or run** (no Docker daemon in the
+  authoring environment); CI builds the image and smoke-tests the jar on PostgreSQL.
+- Put HTTPS and real auth in front of `/admin` before exposing it.
 
 ## What this is and is not
 - Forecasts depend on date and rashi only (computed for Pune as the reference city, like the

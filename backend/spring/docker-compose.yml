@@ -1,0 +1,31 @@
+# Staging-style stack: PostgreSQL + the Spring service in review mode.
+# Usage:  REVIEW_TOKEN=<12+ chars> POSTGRES_PASSWORD=<pw> docker compose up --build
+# Optional: BHAKTI_PROVIDER=anthropic ANTHROPIC_API_KEY=... BHAKTI_CONTACT=you@example.org
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bhakti
+      POSTGRES_USER: bhakti
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bhakti"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8787:8787"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bhakti
+      SPRING_DATASOURCE_USERNAME: bhakti
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      REVIEW_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN (12+ chars)}
+      BHAKTI_PROVIDER: ${BHAKTI_PROVIDER:-template}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      BHAKTI_CONTACT: ${BHAKTI_CONTACT:-}
+      BHAKTI_DRAFTING: "true"
+volumes:
+  pgdata:

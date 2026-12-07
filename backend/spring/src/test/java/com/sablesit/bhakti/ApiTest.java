@@ -45,6 +45,13 @@ class ApiTest {
     }
 
     @Test
+    void healthzReportsDatabaseUp() throws Exception {
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/healthz"))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.status").value("ok"));
+    }
+
+    @Test
     void bundleHasPanchangForecastWeeklyCardsInOrder() throws Exception {
         mvc.perform(get("/v1/bundle?date=2026-12-07&rashi=mesha"))
             .andExpect(status().isOk())

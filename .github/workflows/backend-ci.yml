@@ -54,3 +54,17 @@ jobs:
       - name: Build and test
         run: ./gradlew test bootJar
         working-directory: backend/spring
+      - name: Smoke test on PostgreSQL
+        run: |
+          docker run -d --name pg -e POSTGRES_DB=bhakti -e POSTGRES_USER=bhakti -e POSTGRES_PASSWORD=bhakti -p 5432:5432 postgres:16
+          for i in $(seq 30); do docker exec pg pg_isready -U bhakti && break; sleep 2; done
+          SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/bhakti SPRING_DATASOURCE_USERNAME=bhakti \
+            SPRING_DATASOURCE_PASSWORD=bhakti REVIEW_TOKEN=ci-token-123456789 PORT=8099 \
+            java -jar build/libs/bhakti-backend-0.1.0.jar > app.log 2>&1 &
+          for i in $(seq 40); do curl -sf localhost:8099/healthz && break; sleep 2; done
+          curl -sf localhost:8099/healthz
+          curl -sf -X POST -H "Authorization: Bearer ci-token-123456789" -H "Content-Type: application/json" \
+            -d '{"period":"day","key":"2026-12-08"}' localhost:8099/admin/api/draft | grep '"created":12'
+        working-directory: backend/spring
+      - name: Docker image builds
+        run: docker build -t bhakti-spring backend/spring
