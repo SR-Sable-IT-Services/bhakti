@@ -2,10 +2,10 @@ name: App CI
 
 on:
   pull_request:
-    paths: ["app/**", "backend/panchang/locations.json", ".github/workflows/app-ci.yml"]
+    paths: ["app/**", "backend/panchang/locations.json", "backend/spring/**", ".github/workflows/app-ci.yml"]
   push:
     branches: [main]
-    paths: ["app/**", "backend/panchang/locations.json", ".github/workflows/app-ci.yml"]
+    paths: ["app/**", "backend/panchang/locations.json", "backend/spring/**", ".github/workflows/app-ci.yml"]
 
 concurrency:
   group: app-ci-${{ github.ref }}
@@ -44,6 +44,36 @@ jobs:
         with:
           name: bhakti-dev-debug-apk
           path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
+
+  contract:
+    # The app's real parsers against the running Spring service (dev profile).
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - name: Start the Spring service
+        working-directory: backend/spring
+        run: |
+          SPRING_PROFILES_ACTIVE=dev PORT=8787 SPRING_DATASOURCE_URL='jdbc:h2:mem:ci;MODE=PostgreSQL;DB_CLOSE_DELAY=-1' \
+            ./gradlew bootRun -q > ../../spring.log 2>&1 &
+          for i in $(seq 60); do curl -sf localhost:8787/healthz && break; sleep 2; done
+          curl -sf localhost:8787/healthz
+      - name: Contract test
+        working-directory: app
+        run: |
+          flutter pub get
+          BHAKTI_API=http://localhost:8787 BHAKTI_EXPECT_FORECASTS=1 flutter test test/contract
 
   ios-flavors:
     # Keeps the generated iOS project in sync with scripts/setup_flavors.rb.
