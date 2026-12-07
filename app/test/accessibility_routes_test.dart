@@ -4,6 +4,8 @@
 import 'package:bhakti/app/app.dart';
 import 'package:bhakti/app/router.dart';
 import 'package:bhakti/core/config/app_config.dart';
+import 'package:bhakti/features/calendar/data/calendar_providers.dart';
+import 'package:bhakti/features/calendar/domain/calendar_models.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
@@ -61,8 +63,34 @@ void main() {
           overrides: [
             sharedPreferencesProvider.overrideWithValue(sp),
             todayBundleProvider.overrideWith((_) async => bundle),
+            calendarMonthProvider.overrideWith(
+              (ref, month) async => CalendarMonth(
+                month: month,
+                days: [
+                  for (var d = 1; d <= 28; d++)
+                    CalendarDay(
+                      date: '$month-${d.toString().padLeft(2, '0')}',
+                      tithi: 'Pratipada',
+                      paksha: 'shukla',
+                      specials: [
+                        if (d % 7 == 0)
+                          const CalendarSpecial(
+                            name: 'Ekadashi',
+                            festival: false,
+                          ),
+                        if (d % 9 == 0)
+                          const CalendarSpecial(
+                            name: 'Lakshmi Pujan',
+                            festival: true,
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
             dayBundleProvider.overrideWith((ref, _) async => bundle),
             notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+            voiceServiceProvider.overrideWithValue(FakeVoice()),
             appConfigProvider.overrideWithValue(
               const AppConfig(
                 flavor: Flavor.dev,
@@ -87,6 +115,10 @@ void main() {
         // The route really rendered (not bounced to onboarding or an error).
         expect(container.read(routerProvider).state.matchedLocation, route);
         expect(find.byType(Scaffold), findsWidgets);
+        if (route == '/calendar') expect(find.text('Ekadashi'), findsWidgets);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
       });
     }
   }
