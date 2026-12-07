@@ -21,7 +21,7 @@ Start with the 30-minute first run in `docs/DEVICE_TEST.md`.
 - [ ] iOS: background refresh is best-effort and may run rarely or not at all; confirm in Settings > Background App Refresh
 - [ ] Xiaomi/Oppo/Samsung battery-saver: delay behaviour and the in-app guidance
 - [ ] Timezone / DST change; change notification time in Settings -> reschedules
-- [ ] TalkBack pass; 200% font size; dark mode
+- [ ] TalkBack pass; 200% font size; dark mode (tests cover overflow, tap targets and contrast for both; a person still needs to look)
 - [ ] Delete my data clears profile and cached bundles
 - [ ] iOS (after flavors/signing exist): permission, delivery, TTS voice
 

@@ -37,89 +37,114 @@ const List<DailyCard> _cards = [
 ];
 
 void main() {
-  for (final lang in ['mr', 'en']) {
-    for (final route in ['/', '/today', '/calendar', '/about', '/settings']) {
-      testWidgets('$route ($lang) fits at 200% text on 320x568', (
-        tester,
-      ) async {
-        SharedPreferences.setMockInitialValues({
-          'profile': '{"lang":"$lang","rashi":"mesha"}',
-        });
-        final sp = await SharedPreferences.getInstance();
-        tester.view
-          ..physicalSize = const Size(320, 568) * 2
-          ..devicePixelRatio = 2;
-        tester.platformDispatcher.textScaleFactorTestValue = 2;
-        addTearDown(tester.view.reset);
-        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        final bundle = DailyBundle(
-          date: '2026-12-07',
-          lang: lang,
-          rashi: Rashi.mesha,
-          location: 'pune',
-          cards: _cards,
-        );
-        final container = ProviderContainer(
-          overrides: [
-            sharedPreferencesProvider.overrideWithValue(sp),
-            todayBundleProvider.overrideWith((_) async => bundle),
-            calendarMonthProvider.overrideWith(
-              (ref, month) async => CalendarMonth(
-                month: month,
-                days: [
-                  for (var d = 1; d <= 28; d++)
-                    CalendarDay(
-                      date: '$month-${d.toString().padLeft(2, '0')}',
-                      tithi: 'Pratipada',
-                      paksha: 'shukla',
-                      specials: [
-                        if (d % 7 == 0)
-                          const CalendarSpecial(
-                            name: 'Ekadashi',
-                            festival: false,
-                          ),
-                        if (d % 9 == 0)
-                          const CalendarSpecial(
-                            name: 'Lakshmi Pujan',
-                            festival: true,
-                          ),
-                      ],
-                    ),
-                ],
+  for (final dark in [false, true]) {
+    for (final lang in ['mr', 'en']) {
+      for (final route in ['/', '/today', '/calendar', '/about', '/settings']) {
+        testWidgets(
+          '$route ($lang${dark ? ', dark' : ''}) fits at 200% text on 320x568',
+          (tester) async {
+            SharedPreferences.setMockInitialValues({
+              'profile': '{"lang":"$lang","rashi":"mesha"}',
+            });
+            final sp = await SharedPreferences.getInstance();
+            tester.view
+              ..physicalSize = const Size(320, 568) * 2
+              ..devicePixelRatio = 2;
+            tester.platformDispatcher.textScaleFactorTestValue = 2;
+            tester.platformDispatcher.platformBrightnessTestValue = dark
+                ? Brightness.dark
+                : Brightness.light;
+            addTearDown(
+              tester.platformDispatcher.clearPlatformBrightnessTestValue,
+            );
+            addTearDown(tester.view.reset);
+            addTearDown(
+              tester.platformDispatcher.clearTextScaleFactorTestValue,
+            );
+            final bundle = DailyBundle(
+              date: '2026-12-07',
+              lang: lang,
+              rashi: Rashi.mesha,
+              location: 'pune',
+              cards: _cards,
+            );
+            final container = ProviderContainer(
+              overrides: [
+                sharedPreferencesProvider.overrideWithValue(sp),
+                todayBundleProvider.overrideWith((_) async => bundle),
+                calendarMonthProvider.overrideWith(
+                  (ref, month) async => CalendarMonth(
+                    month: month,
+                    days: [
+                      for (var d = 1; d <= 28; d++)
+                        CalendarDay(
+                          date: '$month-${d.toString().padLeft(2, '0')}',
+                          tithi: 'Pratipada',
+                          paksha: 'shukla',
+                          specials: [
+                            if (d % 7 == 0)
+                              const CalendarSpecial(
+                                name: 'Ekadashi',
+                                festival: false,
+                              ),
+                            if (d % 9 == 0)
+                              const CalendarSpecial(
+                                name: 'Lakshmi Pujan',
+                                festival: true,
+                              ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+                dayBundleProvider.overrideWith((ref, _) async => bundle),
+                notificationSchedulerProvider.overrideWithValue(
+                  FakeScheduler(),
+                ),
+                voiceServiceProvider.overrideWithValue(FakeVoice()),
+                appConfigProvider.overrideWithValue(
+                  const AppConfig(
+                    flavor: Flavor.dev,
+                    apiBaseUrl: 'http://api.test',
+                  ),
+                ),
+                morningSyncProvider.overrideWithValue(null),
+                backgroundSyncProvider.overrideWithValue(null),
+              ],
+            );
+            addTearDown(container.dispose);
+            await tester.pumpWidget(
+              UncontrolledProviderScope(
+                container: container,
+                child: const BhaktiApp(),
               ),
-            ),
-            dayBundleProvider.overrideWith((ref, _) async => bundle),
-            notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
-            voiceServiceProvider.overrideWithValue(FakeVoice()),
-            appConfigProvider.overrideWithValue(
-              const AppConfig(
-                flavor: Flavor.dev,
-                apiBaseUrl: 'http://api.test',
-              ),
-            ),
-            morningSyncProvider.overrideWithValue(null),
-            backgroundSyncProvider.overrideWithValue(null),
-          ],
+            );
+            await tester.pumpAndSettle();
+            container.read(routerProvider).go(route);
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+            // The route really rendered (not bounced to onboarding or an error).
+            expect(container.read(routerProvider).state.matchedLocation, route);
+            expect(find.byType(Scaffold), findsWidgets);
+            expect(
+              Theme.of(tester.element(find.byType(Scaffold).first)).brightness,
+              dark ? Brightness.dark : Brightness.light,
+            );
+            if (route == '/calendar') {
+              expect(find.text('Ekadashi'), findsWidgets);
+            }
+            await expectLater(
+              tester,
+              meetsGuideline(androidTapTargetGuideline),
+            );
+            await expectLater(
+              tester,
+              meetsGuideline(labeledTapTargetGuideline),
+            );
+            await expectLater(tester, meetsGuideline(textContrastGuideline));
+          },
         );
-        addTearDown(container.dispose);
-        await tester.pumpWidget(
-          UncontrolledProviderScope(
-            container: container,
-            child: const BhaktiApp(),
-          ),
-        );
-        await tester.pumpAndSettle();
-        container.read(routerProvider).go(route);
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        // The route really rendered (not bounced to onboarding or an error).
-        expect(container.read(routerProvider).state.matchedLocation, route);
-        expect(find.byType(Scaffold), findsWidgets);
-        if (route == '/calendar') expect(find.text('Ekadashi'), findsWidgets);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(textContrastGuideline));
-      });
+      }
     }
   }
 }
