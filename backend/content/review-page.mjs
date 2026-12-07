@@ -17,7 +17,7 @@ textarea{min-height:3.2em}label{display:block;font-size:12px;color:#666;margin-t
 .err{color:#a00}.warn{color:#a60}pre{background:#f7f7f7;padding:8px;overflow:auto;font-size:12px}
 button{padding:8px 14px;margin-right:8px;font:inherit}
 </style></head><body>
-<div id="side"><label>Date</label><input id="date" type="date"><div id="list"></div></div>
+<div id="side"><p><a id="kind" href="#"></a></p><label id="datelabel">Date</label><input id="date" type="date"><div id="list"></div></div>
 <div id="main"><p>Pick a rashi.</p></div>
 <script>
 const FIELDS=['headline','overall','career','money','health','relations','luckyColour','luckyNumber','caution'];
@@ -28,9 +28,12 @@ const el=(tag,props={},...kids)=>{const e=document.createElement(tag);Object.ass
 async function api(method,path,body){
   const r=await fetch(path,{method,headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
   const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+const WEEKLY=new URLSearchParams(location.search).get('kind')==='weekly';const API=WEEKLY?'/api/weekly':'/api';
+$('#kind').textContent=WEEKLY?'Switch to daily review':'Switch to weekly review';$('#kind').href=WEEKLY?'/':'/?kind=weekly';
+if(WEEKLY)$('#datelabel').textContent='Week starting (Monday)';
 let current=null;
 async function loadList(){
-  const {entries}=await api('GET','/api/entries?date='+$('#date').value);
+  const {entries}=await api('GET',API+'/entries?date='+$('#date').value);
   const list=$('#list');list.replaceChildren();
   if(!entries.length)list.append(el('p',{textContent:'No drafts for this date.'}));
   for(const e of entries){
@@ -40,7 +43,7 @@ function show(e){
   current=e;const m=$('#main');m.replaceChildren();
   m.append(el('h2',{textContent:e.rashi+' - '+e.date}),el('div',{textContent:'source: '+e.source+(e.reviewedBy?' | reviewed by '+e.reviewedBy:'')}));
   const f=e.facts;
-  m.append(el('pre',{textContent:'Moon house '+f.moonHouseFromRashi+' ('+f.houseTheme+'), Chandra bala: '+f.chandraBala+'\\n'+f.weekday+', '+f.panchang.paksha+' '+f.panchang.tithi+', '+f.panchang.nakshatra+(f.panchang.specials.length?'\\nSpecials: '+f.panchang.specials.join(', '):'')}));
+  m.append(el('pre',{textContent:f.days?('Week '+f.weekStart+' to '+f.weekEnd+'\\nFavourable: '+f.favourableDays.join(', ')+'\\nChallenging: '+f.challengingDays.join(', ')+'\\nSpecials: '+f.specials.map(s=>s.weekday+' '+s.name).join('; ')):('Moon house '+f.moonHouseFromRashi+' ('+f.houseTheme+'), Chandra bala: '+f.chandraBala+'\\n'+f.weekday+', '+f.panchang.paksha+' '+f.panchang.tithi+', '+f.panchang.nakshatra+(f.panchang.specials.length?'\\nSpecials: '+f.panchang.specials.join(', '):''))}));
   e.errors.forEach(x=>m.append(el('div',{className:'err',textContent:'Error: '+x})));
   e.warnings.forEach(x=>m.append(el('div',{className:'warn',textContent:'Warning: '+x})));
   const cols=el('div',{className:'cols'});const inputs={};
@@ -54,7 +57,7 @@ function show(e){
   m.append(cols);
   const collect=()=>{const c={mr:{},en:{}};for(const lang of['mr','en'])for(const k of FIELDS){const v=inputs[lang+'.'+k].value;c[lang][k]=k==='luckyNumber'?Number(v):v}return c};
   const act=(label,fn)=>el('button',{textContent:label,onclick:async()=>{try{current=await fn();await loadList();show(current)}catch(x){alert(x.message)}}});
-  const base='/api/entries/'+e.date+'/'+e.rashi;
+  const base=API+'/entries/'+e.date+'/'+e.rashi;
   m.append(el('p'),act('Save edits',()=>api('PUT',base,{content:collect(),reviewer})),
     act('Approve',async()=>{await api('PUT',base,{content:collect(),reviewer});return api('POST',base+'/approve',{reviewer})}),
     act('Reject',()=>api('POST',base+'/reject',{reviewer,reason:prompt('Reason?')||''})))}

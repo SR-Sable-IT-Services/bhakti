@@ -392,4 +392,14 @@ class AppLocalizationsMr extends AppLocalizations {
   String moonRashi(String value) {
     return 'चंद्र रास: $value';
   }
+
+  @override
+  String weeklyTitleFor(String rashi) {
+    return 'या आठवड्याचे भविष्य: $rashi';
+  }
+
+  @override
+  String weekRange(String start, String end) {
+    return '$start ते $end';
+  }
 }

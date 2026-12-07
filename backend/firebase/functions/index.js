@@ -9,13 +9,17 @@ import { apiHandler } from './src/api.mjs';
 import { FirestoreContentStore, FirestoreDinviseshStore, FirestoreVoiceStore, StorageBlobs } from './src/firestore-stores.mjs';
 import { googleTts } from './shared/api/google-tts.mjs';
 import { renderVoiceDays } from './shared/api/voice-render.mjs';
-import { runDinviseshIngest, runForecastDrafts, todayIst } from './src/jobs.mjs';
+import { runDinviseshIngest, runForecastDrafts, runWeeklyDrafts, todayIst } from './src/jobs.mjs';
 
 const todayIstDate = () => todayIst();
 
 initializeApp();
 const db = getFirestore();
-const stores = () => ({ store: new FirestoreContentStore(db), dinviseshStore: new FirestoreDinviseshStore(db) });
+const stores = () => ({
+  store: new FirestoreContentStore(db),
+  weeklyStore: new FirestoreContentStore(db, 'forecasts_weekly'),
+  dinviseshStore: new FirestoreDinviseshStore(db),
+});
 
 const REGION = 'asia-south1';
 const anthropicKey = defineSecret('ANTHROPIC_API_KEY');
@@ -43,6 +47,17 @@ export const draftForecasts = onSchedule(
     const result = await runForecastDrafts({ store: stores().store, provider: anthropicProvider() });
     console.log(JSON.stringify(result));
     if (result.failed.length) throw new Error(`${result.failed.length} drafts failed`);
+  },
+);
+
+/** Every night: draft weekly outlooks for the next two weeks (needs human approval to go live). */
+export const draftWeekly = onSchedule(
+  { region: REGION, schedule: '45 1 * * *', timeZone: 'Asia/Kolkata', secrets: [anthropicKey], timeoutSeconds: 540, memory: '512MiB' },
+  async () => {
+    const { anthropicProvider } = await import('./shared/content/providers/anthropic.mjs');
+    const result = await runWeeklyDrafts({ store: stores().weeklyStore, provider: anthropicProvider() });
+    console.log(JSON.stringify(result));
+    if (result.failed.length) throw new Error(`${result.failed.length} weekly drafts failed`);
   },
 );
 

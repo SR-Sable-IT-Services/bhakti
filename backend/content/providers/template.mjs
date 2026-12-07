@@ -67,4 +67,25 @@ export const templateProvider = {
     }
     return out;
   },
+  async generateWeekly(facts) {
+    const out = {};
+    const WEEKDAY_MR = { Sunday: 'रविवार', Monday: 'सोमवार', Tuesday: 'मंगळवार', Wednesday: 'बुधवार',
+      Thursday: 'गुरुवार', Friday: 'शुक्रवार', Saturday: 'शनिवार' };
+    const luckyNumber = (facts.rashiIndex % 9) + 1;
+    for (const lang of ['mr', 'en']) {
+      const good = facts.favourableDays.length >= 4;
+      const sp = facts.specials[0];
+      out[lang] = {
+        headline: good ? (lang === 'mr' ? 'सुखद आठवडा' : 'A supportive week')
+          : (lang === 'mr' ? 'संयमाचा आठवडा' : 'A week for patience'),
+        overall: lang === 'mr'
+          ? `सक्रिय कामासाठी योग्य दिवस: ${facts.favourableDays.map((d) => WEEKDAY_MR[d]).join(', ')}. विश्रांतीसाठी: ${facts.challengingDays.map((d) => WEEKDAY_MR[d]).join(', ')}.${sp ? ` ${WEEKDAY_MR[sp.weekday]}: ${sp.nameMr}.` : ''}`
+          : `Better for active work: ${facts.favourableDays.join(', ')}. Better for rest: ${facts.challengingDays.join(', ')}.${sp ? ` ${sp.weekday}: ${sp.name}.` : ''}`,
+        ...POOL[good ? 'favourable' : 'challenging'][lang],
+        luckyColour: COLOURS[lang][facts.days[0].weekday],
+        luckyNumber,
+      };
+    }
+    return out;
+  },
 };

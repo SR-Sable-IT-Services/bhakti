@@ -44,6 +44,41 @@ void main() {
     expect(find.text('शुभ दिवस'), findsOneWidget);
   });
 
+  testWidgets('home shows the weekly outlook with its date range', (
+    tester,
+  ) async {
+    final prefs = await onboardedPrefs();
+    const bundle = DailyBundle(
+      date: '2026-12-09',
+      lang: 'mr',
+      rashi: Rashi.mesha,
+      location: 'pune',
+      cards: [
+        RashiWeeklyCard(
+          weekStart: '2026-12-07',
+          weekEnd: '2026-12-13',
+          headline: 'सुखद आठवडा',
+          overall: 'गुरुवार ते रविवार कामासाठी चांगले.',
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          todayBundleProvider.overrideWith((_) async => bundle),
+          notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
+          morningSyncProvider.overrideWithValue(null),
+        ],
+        child: const BhaktiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('या आठवड्याचे भविष्य'), findsOneWidget);
+    expect(find.text('सुखद आठवडा'), findsOneWidget);
+    expect(find.text('७ डिसें ते १३ डिसें'), findsOneWidget);
+  });
+
   testWidgets('home shows Panchang details and specials', (tester) async {
     final prefs = await onboardedPrefs();
     const bundle = DailyBundle(

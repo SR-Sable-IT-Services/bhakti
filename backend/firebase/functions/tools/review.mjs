@@ -11,6 +11,7 @@ const db = getFirestore();
 const port = Number(process.env.PORT ?? 8788);
 createReviewServer({
   store: new FirestoreContentStore(db),
+  weeklyStore: new FirestoreContentStore(db, 'forecasts_weekly'),
   dinviseshStore: new FirestoreDinviseshStore(db),
   token: process.env.REVIEW_TOKEN,
 }).listen(port, '127.0.0.1', () => console.log(`review UI on http://127.0.0.1:${port}`));

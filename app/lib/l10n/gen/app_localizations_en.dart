@@ -393,4 +393,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String moonRashi(String value) {
     return 'Moon sign: $value';
   }
+
+  @override
+  String weeklyTitleFor(String rashi) {
+    return 'This week: $rashi';
+  }
+
+  @override
+  String weekRange(String start, String end) {
+    return '$start to $end';
+  }
 }

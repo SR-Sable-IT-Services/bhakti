@@ -131,6 +131,51 @@ class PanchangCard extends DailyCard {
   final List<PanchangSpecial> specials;
 }
 
+/// The reviewed Monday-Sunday outlook; same text fields as the daily forecast.
+class RashiWeeklyCard extends DailyCard {
+  const RashiWeeklyCard({
+    required this.weekStart,
+    required this.weekEnd,
+    required this.headline,
+    required this.overall,
+    this.career,
+    this.money,
+    this.health,
+    this.relations,
+    this.luckyColour,
+    this.luckyNumber,
+    this.caution,
+  });
+
+  factory RashiWeeklyCard.fromPayload(Map<String, dynamic> p) =>
+      RashiWeeklyCard(
+        weekStart: p['weekStart'] as String,
+        weekEnd: p['weekEnd'] as String,
+        headline: p['headline'] as String,
+        overall: p['overall'] as String,
+        career: p['career'] as String?,
+        money: p['money'] as String?,
+        health: p['health'] as String?,
+        relations: p['relations'] as String?,
+        luckyColour: p['luckyColour'] as String?,
+        luckyNumber: p['luckyNumber'] as int?,
+        caution: p['caution'] as String?,
+      );
+
+  /// `YYYY-MM-DD` of the Monday and the Sunday.
+  final String weekStart;
+  final String weekEnd;
+  final String headline;
+  final String overall;
+  final String? career;
+  final String? money;
+  final String? health;
+  final String? relations;
+  final String? luckyColour;
+  final int? luckyNumber;
+  final String? caution;
+}
+
 class RashiPredictionCard extends DailyCard {
   const RashiPredictionCard({
     required this.headline,
@@ -226,6 +271,9 @@ class DailyBundle {
       final card = switch (c['type']) {
         'panchang' when version == 1 => PanchangCard.fromPayload(payload),
         'rashi_prediction' when version == 1 => RashiPredictionCard.fromPayload(
+          payload,
+        ),
+        'rashi_weekly' when version == 1 => RashiWeeklyCard.fromPayload(
           payload,
         ),
         'dinvishesh' when version == 1 => DinviseshCard.fromPayload(payload),

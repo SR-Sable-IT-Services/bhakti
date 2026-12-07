@@ -131,3 +131,30 @@ test('dinvishesh card appears only for days with approved items, in the right la
     assert.equal(wikiItem.sourceUrl, 'u');
   });
 });
+
+// ---- weekly outlook ----
+import { seedDevWeekly } from '../content/seed-dev.mjs';
+import { generateWeek } from '../content/generate.mjs';
+
+test('weekly card appears on every day of an approved week, and only then', async () => {
+  const weeklyStore = new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-wk-api-')));
+  await generateWeek({ store: weeklyStore, provider: templateProvider, weekStart: '2026-12-07' });
+  const server = createServer({ store: new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-d-api-'))), weeklyStore }).listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const q = (date) => `${base}/v1/bundle?date=${date}&lang=en&rashi=mesha&location=pune`;
+  try {
+    let b = await (await fetch(q('2026-12-09'))).json();
+    assert.ok(!b.cards.some((c) => c.type === 'rashi_weekly'), 'draft is hidden');
+    await seedDevWeekly({ store: weeklyStore, weekStart: '2026-12-07', weeks: 1 });
+    for (const d of ['2026-12-07', '2026-12-10', '2026-12-13']) {
+      b = await (await fetch(q(d))).json();
+      const w = b.cards.find((c) => c.type === 'rashi_weekly');
+      assert.equal(w.version, 1);
+      assert.equal(w.payload.weekStart, '2026-12-07');
+      assert.equal(w.payload.weekEnd, '2026-12-13');
+      assert.ok(w.payload.headline && w.payload.overall);
+    }
+    b = await (await fetch(q('2026-12-14'))).json(); // next week: not approved
+    assert.ok(!b.cards.some((c) => c.type === 'rashi_weekly'));
+  } finally { server.close(); }
+});

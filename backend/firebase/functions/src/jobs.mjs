@@ -1,6 +1,7 @@
 import { ingestDay } from '../shared/dinvishesh/ingest.mjs';
 import { ingestDayEn } from '../shared/dinvishesh/ingest-en.mjs';
-import { generateRange } from '../shared/content/generate.mjs';
+import { generateRange, generateWeeks } from '../shared/content/generate.mjs';
+import { addDays as addDaysW, weekStartOf } from '../shared/content/weeks.mjs';
 
 const addDays = (date, n) =>
   new Date(Date.parse(`${date}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -14,6 +15,12 @@ export const todayIst = (now = new Date()) =>
  */
 export async function runForecastDrafts({ store, provider, now = new Date(), days = 7, log = console.log }) {
   return generateRange({ store, provider, date: addDays(todayIst(now), 1), days, log });
+}
+
+/** Drafts weekly outlooks for the next `weeks` weeks (starting with next Monday). Drafts only. */
+export async function runWeeklyDrafts({ store, provider, now = new Date(), weeks = 2, log = console.log }) {
+  const nextMonday = addDaysW(weekStartOf(todayIst(now)), 7);
+  return generateWeeks({ store, provider, weekStart: nextMonday, weeks, log });
 }
 
 /**

@@ -88,4 +88,30 @@ void main() {
     expect(withVoice.audioUrl, 'https://audio.test/a.mp3');
     expect(DailyBundle.fromJson(bundleJson([])).audioUrl, isNull);
   });
+
+  test('parses the weekly card and skips a newer version of it', () {
+    final b = DailyBundle.fromJson(
+      bundleJson([
+        {
+          'type': 'rashi_weekly',
+          'version': 1,
+          'payload': {
+            'weekStart': '2026-12-07',
+            'weekEnd': '2026-12-13',
+            'headline': 'सुखद आठवडा',
+            'overall': 'ठीक',
+          },
+        },
+        {
+          'type': 'rashi_weekly',
+          'version': 2,
+          'payload': {'anything': true},
+        },
+      ]),
+    );
+    final w = b.card<RashiWeeklyCard>()!;
+    expect(w.weekStart, '2026-12-07');
+    expect(w.headline, 'सुखद आठवडा');
+    expect(b.cards, hasLength(1));
+  });
 }

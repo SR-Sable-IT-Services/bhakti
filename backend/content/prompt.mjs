@@ -18,3 +18,14 @@ Return JSON with keys "mr" and "en", each holding: headline, overall, career, mo
 
 export const userPrompt = (facts) =>
   `Write the guidance for this day and rashi.\n\nFacts:\n${JSON.stringify(facts, null, 2)}`;
+
+export const WEEKLY_SYSTEM_PROMPT = `${SYSTEM_PROMPT}
+
+This is the WEEKLY outlook for Monday to Sunday, not a single day.
+- Use ONLY the facts given: favourableDays, challengingDays, specials and the per-day entries.
+- "headline" names the theme of the week. "overall" summarises the rhythm of the week and, in one sentence, which days suit active work and which suit rest, naming weekdays from the facts.
+- Mention any special day listed (for example Ekadashi) with its weekday.
+- Same safety rules and length limits as for a single day. Return the same JSON shape (luckyColour and luckyNumber describe the week).`;
+
+export const weeklyUserPrompt = (facts) =>
+  `Write the weekly outlook for this rashi.\n\nFacts:\n${JSON.stringify(facts, null, 2)}`;

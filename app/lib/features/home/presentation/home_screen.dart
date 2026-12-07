@@ -4,6 +4,7 @@ import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -72,6 +73,22 @@ class DailyCardView extends StatelessWidget {
       RashiPredictionCard c => (
         l10n.rashiTitleFor(l10n.rashiName(rashi)),
         [
+          c.headline,
+          c.overall,
+          if (c.career != null) l10n.forecastCareer(c.career!),
+          if (c.money != null) l10n.forecastMoney(c.money!),
+          if (c.health != null) l10n.forecastHealth(c.health!),
+          if (c.relations != null) l10n.forecastRelations(c.relations!),
+          if (c.luckyColour != null) l10n.luckyColour(c.luckyColour!),
+          if (c.luckyNumber != null) l10n.luckyNumber('${c.luckyNumber}'),
+          if (c.caution != null) l10n.caution(c.caution!),
+          l10n.forecastDisclaimer,
+        ],
+      ),
+      RashiWeeklyCard c => (
+        l10n.weeklyTitleFor(l10n.rashiName(rashi)),
+        [
+          _weekRange(l10n, c),
           c.headline,
           c.overall,
           if (c.career != null) l10n.forecastCareer(c.career!),
@@ -159,4 +176,12 @@ List<String> _panchangLines(
     if (c.yamaganda != null) l10n.yamaganda(c.yamaganda!),
     if (c.gulika != null) l10n.gulika(c.gulika!),
   ];
+}
+
+String _weekRange(AppLocalizations l10n, RashiWeeklyCard c) {
+  final fmt = DateFormat.MMMd(l10n.localeName);
+  final start = DateTime.tryParse(c.weekStart);
+  final end = DateTime.tryParse(c.weekEnd);
+  if (start == null || end == null) return '${c.weekStart} - ${c.weekEnd}';
+  return l10n.weekRange(fmt.format(start), fmt.format(end));
 }

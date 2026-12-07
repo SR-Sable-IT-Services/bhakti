@@ -29,7 +29,7 @@ async function readJson(req) {
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
 }
 
-export function createReviewServer({ store, token, dinviseshStore }) {
+export function createReviewServer({ store: dailyStore, token, dinviseshStore, weeklyStore }) {
   if (!token || token.length < 12) throw new Error('REVIEW_TOKEN must be at least 12 characters');
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
@@ -37,6 +37,13 @@ export function createReviewServer({ store, token, dinviseshStore }) {
       res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
       res.end(type.startsWith('application/json') ? JSON.stringify(body) : body);
     };
+    // /api/weekly/... is the same API over the weekly store (keyed by Monday).
+    let store = dailyStore;
+    if (url.pathname.startsWith('/api/weekly/')) {
+      if (!weeklyStore) return send(404, { error: 'weekly review is not enabled' });
+      store = weeklyStore;
+      url.pathname = url.pathname.replace('/api/weekly', '/api');
+    }
     if (req.method === 'GET' && url.pathname === '/') {
       return send(200, REVIEW_PAGE, 'text/html; charset=utf-8');
     }

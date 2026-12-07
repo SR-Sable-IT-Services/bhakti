@@ -5,7 +5,8 @@ app ──HTTPS──> Hosting (/v1/** rewrite, CDN cache) ──> Cloud Functio
                                                           │ Panchang computed in code
                                                           └─ Firestore: forecasts, dinvishesh
 Cloud Scheduler ─> `draftForecasts` (01:30 IST, Claude drafts, needs ANTHROPIC_API_KEY)
-               └─> `ingestDinvishesh` (02:00 IST, Wikipedia candidates, pending)
+               ├─> `draftWeekly` (01:45 IST, weekly outlooks for the next two weeks, drafts)
+               └─> `ingestDinvishesh` (02:00 IST, Marathi + English Wikipedia candidates, pending)
 You (local) ─> `npm run review` ─> approve drafts/items in Firestore
 ```
 
@@ -37,7 +38,9 @@ and deploy); that folder is generated and git-ignored.
    `cd functions && GOOGLE_CLOUD_PROJECT=<id> npm run seed-curated`
    (uses `gcloud auth application-default login`).
 8. Review content: `GOOGLE_CLOUD_PROJECT=<id> REVIEW_TOKEN=<12+ chars> npm run review`,
-   open http://127.0.0.1:8788 and `/dinvishesh`. Nothing is public until approved.
+   open http://127.0.0.1:8788 (daily), `/?kind=weekly` (weekly, pick a Monday) and
+   `/dinvishesh`. Nothing is public until approved. English Dinvishesh items need
+   `en.wikipedia.org` reachable from the function (default Cloud Functions egress is open).
 9. CI deploy (optional): repo secret `FIREBASE_SERVICE_ACCOUNT_JSON`, repo
    variable `FIREBASE_STAGING_PROJECT`.
 

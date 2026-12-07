@@ -3,6 +3,7 @@
 // Panchang is computed (backend/panchang); rashi forecasts come from the
 // reviewed-content store (approved entries only); Dinvishesh comes from the
 // Dinvishesh store (approved items only).
+import { weekEndOf, weekStartOf } from '../content/weeks.mjs';
 import { voiceKey, voiceScriptFor } from './voice-script.mjs';
 import { monthDayOf } from '../dinvishesh/store.mjs';
 import { computePanchang, findLocation, LOCATIONS } from '../panchang/panchang.mjs';
@@ -20,7 +21,7 @@ const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 8640
  * reviewer has approved text for that date and rashi; otherwise it is omitted
  * and the app simply shows no forecast card.
  */
-export async function buildBundle({ date, lang, rashi, location }, store, dvStore, voice) {
+export async function buildBundle({ date, lang, rashi, location }, store, dvStore, voice, weeklyStore) {
   const approved = await store?.getApproved(date, rashi);
   const dvItems = (await dvStore?.getApproved(monthDayOf(date), lang)) ?? [];
   const dinvishesh = dvItems.length === 0 ? [] : [{
@@ -31,11 +32,17 @@ export async function buildBundle({ date, lang, rashi, location }, store, dvStor
     })) },
   }];
   const forecast = approved ? [{ type: 'rashi_prediction', version: 1, payload: approved.content[lang] }] : [];
+  // Weekly outlook: shown on every day of its week once a reviewer approved it.
+  const weekStart = weekStartOf(date);
+  const weeklyApproved = await weeklyStore?.getApproved(weekStart, rashi);
+  const weekly = weeklyApproved ? [{ type: 'rashi_weekly', version: 1,
+    payload: { weekStart, weekEnd: weekEndOf(weekStart), ...weeklyApproved.content[lang] } }] : [];
   const bundle = {
     date, lang, rashi, location,
     cards: [
       { type: 'panchang', version: 1, payload: computePanchang({ date, location, lang }) },
       ...forecast,
+      ...weekly,
       ...dinvishesh,
     ],
   };
@@ -70,7 +77,7 @@ function parseQuery(url) {
  * Pure request handler: ({method, url}) -> {status, body}. `url` is a URL
  * object. Never throws for bad input; store errors propagate to the caller.
  */
-export async function handleApi({ method, url }, { store, dinviseshStore, voice } = {}) {
+export async function handleApi({ method, url }, { store, dinviseshStore, voice, weeklyStore } = {}) {
   if (method !== 'GET') return { status: 405, body: { error: 'method not allowed' } };
   if (url.pathname !== '/v1/bundle' && url.pathname !== '/v1/bundles') {
     return { status: 404, body: { error: 'not found' } };
@@ -78,7 +85,7 @@ export async function handleApi({ method, url }, { store, dinviseshStore, voice 
   const q = parseQuery(url);
   if (q.error) return { status: 400, body: { error: q.error } };
   if (url.pathname === '/v1/bundle') {
-    return { status: 200, body: await buildBundle(q, store, dinviseshStore, voice) };
+    return { status: 200, body: await buildBundle(q, store, dinviseshStore, voice, weeklyStore) };
   }
   const days = Number(q.p.get('days') ?? 7);
   if (!Number.isInteger(days) || days < 1 || days > 14) {
@@ -86,7 +93,7 @@ export async function handleApi({ method, url }, { store, dinviseshStore, voice 
   }
   const bundles = [];
   for (let i = 0; i < days; i++) {
-    bundles.push(await buildBundle({ ...q, date: addDays(q.date, i) }, store, dinviseshStore, voice));
+    bundles.push(await buildBundle({ ...q, date: addDays(q.date, i) }, store, dinviseshStore, voice, weeklyStore));
   }
   return { status: 200, body: { bundles } };
 }

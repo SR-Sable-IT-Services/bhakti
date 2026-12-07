@@ -119,7 +119,7 @@ components:
       properties:
         type:
           type: string
-          description: "Known: panchang, rashi_prediction, dinvishesh. Clients ignore unknown types."
+          description: "Known: panchang, rashi_prediction, rashi_weekly, dinvishesh. Clients ignore unknown types."
         version: { type: integer, minimum: 1 }
         payload: { type: object }
       discriminator: { propertyName: type }
@@ -158,6 +158,25 @@ components:
       type: object
       required: [headline, overall]
       properties:
+        headline: { type: string }
+        overall: { type: string }
+        career: { type: string }
+        money: { type: string }
+        health: { type: string }
+        relations: { type: string }
+        luckyColour: { type: string }
+        luckyNumber: { type: integer }
+        caution: { type: string }
+    RashiWeeklyPayload:
+      description: >
+        Payload of a `rashi_weekly` card (v1): the reviewed outlook for the
+        Monday-Sunday week containing the bundle's date, repeated on each day
+        of that week. Present only when a reviewer has approved it.
+      type: object
+      required: [weekStart, weekEnd, headline, overall]
+      properties:
+        weekStart: { type: string, format: date, description: "The Monday" }
+        weekEnd: { type: string, format: date, description: "The Sunday" }
         headline: { type: string }
         overall: { type: string }
         career: { type: string }

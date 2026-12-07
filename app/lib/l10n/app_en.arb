@@ -354,5 +354,24 @@
         "type": "String"
       }
     }
+  },
+  "weeklyTitleFor": "This week: {rashi}",
+  "weekRange": "{start} to {end}",
+  "@weeklyTitleFor": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
+  "@weekRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
   }
 }

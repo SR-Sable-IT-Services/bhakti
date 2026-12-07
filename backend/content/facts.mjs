@@ -3,6 +3,7 @@
 // against the facts shown next to it.
 import { moonSidereal, sunriseSunset } from '../panchang/astro.mjs';
 import { computePanchang, findLocation } from '../panchang/panchang.mjs';
+import { addDays, isMonday, weekEndOf } from './weeks.mjs';
 
 export const RASHIS = ['mesha', 'vrishabha', 'mithuna', 'karka', 'simha', 'kanya',
   'tula', 'vrishchika', 'dhanu', 'makara', 'kumbha', 'meena'];
@@ -47,5 +48,34 @@ export function buildFacts({ date, rashi, location = 'pune' }) {
       yoga: pan.yoga, month: pan.marathiMonth,
       specials: pan.specials.map((s) => s.name),
     },
+  };
+}
+
+/**
+ * Facts for a Monday..Sunday week: the per-day facts plus a summary the model
+ * can rely on. Same grounding rule as daily: nothing outside this JSON.
+ */
+export function buildWeeklyFacts({ weekStart, rashi, location = 'pune' }) {
+  if (!isMonday(weekStart)) throw new RangeError(`weekStart must be a Monday: ${weekStart}`);
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const f = buildFacts({ date: addDays(weekStart, i), rashi, location });
+    days.push({
+      date: f.date, weekday: f.weekday, chandraBala: f.chandraBala,
+      moonHouseFromRashi: f.moonHouseFromRashi, houseTheme: f.houseTheme,
+      tithi: f.panchang.tithi, paksha: f.panchang.paksha, nakshatra: f.panchang.nakshatra,
+      specials: f.panchang.specials,
+    });
+  }
+  return {
+    weekStart, weekEnd: weekEndOf(weekStart), rashi, rashiIndex: RASHIS.indexOf(rashi),
+    favourableDays: days.filter((d) => d.chandraBala === 'favourable').map((d) => d.weekday),
+    challengingDays: days.filter((d) => d.chandraBala === 'challenging').map((d) => d.weekday),
+    // Both languages, so Marathi text can use the Marathi festival names.
+    specials: days.flatMap((d) => {
+      const mr = computePanchang({ date: d.date, location, lang: 'mr' }).specials.map((s) => s.name);
+      return d.specials.map((name, i) => ({ weekday: d.weekday, date: d.date, name, nameMr: mr[i] ?? name }));
+    }),
+    days,
   };
 }

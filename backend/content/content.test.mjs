@@ -216,3 +216,66 @@ test('review server: dinvishesh items can be listed, edited, approved and reject
     server.close();
   }
 });
+
+// ---- weekly outlook ----
+import { buildWeeklyFacts } from './facts.mjs';
+import { generateWeek } from './generate.mjs';
+import { addDays, isMonday, weekEndOf, weekStartOf } from './weeks.mjs';
+import { seedDevWeekly } from './seed-dev.mjs';
+
+test('weeks: Monday..Sunday arithmetic', () => {
+  assert.equal(weekStartOf('2026-12-07'), '2026-12-07'); // Monday
+  assert.equal(weekStartOf('2026-12-13'), '2026-12-07'); // Sunday
+  assert.equal(weekStartOf('2026-12-14'), '2026-12-14');
+  assert.equal(weekEndOf('2026-12-07'), '2026-12-13');
+  assert.equal(addDays('2026-12-30', 3), '2027-01-02');
+  assert.ok(isMonday('2026-12-07') && !isMonday('2026-12-08'));
+});
+
+test('weekly facts: seven grounded days and a summary that adds up', () => {
+  const f = buildWeeklyFacts({ weekStart: '2026-12-07', rashi: 'karka' });
+  assert.equal(f.days.length, 7);
+  assert.equal(f.days[0].weekday, 'Monday');
+  assert.equal(f.favourableDays.length + f.challengingDays.length, 7);
+  assert.throws(() => buildWeeklyFacts({ weekStart: '2026-12-08', rashi: 'karka' }), /Monday/);
+});
+
+test('weekly generate: drafts for all rashis, idempotent, template text validates', async () => {
+  const store = new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-wk-')));
+  const r = await generateWeek({ store, provider: templateProvider, weekStart: '2026-12-07' });
+  assert.equal(r.created, 12);
+  const e = await store.get('2026-12-07', 'mesha');
+  assert.equal(e.status, 'draft');
+  assert.equal(e.period, 'week');
+  assert.deepEqual(e.errors, []);
+  assert.equal((await generateWeek({ store, provider: templateProvider, weekStart: '2026-12-07' })).skipped, 12);
+});
+
+test('weekly drafts are never served until approved', async () => {
+  const store = new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-wk2-')));
+  await generateWeek({ store, provider: templateProvider, weekStart: '2026-12-07' });
+  assert.equal(await store.getApproved('2026-12-07', 'mesha'), null);
+  await seedDevWeekly({ store, weekStart: '2026-12-07', weeks: 1 });
+  assert.equal((await store.getApproved('2026-12-07', 'mesha')).status, 'approved');
+});
+
+test('review server: weekly entries use their own store, behind the same auth', async () => {
+  const store = await newStore();
+  const weeklyStore = await newStore();
+  await generateDay({ store, provider: templateProvider, date: DATE });
+  await generateWeek({ store: weeklyStore, provider: templateProvider, weekStart: '2026-12-07' });
+  const server = createReviewServer({ store, weeklyStore, token: 'test-token-123456' });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const auth = { authorization: 'Bearer test-token-123456', 'content-type': 'application/json' };
+  try {
+    assert.equal((await fetch(`${base}/api/weekly/entries?date=2026-12-07`)).status, 401);
+    const list = await (await fetch(`${base}/api/weekly/entries?date=2026-12-07`, { headers: auth })).json();
+    assert.equal(list.entries.length, 12);
+    assert.equal((await (await fetch(`${base}/api/entries?date=2026-12-07`, { headers: auth })).json()).entries.length, 0);
+    const res = await fetch(`${base}/api/weekly/entries/2026-12-07/mesha/approve`,
+      { method: 'POST', headers: auth, body: JSON.stringify({ reviewer: 'Asha' }) });
+    assert.equal(res.status, 200);
+    assert.equal((await weeklyStore.getApproved('2026-12-07', 'mesha')).reviewedBy, 'Asha');
+  } finally { server.close(); }
+});

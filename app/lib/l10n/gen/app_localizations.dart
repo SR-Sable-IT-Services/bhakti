@@ -718,6 +718,18 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'चंद्र रास: {value}'**
   String moonRashi(String value);
+
+  /// No description provided for @weeklyTitleFor.
+  ///
+  /// In mr, this message translates to:
+  /// **'या आठवड्याचे भविष्य: {rashi}'**
+  String weeklyTitleFor(String rashi);
+
+  /// No description provided for @weekRange.
+  ///
+  /// In mr, this message translates to:
+  /// **'{start} ते {end}'**
+  String weekRange(String start, String end);
 }
 
 class _AppLocalizationsDelegate

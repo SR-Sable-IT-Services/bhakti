@@ -45,6 +45,7 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
 Backend on Firebase: shared API logic, Firestore stores, `api` function behind Hosting, nightly draft/ingest jobs, review tool against Firestore; see backend/firebase/README.md. Tested against a fake Firestore only.
+M11: richer content: weekly outlook card (drafted nightly, reviewed like daily), English Dinvishesh source (English Wikipedia, pending until approved), Panchang adds Yamaganda, Gulika, Abhijit, Brahma muhurta and Moon sign. English Wikipedia feed format is from its documented REST API and a fixture, not a live call.
 M10: opt-in Firebase Crashlytics/Analytics adapter (per-flavor config), iOS flavors/Podfile/fastlane/TestFlight job. Nothing iOS-related or Firebase-related has been run yet (docs/RELEASE.md).
 M9: voice in the selected language from the server (Cloud TTS audio, optional, off by default) with automatic fallback to the on-device voice; see backend/firebase/README.md. Unverified against real Cloud TTS or on a device.
 M8: dark theme, 200%-text/tap-target/contrast tests (fixed overflow in selectors and city dropdown), draft privacy policy, store listing and beta plan in docs/ (need your details and review).

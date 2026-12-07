@@ -354,5 +354,24 @@
         "type": "String"
       }
     }
+  },
+  "weeklyTitleFor": "या आठवड्याचे भविष्य: {rashi}",
+  "weekRange": "{start} ते {end}",
+  "@weeklyTitleFor": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
+  "@weekRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
   }
 }
