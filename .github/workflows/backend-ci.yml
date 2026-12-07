@@ -54,6 +54,14 @@ jobs:
       - name: Build and test
         run: ./gradlew test bootJar
         working-directory: backend/spring
+      - name: API responses match docs/api/openapi.yaml
+        run: |
+          pip install pyyaml jsonschema
+          SPRING_PROFILES_ACTIVE=dev PORT=8787 SPRING_DATASOURCE_URL='jdbc:h2:mem:oa;MODE=PostgreSQL;DB_CLOSE_DELAY=-1' \
+            java -jar backend/spring/build/libs/bhakti-backend-0.1.0.jar > oa.log 2>&1 &
+          for i in $(seq 40); do curl -sf localhost:8787/healthz && break; sleep 2; done
+          python3 scripts/check_openapi.py http://localhost:8787
+        working-directory: .
       - name: Smoke test on PostgreSQL
         run: |
           docker run -d --name pg -e POSTGRES_DB=bhakti -e POSTGRES_USER=bhakti -e POSTGRES_PASSWORD=bhakti -p 5432:5432 postgres:16

@@ -69,6 +69,23 @@ paths:
                               name: { type: string }
                               kind: { type: string, enum: [vrat, festival] }
         "400": { $ref: "#/components/responses/BadRequest" }
+  /v1/audio/{key}.mp3:
+    get:
+      summary: Server-rendered spoken summary (only where a bundle's `voice.audioUrl` points)
+      operationId: getAudio
+      description: >
+        Content-addressed: the key is derived from the spoken text, language and voice, so the
+        response never changes and is cached for a year. Optional feature; clients fall back to the
+        on-device voice when a bundle has no `voice`.
+      parameters:
+        - { name: key, in: path, required: true, schema: { type: string, pattern: '^[0-9a-f]{32}$' } }
+      responses:
+        "200":
+          description: MP3 audio
+          content:
+            audio/mpeg:
+              schema: { type: string, format: binary }
+        "404": { description: No such audio }
   /v1/bundles:
     get:
       summary: Consecutive daily bundles (for the offline cache and scheduling)

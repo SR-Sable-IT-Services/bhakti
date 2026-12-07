@@ -77,6 +77,10 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## API conformance (M27)
+`python3 scripts/check_openapi.py http://localhost:8787` (needs `pyyaml`, `jsonschema`) validates
+responses against `docs/api/openapi.yaml`; see the root README. Run it after changing any response.
+
 ## Server-rendered voice (M26)
 Optional, off by default. With `bhakti.voice.enabled=true`, a bundle gets `voice.audioUrl` only when
 the audio for exactly that text already exists; otherwise the app speaks with the on-device voice.
