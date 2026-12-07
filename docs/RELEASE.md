@@ -68,3 +68,6 @@ an Xcode dSYM upload step), and Remote Config. Update `docs/PRIVACY.md`
 - Also needed on iOS before release: Push/background capabilities are not used;
   notification permission strings are not required; add an App Privacy
   questionnaire answer matching `docs/PRIVACY.md`.
+
+## Privacy page and About links
+Build the page with `backend/firebase/scripts/build-privacy.mjs` (see `docs/LAUNCH.md`), deploy Hosting, then set `PRIVACY_POLICY_URL` and `SUPPORT_EMAIL` in `app/config/<flavor>.json`.

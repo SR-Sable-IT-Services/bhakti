@@ -411,4 +411,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get neverRefreshed => 'No background update has run yet.';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutDisclaimer =>
+      'Forecasts and Panchang are for culture and entertainment, not medical, legal, financial or other professional advice. Forecasts are drafted with AI and reviewed by a person before publication.';
+
+  @override
+  String get aboutDinvishesh =>
+      'Dinvishesh items may come from Wikipedia (CC BY-SA 4.0).';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
+  String get openSourceLicenses => 'Open-source licences';
+
+  @override
+  String get aboutRow => 'About this app';
 }

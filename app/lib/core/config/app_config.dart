@@ -16,11 +16,21 @@ class AppConfig {
     required this.flavor,
     required this.apiBaseUrl,
     this.firebase,
+    this.privacyPolicyUrl = '',
+    this.supportEmail = '',
   });
 
   factory AppConfig.fromEnvironment() => AppConfig(
     flavor: Flavor.parse(const String.fromEnvironment('FLAVOR')),
     apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
+    // Compile-time defines evaluate to '' here, which the lint mistakes for the
+    // default.
+    // ignore: avoid_redundant_argument_values
+    privacyPolicyUrl: const String.fromEnvironment('PRIVACY_POLICY_URL'),
+    // Compile-time defines evaluate to '' here, which the lint mistakes for the
+    // default.
+    // ignore: avoid_redundant_argument_values
+    supportEmail: const String.fromEnvironment('SUPPORT_EMAIL'),
     firebase: FirebaseSettings.fromValues(
       apiKey: const String.fromEnvironment('FIREBASE_API_KEY'),
       appId: const String.fromEnvironment('FIREBASE_APP_ID'),
@@ -31,6 +41,11 @@ class AppConfig {
 
   final Flavor flavor;
   final String apiBaseUrl;
+
+  /// Public privacy-policy page and feedback address; each row in About is
+  /// hidden while its value is empty.
+  final String privacyPolicyUrl;
+  final String supportEmail;
 
   /// Null when Firebase is not configured for this flavor.
   final FirebaseSettings? firebase;

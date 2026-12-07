@@ -410,4 +410,32 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get neverRefreshed => 'पार्श्वभूमी अपडेट अजून झालेले नाही.';
+
+  @override
+  String get aboutTitle => 'माहिती';
+
+  @override
+  String aboutVersion(String version) {
+    return 'आवृत्ती $version';
+  }
+
+  @override
+  String get aboutDisclaimer =>
+      'भविष्य आणि पंचांग सांस्कृतिक व मनोरंजनासाठी आहे; ते वैद्यकीय, कायदेशीर, आर्थिक किंवा इतर व्यावसायिक सल्ला नाही. भविष्य AI च्या मदतीने तयार केले जाते आणि प्रकाशनापूर्वी व्यक्तीकडून तपासले जाते.';
+
+  @override
+  String get aboutDinvishesh =>
+      'दिनविशेषातील काही माहिती विकिपीडियावरून (CC BY-SA 4.0) घेतलेली असू शकते.';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता धोरण';
+
+  @override
+  String get sendFeedback => 'अभिप्राय पाठवा';
+
+  @override
+  String get openSourceLicenses => 'ओपन-सोर्स परवाने';
+
+  @override
+  String get aboutRow => 'अ‍ॅपविषयी';
 }

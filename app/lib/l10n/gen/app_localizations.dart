@@ -742,6 +742,54 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'पार्श्वभूमी अपडेट अजून झालेले नाही.'**
   String get neverRefreshed;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'माहिती'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In mr, this message translates to:
+  /// **'आवृत्ती {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutDisclaimer.
+  ///
+  /// In mr, this message translates to:
+  /// **'भविष्य आणि पंचांग सांस्कृतिक व मनोरंजनासाठी आहे; ते वैद्यकीय, कायदेशीर, आर्थिक किंवा इतर व्यावसायिक सल्ला नाही. भविष्य AI च्या मदतीने तयार केले जाते आणि प्रकाशनापूर्वी व्यक्तीकडून तपासले जाते.'**
+  String get aboutDisclaimer;
+
+  /// No description provided for @aboutDinvishesh.
+  ///
+  /// In mr, this message translates to:
+  /// **'दिनविशेषातील काही माहिती विकिपीडियावरून (CC BY-SA 4.0) घेतलेली असू शकते.'**
+  String get aboutDinvishesh;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In mr, this message translates to:
+  /// **'गोपनीयता धोरण'**
+  String get privacyPolicy;
+
+  /// No description provided for @sendFeedback.
+  ///
+  /// In mr, this message translates to:
+  /// **'अभिप्राय पाठवा'**
+  String get sendFeedback;
+
+  /// No description provided for @openSourceLicenses.
+  ///
+  /// In mr, this message translates to:
+  /// **'ओपन-सोर्स परवाने'**
+  String get openSourceLicenses;
+
+  /// No description provided for @aboutRow.
+  ///
+  /// In mr, this message translates to:
+  /// **'अ‍ॅपविषयी'**
+  String get aboutRow;
 }
 
 class _AppLocalizationsDelegate

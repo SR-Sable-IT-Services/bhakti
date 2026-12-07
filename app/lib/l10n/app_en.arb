@@ -382,5 +382,20 @@
         "type": "String"
       }
     }
+  },
+  "aboutTitle": "About",
+  "aboutVersion": "Version {version}",
+  "aboutDisclaimer": "Forecasts and Panchang are for culture and entertainment, not medical, legal, financial or other professional advice. Forecasts are drafted with AI and reviewed by a person before publication.",
+  "aboutDinvishesh": "Dinvishesh items may come from Wikipedia (CC BY-SA 4.0).",
+  "privacyPolicy": "Privacy policy",
+  "sendFeedback": "Send feedback",
+  "openSourceLicenses": "Open-source licences",
+  "aboutRow": "About this app",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   }
 }

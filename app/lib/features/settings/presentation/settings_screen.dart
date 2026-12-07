@@ -11,6 +11,7 @@ import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_picker.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -90,6 +91,13 @@ class SettingsScreen extends ConsumerWidget {
                 ref.read(telemetryConsentProvider.notifier).set(enabled: v),
           ),
           const _NotificationHelp(),
+          ListTile(
+            key: const ValueKey('open-about'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.aboutRow),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/about'),
+          ),
           const Divider(height: 32),
           OutlinedButton(
             key: const ValueKey('delete-data'),

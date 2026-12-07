@@ -1,3 +1,4 @@
+import 'package:bhakti/features/about/presentation/about_screen.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/home/presentation/home_screen.dart';
 import 'package:bhakti/features/notifications/presentation/today_screen.dart';
@@ -36,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           autoplay: state.uri.queryParameters['autoplay'] == '1',
         ),
       ),
+      GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
     ],
   );
