@@ -1,0 +1,26 @@
+# Beta plan
+
+Distribution: Firebase App Distribution (staging) to `internal-testers`, then
+Play internal -> closed testing (Play requires a closed test with testers
+before production for new personal accounts; check current rules).
+
+## Before inviting testers
+- [ ] Secrets and accounts per docs/RELEASE.md; real API URLs in config/*.json
+- [ ] Backend deployed and the daily content pipeline producing approved bundles
+- [ ] Astrologer reviews the festival/vrat rule list and a sample of forecasts
+- [ ] Privacy policy filled in, hosted, linked in the store listing
+- [ ] App icon and screenshots
+
+## Device checklist (nothing below has been verified on a device yet)
+- [ ] Android 13/14/15: permission prompt, notification fires at set time
+- [ ] Reboot: notifications still scheduled; airplane mode: cached days still notify
+- [ ] Tap notification: opens Your Day, speaks; Marathi voice absent -> message shown
+- [ ] Xiaomi/Oppo/Samsung battery-saver: delay behaviour and the in-app guidance
+- [ ] Timezone / DST change; change notification time in Settings -> reschedules
+- [ ] TalkBack pass; 200% font size; dark mode
+- [ ] Delete my data clears profile and cached bundles
+- [ ] iOS (after flavors/signing exist): permission, delivery, TTS voice
+
+## Feedback to collect
+Is the Panchang accurate for your city/day? Is the Marathi natural? Is the
+notification time reliable? Is the voice summary too long?

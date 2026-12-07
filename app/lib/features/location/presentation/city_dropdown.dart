@@ -19,6 +19,7 @@ class CityDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
       key: const ValueKey('city-dropdown'),
+      isExpanded: true,
       initialValue: cityByKey(value).key,
       decoration: InputDecoration(labelText: label),
       items: [

@@ -47,10 +47,8 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp> {
     final lang = ref.watch(profileProvider.select((p) => p?.lang)) ?? 'mr';
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE65100)),
-        useMaterial3: true,
-      ),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(lang),
@@ -58,3 +56,11 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp> {
     );
   }
 }
+
+ThemeData _theme(Brightness brightness) => ThemeData(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: const Color(0xFFE65100),
+    brightness: brightness,
+  ),
+  useMaterial3: true,
+);

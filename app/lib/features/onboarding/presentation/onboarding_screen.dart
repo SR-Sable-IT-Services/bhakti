@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bhakti/core/telemetry/telemetry.dart';
+import 'package:bhakti/core/ui/choice_row.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/location/domain/city.dart';
@@ -188,13 +189,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     children: [
       Text(l10n.chooseLanguage, style: Theme.of(context).textTheme.titleMedium),
       const SizedBox(height: 12),
-      SegmentedButton<String>(
-        segments: [
-          ButtonSegment(value: 'mr', label: Text(l10n.languageMarathi)),
-          ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
-        ],
-        selected: {_lang},
-        onSelectionChanged: (s) => setState(() => _lang = s.first),
+      ChoiceRow<String>(
+        options: [('mr', l10n.languageMarathi), ('en', l10n.languageEnglish)],
+        selected: _lang,
+        onChanged: (v) => setState(() => _lang = v),
       ),
       const SizedBox(height: 24),
       TextField(
@@ -222,13 +220,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 12),
-        SegmentedButton<bool>(
-          segments: [
-            ButtonSegment(value: false, label: Text(l10n.iKnowMyRashi)),
-            ButtonSegment(value: true, label: Text(l10n.findMyRashi)),
-          ],
-          selected: {_findMode},
-          onSelectionChanged: (s) => setState(() => _findMode = s.first),
+        ChoiceRow<bool>(
+          options: [(false, l10n.iKnowMyRashi), (true, l10n.findMyRashi)],
+          selected: _findMode,
+          onChanged: (v) => setState(() => _findMode = v),
         ),
         const SizedBox(height: 16),
         if (_findMode) ...[

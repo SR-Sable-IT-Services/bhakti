@@ -1,4 +1,5 @@
 import 'package:app_settings/app_settings.dart';
+import 'package:bhakti/core/ui/choice_row.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
@@ -26,14 +27,13 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           Text(l10n.settingsLanguage),
           const SizedBox(height: 8),
-          SegmentedButton<String>(
-            segments: [
-              ButtonSegment(value: 'mr', label: Text(l10n.languageMarathi)),
-              ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+          ChoiceRow<String>(
+            options: [
+              ('mr', l10n.languageMarathi),
+              ('en', l10n.languageEnglish),
             ],
-            selected: {profile.lang},
-            onSelectionChanged: (s) =>
-                controller.save(profile.copyWith(lang: s.first)),
+            selected: profile.lang,
+            onChanged: (v) => controller.save(profile.copyWith(lang: v)),
           ),
           const SizedBox(height: 16),
           CityDropdown(
