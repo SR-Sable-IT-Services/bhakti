@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Restores a dump made by backup.sh into the app's database. DESTRUCTIVE: replaces the
+# current content. Stops the service while restoring, starts it, and checks /healthz.
+#
+#   sudo ./restore.sh /var/backups/bhakti/bhakti-20261208-013000.sql.gz --yes
+#
+# Test a restore on a scratch database first (ENV_FILE=... pointing at it, SKIP_SERVICE=1).
+set -euo pipefail
+
+dump="${1:?usage: restore.sh <dump.sql.gz> --yes}"
+[ "${2:-}" = "--yes" ] || { echo "this replaces the current database content; add --yes to confirm" >&2; exit 1; }
+[ -f "$dump" ] || { echo "no such file: $dump" >&2; exit 1; }
+gzip -t "$dump"
+
+ENV_FILE="${ENV_FILE:-/etc/bhakti.env}"
+val() { sed -n "s/^$1=//p" "$ENV_FILE" | head -1; }
+url="$(val SPRING_DATASOURCE_URL)"
+[[ "$url" =~ ^jdbc:postgresql://([^:/]+)(:([0-9]+))?/([A-Za-z0-9_]+)$ ]] \
+  || { echo "SPRING_DATASOURCE_URL is not a PostgreSQL URL: $url" >&2; exit 1; }
+export PGHOST="${BASH_REMATCH[1]}" PGPORT="${BASH_REMATCH[3]:-5432}" PGDATABASE="${BASH_REMATCH[4]}"
+export PGUSER PGPASSWORD
+PGUSER="$(val SPRING_DATASOURCE_USERNAME)"
+PGPASSWORD="$(val SPRING_DATASOURCE_PASSWORD)"
+port="$(val PORT)"; port="${port:-8787}"
+
+if [ "${SKIP_SERVICE:-0}" != 1 ]; then systemctl stop bhakti; fi
+# Single transaction: either the whole dump applies or nothing changes.
+gunzip -c "$dump" | psql -v ON_ERROR_STOP=1 --single-transaction -q -o /dev/null
+echo "restored $dump into $PGDATABASE"
+
+if [ "${SKIP_SERVICE:-0}" != 1 ]; then
+  systemctl start bhakti
+  for _ in $(seq 1 30); do
+    curl -fsS "http://127.0.0.1:$port/healthz" >/dev/null 2>&1 && { echo "app healthy"; exit 0; }
+    sleep 2
+  done
+  echo "app not healthy after restore; see journalctl -u bhakti -n 100" >&2
+  exit 1
+fi

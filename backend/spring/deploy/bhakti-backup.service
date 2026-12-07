@@ -1,0 +1,8 @@
+[Unit]
+Description=Bhakti backup (pg_dump + review-state export)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/bhakti/backup.sh
+# Optional: Environment=OFFSITE=user@backuphost:/backups/bhakti/

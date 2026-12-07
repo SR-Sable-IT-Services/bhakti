@@ -4,7 +4,7 @@
 #
 #   sudo DOMAIN=api-staging.example.org JAR=./bhakti-backend-0.1.0.jar ./install.sh
 #
-# Not covered (do by hand, see the plan): SSH hardening, DNS, backups.
+# Not covered (do by hand, see the plan): SSH hardening, DNS, copying backups off the server.
 set -euo pipefail
 
 : "${DOMAIN:?set DOMAIN, e.g. api-staging.example.org}"
@@ -63,6 +63,13 @@ install -m 644 "$HERE/bhakti.service" /etc/systemd/system/bhakti.service
 systemctl daemon-reload
 systemctl enable bhakti >/dev/null
 systemctl restart bhakti
+
+echo "== nightly backup"
+apt-get install -y -qq rsync >/dev/null
+install -m 750 -o root -g root "$HERE/backup.sh" "$HERE/restore.sh" "$APP_DIR/"
+install -m 644 "$HERE/bhakti-backup.service" "$HERE/bhakti-backup.timer" /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now bhakti-backup.timer >/dev/null
 
 echo "== Caddy"
 sed "s|^api-staging.example.org|$DOMAIN|" "$HERE/Caddyfile" >/etc/caddy/Caddyfile

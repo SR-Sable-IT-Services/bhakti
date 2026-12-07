@@ -99,6 +99,6 @@ The API serves APPROVED content only (the dev profile auto-approves; this setup 
 
 ## Proposed milestones (say "go" to start any)
 - M38 (done): `backend/spring/deploy/` (install.sh, systemd unit, Caddyfile, env example, README); see its README for what was and was not tested.
-- M39 (repo): backup and restore scripts (pg_dump + export), cron example, restore tested on local Postgres.
+- M39 (done): `deploy/backup.sh`, `restore.sh`, systemd timer; restore tested on local PostgreSQL (see deploy/README.md).
 - M40 (repo): `deploy.yml` GitHub Actions workflow (build jar, scp, restart, health check, rollback to `.prev`).
 - M41: end-to-end run on your real VPS with the staging app build (needs a server from you; I cannot create one).

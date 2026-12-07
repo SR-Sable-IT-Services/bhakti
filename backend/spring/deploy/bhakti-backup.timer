@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly Bhakti backup
+
+[Timer]
+# 03:15 IST = 21:45 UTC; after the 01:30 drafting and 02:00 ingest jobs.
+OnCalendar=*-*-* 21:45:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
