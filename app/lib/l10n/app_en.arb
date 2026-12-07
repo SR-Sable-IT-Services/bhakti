@@ -175,5 +175,46 @@
   "paksha_shukla": "Shukla paksha",
   "paksha_krishna": "Krishna paksha",
   "settingsCity": "City",
-  "cityLabel": "City (for Panchang)"
+  "cityLabel": "City (for Panchang)",
+  "rashiTitleFor": "Today's forecast: {rashi}",
+  "@rashiTitleFor": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastCareer": "Work: {value}",
+  "@forecastCareer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastMoney": "Money: {value}",
+  "@forecastMoney": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastHealth": "Wellbeing: {value}",
+  "@forecastHealth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastRelations": "Relationships: {value}",
+  "@forecastRelations": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastDisclaimer": "General guidance only, not a firm prediction."
 }

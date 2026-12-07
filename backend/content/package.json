@@ -1,0 +1,14 @@
+{
+  "name": "bhakti-content",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "generate": "node generate.mjs",
+    "review": "node review-server.mjs",
+    "seed-dev": "node seed-dev.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

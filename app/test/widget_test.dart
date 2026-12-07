@@ -2,6 +2,7 @@ import 'package:bhakti/app/app.dart';
 import 'package:bhakti/core/config/app_config.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:flutter/widgets.dart' show UniqueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -77,6 +78,51 @@ void main() {
     );
     expect(find.text('मास: कार्तिक'), findsOneWidget);
     expect(find.text('राहूकाळ: 08:00-09:30'), findsOneWidget);
+  });
+
+  testWidgets('home shows the reviewed forecast, or no forecast card', (
+    tester,
+  ) async {
+    final prefs = await onboardedPrefs();
+    DailyBundle bundle(List<DailyCard> cards) => DailyBundle(
+      date: '2026-12-07',
+      lang: 'mr',
+      rashi: Rashi.karka,
+      location: 'pune',
+      cards: cards,
+    );
+    Future<void> pump(DailyBundle b) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(), // fresh provider state for each pump
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            todayBundleProvider.overrideWith((_) async => b),
+          ],
+          child: const BhaktiApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await pump(
+      bundle([
+        const RashiPredictionCard(
+          headline: 'शुभ दिवस',
+          overall: 'ठीक',
+          career: 'प्रगती',
+          luckyNumber: 4,
+        ),
+      ]),
+    );
+    expect(find.text('आजचे राशीभविष्य: कर्क'), findsOneWidget);
+    expect(find.text('कामकाज: प्रगती'), findsOneWidget);
+    expect(find.text('शुभ अंक: 4'), findsOneWidget);
+    expect(find.textContaining('निश्चित भाकित नाही'), findsOneWidget);
+
+    await pump(bundle([])); // no approved forecast yet
+    expect(find.textContaining('आजचे राशीभविष्य'), findsNothing);
+    expect(find.text('आजचा दिवस'), findsOneWidget);
   });
 
   testWidgets('home shows retry on error', (tester) async {

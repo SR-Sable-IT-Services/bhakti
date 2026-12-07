@@ -247,4 +247,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cityLabel => 'City (for Panchang)';
+
+  @override
+  String rashiTitleFor(String rashi) {
+    return 'Today\'s forecast: $rashi';
+  }
+
+  @override
+  String forecastCareer(String value) {
+    return 'Work: $value';
+  }
+
+  @override
+  String forecastMoney(String value) {
+    return 'Money: $value';
+  }
+
+  @override
+  String forecastHealth(String value) {
+    return 'Wellbeing: $value';
+  }
+
+  @override
+  String forecastRelations(String value) {
+    return 'Relationships: $value';
+  }
+
+  @override
+  String get forecastDisclaimer =>
+      'General guidance only, not a firm prediction.';
 }

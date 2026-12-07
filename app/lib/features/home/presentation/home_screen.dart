@@ -1,5 +1,6 @@
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +28,8 @@ class HomeScreen extends ConsumerWidget {
         data: (b) => ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            for (final card in b.cards) _CardView(card: card, date: b.date),
+            for (final card in b.cards)
+              _CardView(card: card, date: b.date, rashi: b.rashi),
           ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -50,10 +52,15 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _CardView extends StatelessWidget {
-  const _CardView({required this.card, required this.date});
+  const _CardView({
+    required this.card,
+    required this.date,
+    required this.rashi,
+  });
 
   final DailyCard card;
   final String date;
+  final Rashi rashi;
 
   @override
   Widget build(BuildContext context) {
@@ -62,13 +69,18 @@ class _CardView extends StatelessWidget {
     final (title, lines) = switch (card) {
       PanchangCard c => (l10n.panchangTitle, _panchangLines(l10n, c, date)),
       RashiPredictionCard c => (
-        l10n.rashiTitle,
+        l10n.rashiTitleFor(l10n.rashiName(rashi)),
         [
           c.headline,
           c.overall,
+          if (c.career != null) l10n.forecastCareer(c.career!),
+          if (c.money != null) l10n.forecastMoney(c.money!),
+          if (c.health != null) l10n.forecastHealth(c.health!),
+          if (c.relations != null) l10n.forecastRelations(c.relations!),
           if (c.luckyColour != null) l10n.luckyColour(c.luckyColour!),
           if (c.luckyNumber != null) l10n.luckyNumber('${c.luckyNumber}'),
           if (c.caution != null) l10n.caution(c.caution!),
+          l10n.forecastDisclaimer,
         ],
       ),
       DinviseshCard c => (

@@ -1,9 +1,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { FileStore } from '../content/store.mjs';
+import { seedDev } from '../content/seed-dev.mjs';
+import { approveEntry, rejectEntry } from '../content/review.mjs';
+import { generateDay } from '../content/generate.mjs';
+import { templateProvider } from '../content/providers/template.mjs';
 import { createServer, RASHIS } from './server.mjs';
 
+let store;
 async function withServer(fn) {
-  const server = createServer().listen(0);
+  store ??= new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-api-')));
+  await seedDev({ store, from: '2026-12-07', days: 3 });
+  await seedDev({ store, from: '2026-12-30', days: 3 });
+  const server = createServer({ store }).listen(0);
   const { port } = server.address();
   try { await fn(`http://127.0.0.1:${port}`); } finally { server.close(); }
 }
@@ -14,6 +26,7 @@ test('bundle has known card types and required fields', async () => {
     assert.equal(r.status, 200);
     const b = await r.json();
     assert.deepEqual(b.cards.map((c) => c.type), ['panchang', 'rashi_prediction', 'dinvishesh']);
+    assert.ok(b.cards[1].payload.headline.length > 0);
     for (const c of b.cards) assert.ok(c.version >= 1 && typeof c.payload === 'object');
     assert.equal(b.lang, 'mr');
   });
@@ -63,5 +76,26 @@ test('all rashis are served', async () => {
     for (const rashi of RASHIS) {
       assert.equal((await fetch(`${base}/v1/bundle?date=2026-12-07&rashi=${rashi}`)).status, 200);
     }
+  });
+});
+
+test('only approved forecasts are served; edits and rejections unpublish', async () => {
+  await withServer(async (base) => {
+    const q = (rashi) => `${base}/v1/bundle?date=2026-12-20&rashi=${rashi}&lang=mr`;
+    const types = async (rashi) => (await (await fetch(q(rashi))).json()).cards.map((c) => c.type);
+    // No content for that date yet: no forecast card, everything else still served.
+    assert.deepEqual(await types('mesha'), ['panchang', 'dinvishesh']);
+    // A draft is not served.
+    await generateDay({ store, provider: templateProvider, date: '2026-12-20' });
+    assert.deepEqual(await types('mesha'), ['panchang', 'dinvishesh']);
+    // Approval publishes exactly the reviewed text, in the requested language.
+    await approveEntry(store, { date: '2026-12-20', rashi: 'mesha', reviewer: 'Asha' });
+    const cards = (await (await fetch(q('mesha'))).json()).cards;
+    assert.deepEqual(cards.map((c) => c.type), ['panchang', 'rashi_prediction', 'dinvishesh']);
+    assert.match(cards[1].payload.headline, /[\u0900-\u097F]/);
+    // Other rashis are unaffected; rejecting unpublishes.
+    assert.deepEqual(await types('tula'), ['panchang', 'dinvishesh']);
+    await rejectEntry(store, { date: '2026-12-20', rashi: 'mesha', reviewer: 'Asha' });
+    assert.deepEqual(await types('mesha'), ['panchang', 'dinvishesh']);
   });
 });

@@ -175,5 +175,46 @@
   "paksha_shukla": "शुक्ल पक्ष",
   "paksha_krishna": "कृष्ण पक्ष",
   "settingsCity": "शहर",
-  "cityLabel": "शहर (पंचांगासाठी)"
+  "cityLabel": "शहर (पंचांगासाठी)",
+  "rashiTitleFor": "आजचे राशीभविष्य: {rashi}",
+  "@rashiTitleFor": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastCareer": "कामकाज: {value}",
+  "@forecastCareer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastMoney": "आर्थिक: {value}",
+  "@forecastMoney": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastHealth": "आरोग्य: {value}",
+  "@forecastHealth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastRelations": "नातेसंबंध: {value}",
+  "@forecastRelations": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastDisclaimer": "हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही."
 }

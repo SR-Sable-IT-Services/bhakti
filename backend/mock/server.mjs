@@ -1,33 +1,34 @@
 // Zero-dependency dev server for the Bhakti API (docs/api/openapi.yaml).
-// Panchang is really computed (backend/panchang); rashi predictions and
-// Dinvishesh are placeholder text for development and contract tests only.
+// Panchang is computed (backend/panchang); rashi forecasts come from the
+// reviewed-content store (backend/content, approved entries only); Dinvishesh
+// is placeholder text for now.
 import http from 'node:http';
+import { fileURLToPath } from 'node:url';
+import { FileStore } from '../content/store.mjs';
 import { computePanchang, findLocation, LOCATIONS } from '../panchang/panchang.mjs';
 
 export const RASHIS = ['mesha', 'vrishabha', 'mithuna', 'karka', 'simha', 'kanya',
   'tula', 'vrishchika', 'dhanu', 'makara', 'kumbha', 'meena'];
 const LANGS = ['mr', 'en'];
-const COLOURS = { mr: ['लाल', 'पिवळा', 'हिरवा', 'निळा'], en: ['Red', 'Yellow', 'Green', 'Blue'] };
 
-const dayNumber = (date) => Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000);
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(s));
 const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86400000)
   .toISOString().slice(0, 10);
 
-export function buildBundle({ date, lang, rashi, location }) {
-  const n = dayNumber(date);
+/**
+ * Builds one day's bundle. The rashi forecast card is included only when a
+ * reviewer has approved text for that date and rashi; otherwise it is omitted
+ * and the app simply shows no forecast card.
+ */
+export async function buildBundle({ date, lang, rashi, location }, store) {
   const mr = lang === 'mr';
+  const approved = await store?.getApproved(date, rashi);
+  const forecast = approved ? [{ type: 'rashi_prediction', version: 1, payload: approved.content[lang] }] : [];
   return {
     date, lang, rashi, location,
     cards: [
       { type: 'panchang', version: 1, payload: computePanchang({ date, location, lang }) },
-      { type: 'rashi_prediction', version: 1, payload: {
-        headline: mr ? 'आजचा दिवस शुभ आहे (नमुना मजकूर)' : 'A good day ahead (sample text)',
-        overall: mr ? 'हा केवळ नमुना मजकूर आहे.' : 'This is placeholder content only.',
-        career: mr ? 'कामात प्रगती.' : 'Steady progress at work.',
-        luckyColour: COLOURS[lang][(n + RASHIS.indexOf(rashi)) % 4],
-        luckyNumber: ((n + RASHIS.indexOf(rashi)) % 9) + 1,
-        caution: mr ? 'घाईत निर्णय टाळा.' : 'Avoid hasty decisions.' } },
+      ...forecast,
       { type: 'dinvishesh', version: 1, payload: { items: [
         { kind: 'event', year: 1950, text: mr ? 'नमुना ऐतिहासिक घटना.' : 'Sample historical event.' },
         { kind: 'birth', year: 1900, text: mr ? 'नमुना जन्म.' : 'Sample birth.' }] } },
@@ -50,8 +51,8 @@ function parseQuery(url) {
   return { date, lang, rashi, location, p };
 }
 
-export function createServer() {
-  return http.createServer((req, res) => {
+export function createServer({ store } = {}) {
+  return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const send = (code, body) => {
       res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' });
@@ -63,17 +64,19 @@ export function createServer() {
     }
     const q = parseQuery(url);
     if (q.error) return send(400, { error: q.error });
-    if (url.pathname === '/v1/bundle') return send(200, buildBundle(q));
+    if (url.pathname === '/v1/bundle') return send(200, await buildBundle(q, store));
     const days = Number(q.p.get('days') ?? 7);
     if (!Number.isInteger(days) || days < 1 || days > 14) {
       return send(400, { error: 'days must be 1..14' });
     }
-    return send(200, { bundles: Array.from({ length: days },
-      (_, i) => buildBundle({ ...q, date: addDays(q.date, i) })) });
+    const bundles = [];
+    for (let i = 0; i < days; i++) bundles.push(await buildBundle({ ...q, date: addDays(q.date, i) }, store));
+    return send(200, { bundles });
   });
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const port = Number(process.env.PORT ?? 8787);
-  createServer().listen(port, () => console.log(`mock API on :${port}`));
+  const dir = process.env.CONTENT_DIR ?? fileURLToPath(new URL('../content/data', import.meta.url));
+  createServer({ store: new FileStore(dir) }).listen(port, () => console.log(`mock API on :${port}`));
 }

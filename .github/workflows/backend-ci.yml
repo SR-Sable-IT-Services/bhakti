@@ -18,6 +18,11 @@ jobs:
       - name: Panchang engine
         run: npm test
         working-directory: backend/panchang
+      - name: Forecast content pipeline
+        run: |
+          npm ci
+          npm test
+        working-directory: backend/content
       - name: Dev API server
         run: npm test
         working-directory: backend/mock

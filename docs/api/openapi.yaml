@@ -137,7 +137,9 @@ components:
               name: { type: string }
               description: { type: string }
     RashiPredictionPayload:
-      description: Payload of a `rashi_prediction` card (v1)
+      description: >
+        Payload of a `rashi_prediction` card (v1). The card is present only when
+        a human reviewer has approved the text for that date and rashi.
       type: object
       required: [headline, overall]
       properties:

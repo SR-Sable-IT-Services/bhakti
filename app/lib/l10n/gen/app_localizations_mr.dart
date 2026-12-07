@@ -246,4 +246,33 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get cityLabel => 'शहर (पंचांगासाठी)';
+
+  @override
+  String rashiTitleFor(String rashi) {
+    return 'आजचे राशीभविष्य: $rashi';
+  }
+
+  @override
+  String forecastCareer(String value) {
+    return 'कामकाज: $value';
+  }
+
+  @override
+  String forecastMoney(String value) {
+    return 'आर्थिक: $value';
+  }
+
+  @override
+  String forecastHealth(String value) {
+    return 'आरोग्य: $value';
+  }
+
+  @override
+  String forecastRelations(String value) {
+    return 'नातेसंबंध: $value';
+  }
+
+  @override
+  String get forecastDisclaimer =>
+      'हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही.';
 }

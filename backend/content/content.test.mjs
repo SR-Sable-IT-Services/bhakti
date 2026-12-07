@@ -1,0 +1,182 @@
+import assert from 'node:assert/strict';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { buildFacts, RASHIS } from './facts.mjs';
+import { generateDay } from './generate.mjs';
+import { anthropicProvider } from './providers/anthropic.mjs';
+import { templateProvider } from './providers/template.mjs';
+import { approveEntry, editEntry, rejectEntry } from './review.mjs';
+import { createReviewServer } from './review-server.mjs';
+import { FileStore } from './store.mjs';
+import { validateContent } from './validate.mjs';
+
+const newStore = async () => new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-content-')));
+const DATE = '2026-12-08';
+
+test('facts: Chandra bala follows the moon house from the natal rashi', () => {
+  const f = buildFacts({ date: DATE, rashi: 'mesha' });
+  assert.ok(f.moonHouseFromRashi >= 1 && f.moonHouseFromRashi <= 12);
+  const idx = RASHIS.indexOf(f.moonSignAtSunrise);
+  assert.equal(f.moonHouseFromRashi, ((idx - 0 + 12) % 12) + 1);
+  assert.equal(f.chandraBala,
+    [1, 3, 6, 7, 10, 11].includes(f.moonHouseFromRashi) ? 'favourable' : 'challenging');
+  // The same day gives a different house for a different rashi.
+  const g = buildFacts({ date: DATE, rashi: 'tula' });
+  assert.equal(g.moonSignAtSunrise, f.moonSignAtSunrise);
+  assert.notEqual(g.moonHouseFromRashi, f.moonHouseFromRashi);
+});
+
+test('template provider output passes validation for every rashi over two weeks', async () => {
+  for (let d = 1; d <= 14; d++) {
+    const date = `2026-12-${String(d).padStart(2, '0')}`;
+    for (const rashi of RASHIS) {
+      const content = await templateProvider.generate(buildFacts({ date, rashi }));
+      const { errors } = validateContent(content);
+      assert.deepEqual(errors, [], `${date} ${rashi}`);
+    }
+  }
+});
+
+test('validation catches banned words, wrong script, length, and bad numbers', async () => {
+  const good = await templateProvider.generate(buildFacts({ date: DATE, rashi: 'mesha' }));
+  const bad = structuredClone(good);
+  bad.en.overall = 'You will definitely face an accident.';
+  bad.mr.career = 'Work is fine';
+  bad.en.headline = 'x'.repeat(200);
+  bad.mr.luckyNumber = 12;
+  bad.mr.money = 'आज अपघात होईल';
+  const { errors } = validateContent(bad);
+  const has = (s) => errors.some((e) => e.includes(s));
+  assert.ok(has('en.overall: contains "definitely"'));
+  assert.ok(has('en.overall: contains "accident"'));
+  assert.ok(has('mr.career: not mainly Devanagari'));
+  assert.ok(has('en.headline: 200 chars'));
+  assert.ok(has('mr.luckyNumber'));
+  assert.ok(has('mr.money: contains "अपघात"'));
+  assert.deepEqual(validateContent(undefined).errors.sort(), ['en: missing', 'mr: missing']);
+});
+
+test('generate creates drafts, skips existing, never serves unapproved text', async () => {
+  const store = await newStore();
+  const r1 = await generateDay({ store, provider: templateProvider, date: DATE });
+  assert.equal(r1.created, 12);
+  const r2 = await generateDay({ store, provider: templateProvider, date: DATE });
+  assert.equal(r2.skipped, 12);
+  assert.equal((await store.get(DATE, 'meena')).status, 'draft');
+  assert.equal(await store.getApproved(DATE, 'meena'), null);
+});
+
+test('review flow: edit resets approval; approve needs reviewer and clean text', async () => {
+  const store = await newStore();
+  await generateDay({ store, provider: templateProvider, date: DATE });
+  const e = await store.get(DATE, 'karka');
+
+  await assert.rejects(approveEntry(store, { date: DATE, rashi: 'karka', reviewer: ' ' }), /reviewer/);
+
+  const approved = await approveEntry(store, { date: DATE, rashi: 'karka', reviewer: 'Pandit A' });
+  assert.equal(approved.status, 'approved');
+  assert.ok((await store.getApproved(DATE, 'karka')).content.mr.headline);
+
+  // An edit sends it back to draft and unpublishes it.
+  const content = structuredClone(e.content);
+  content.en.headline = 'Edited headline';
+  const edited = await editEntry(store, { date: DATE, rashi: 'karka', content, reviewer: 'Pandit A' });
+  assert.equal(edited.status, 'draft');
+  assert.equal(await store.getApproved(DATE, 'karka'), null);
+
+  // Approval is refused while errors remain.
+  content.en.overall = 'This is guaranteed.';
+  await editEntry(store, { date: DATE, rashi: 'karka', content, reviewer: 'Pandit A' });
+  await assert.rejects(approveEntry(store, { date: DATE, rashi: 'karka', reviewer: 'Pandit A' }), /cannot approve/);
+  assert.equal(await store.getApproved(DATE, 'karka'), null);
+
+  const rejected = await rejectEntry(store, { date: DATE, rashi: 'karka', reviewer: 'Pandit A', reason: 'tone' });
+  assert.equal(rejected.status, 'rejected');
+  assert.deepEqual(rejected.history.map((h) => h.action),
+    ['generate', 'approve', 'edit', 'edit', 'reject']);
+});
+
+test('store rejects path-like input', async () => {
+  const store = await newStore();
+  await assert.rejects(store.get('../etc', 'mesha'), /bad date/);
+  await assert.rejects(store.get(DATE, '../mesha'), /bad rashi/);
+});
+
+test('anthropic provider sends a well-formed request and parses the JSON reply', async () => {
+  const facts = buildFacts({ date: DATE, rashi: 'simha' });
+  const reply = await templateProvider.generate(facts);
+  let seen;
+  const client = {
+    beta: { messages: { create: async (req) => {
+      seen = req;
+      return { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(reply) }] };
+    } } },
+  };
+  const out = await anthropicProvider({ client, model: 'claude-opus-5-5' }).generate(facts);
+  assert.deepEqual(out, reply);
+  assert.equal(seen.model, 'claude-opus-5-5');
+  assert.equal(seen.fallbacks, 'default');
+  assert.deepEqual(seen.betas, ['server-side-fallback-2026-07-01']);
+  assert.equal(seen.output_config.format.type, 'json_schema');
+  assert.equal(seen.temperature, undefined); // sampling params are rejected on this model
+  assert.ok(seen.messages[0].content.includes('"chandraBala"'));
+  assert.match(seen.system, /ONLY the facts/);
+});
+
+test('anthropic provider surfaces refusals and truncation instead of storing junk', async () => {
+  const mk = (reply) => anthropicProvider({ client: { beta: { messages: { create: async () => reply } } } });
+  const facts = buildFacts({ date: DATE, rashi: 'simha' });
+  await assert.rejects(mk({ stop_reason: 'refusal', stop_details: { category: 'general_harms' }, content: [] })
+    .generate(facts), /refused \(general_harms\)/);
+  await assert.rejects(mk({ stop_reason: 'max_tokens', content: [] }).generate(facts), /truncated/);
+  await assert.rejects(mk({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'not json' }] })
+    .generate(facts));
+});
+
+test('a failing provider is recorded per rashi and does not stop the others', async () => {
+  const store = await newStore();
+  let n = 0;
+  const flaky = { name: 'flaky', async generate(f) {
+    if (++n === 3) throw new Error('boom');
+    return templateProvider.generate(f);
+  } };
+  const r = await generateDay({ store, provider: flaky, date: DATE });
+  assert.equal(r.created, 11);
+  assert.equal(r.failed.length, 1);
+  assert.equal(r.failed[0].error, 'boom');
+});
+
+test('review server: auth, edit/approve over HTTP, size limit, no unauthenticated API', async () => {
+  const store = await newStore();
+  await generateDay({ store, provider: templateProvider, date: DATE });
+  const server = createReviewServer({ store, token: 'test-token-123456' });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const auth = { authorization: 'Bearer test-token-123456', 'content-type': 'application/json' };
+  try {
+    assert.equal((await fetch(`${base}/`)).status, 200);
+    assert.equal((await fetch(`${base}/api/entries?date=${DATE}`)).status, 401);
+    assert.equal((await fetch(`${base}/api/entries?date=${DATE}`,
+      { headers: { authorization: 'Bearer wrong-token-12345' } })).status, 401);
+    const list = await (await fetch(`${base}/api/entries?date=${DATE}`, { headers: auth })).json();
+    assert.equal(list.entries.length, 12);
+
+    const res = await fetch(`${base}/api/entries/${DATE}/mesha/approve`,
+      { method: 'POST', headers: auth, body: JSON.stringify({ reviewer: 'Asha' }) });
+    assert.equal(res.status, 200);
+    assert.equal((await store.getApproved(DATE, 'mesha')).reviewedBy, 'Asha');
+
+    const noReviewer = await fetch(`${base}/api/entries/${DATE}/vrishabha/approve`,
+      { method: 'POST', headers: auth, body: '{}' });
+    assert.equal(noReviewer.status, 400);
+
+    const big = await fetch(`${base}/api/entries/${DATE}/mesha`,
+      { method: 'PUT', headers: auth, body: JSON.stringify({ reviewer: 'a', content: 'x'.repeat(1_100_000) }) });
+    assert.equal(big.status, 413);
+  } finally {
+    server.close();
+  }
+  assert.throws(() => createReviewServer({ store, token: 'short' }), /REVIEW_TOKEN/);
+});

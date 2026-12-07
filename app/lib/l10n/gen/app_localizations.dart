@@ -508,6 +508,42 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'शहर (पंचांगासाठी)'**
   String get cityLabel;
+
+  /// No description provided for @rashiTitleFor.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजचे राशीभविष्य: {rashi}'**
+  String rashiTitleFor(String rashi);
+
+  /// No description provided for @forecastCareer.
+  ///
+  /// In mr, this message translates to:
+  /// **'कामकाज: {value}'**
+  String forecastCareer(String value);
+
+  /// No description provided for @forecastMoney.
+  ///
+  /// In mr, this message translates to:
+  /// **'आर्थिक: {value}'**
+  String forecastMoney(String value);
+
+  /// No description provided for @forecastHealth.
+  ///
+  /// In mr, this message translates to:
+  /// **'आरोग्य: {value}'**
+  String forecastHealth(String value);
+
+  /// No description provided for @forecastRelations.
+  ///
+  /// In mr, this message translates to:
+  /// **'नातेसंबंध: {value}'**
+  String forecastRelations(String value);
+
+  /// No description provided for @forecastDisclaimer.
+  ///
+  /// In mr, this message translates to:
+  /// **'हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही.'**
+  String get forecastDisclaimer;
 }
 
 class _AppLocalizationsDelegate
