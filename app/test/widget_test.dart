@@ -31,7 +31,7 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          todayBundleProvider.overrideWith((_) async => bundle),
+          dayBundleProvider.overrideWith((ref, q) async => bundle),
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           // The sync needs a real API config; MorningService has its own tests.
           morningSyncProvider.overrideWithValue(null),
@@ -67,7 +67,7 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          todayBundleProvider.overrideWith((_) async => bundle),
+          dayBundleProvider.overrideWith((ref, q) async => bundle),
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           morningSyncProvider.overrideWithValue(null),
           backgroundSyncProvider.overrideWithValue(null),
@@ -110,7 +110,7 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          todayBundleProvider.overrideWith((_) async => bundle),
+          dayBundleProvider.overrideWith((ref, q) async => bundle),
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           // The sync needs a real API config; MorningService has its own tests.
           morningSyncProvider.overrideWithValue(null),
@@ -155,7 +155,7 @@ void main() {
           key: UniqueKey(), // fresh provider state for each pump
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
-            todayBundleProvider.overrideWith((_) async => b),
+            dayBundleProvider.overrideWith((ref, q) async => b),
           ],
           child: const BhaktiApp(),
         ),
@@ -213,7 +213,7 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          todayBundleProvider.overrideWith((_) async => bundle),
+          dayBundleProvider.overrideWith((ref, q) async => bundle),
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           // The sync needs a real API config; MorningService has its own tests.
           morningSyncProvider.overrideWithValue(null),
@@ -235,7 +235,9 @@ void main() {
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          todayBundleProvider.overrideWith((_) async => throw Exception('x')),
+          dayBundleProvider.overrideWith(
+            (ref, q) async => throw Exception('x'),
+          ),
         ],
         child: const BhaktiApp(),
       ),

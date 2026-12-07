@@ -465,5 +465,34 @@
   "labelCaution": "सावधानता",
   "todayListenLong": "आजचे मार्गदर्शन ऐका",
   "todayStopLong": "ऐकणे थांबवा",
-  "todayPlaying": "ऐकवत आहे…"
+  "todayPlaying": "ऐकवत आहे…",
+  "dayToday": "आज",
+  "dayTomorrow": "उद्या",
+  "dayYesterday": "काल",
+  "prevDay": "मागील दिवस",
+  "nextDay": "पुढील दिवस",
+  "rashiPicker": "राशी निवडा",
+  "noForecastYet": "या दिवसाचे राशीभविष्य अजून तयार नाही. दिवसाचे पंचांग खाली दिले आहे.",
+  "voiceTithiOnDay": "या दिवशी {paksha}, {tithi}, नक्षत्र {nakshatra} आहे.",
+  "voiceSpecialsOnDay": "विशेष: {names}.",
+  "@voiceTithiOnDay": {
+    "placeholders": {
+      "paksha": {
+        "type": "String"
+      },
+      "tithi": {
+        "type": "String"
+      },
+      "nakshatra": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceSpecialsOnDay": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

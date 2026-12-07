@@ -83,7 +83,7 @@
   "findMyRashi": "Find it from birth details",
   "birthDate": "Birth date",
   "birthTime": "Birth time",
-  "pickDate": "Choose date",
+  "pickDate": "Choose a date",
   "pickTime": "Choose time",
   "dontKnowTime": "I don't know the birth time",
   "findRashi": "Find my rashi",
@@ -465,5 +465,34 @@
   "labelCaution": "Caution",
   "todayListenLong": "Listen to today's guidance",
   "todayStopLong": "Stop listening",
-  "todayPlaying": "Playing…"
+  "todayPlaying": "Playing…",
+  "dayToday": "Today",
+  "dayTomorrow": "Tomorrow",
+  "dayYesterday": "Yesterday",
+  "prevDay": "Previous day",
+  "nextDay": "Next day",
+  "rashiPicker": "Choose a rashi",
+  "noForecastYet": "The forecast for this date is not ready yet. The Panchang for the day is shown below.",
+  "voiceTithiOnDay": "On this day it is {paksha}, {tithi}, nakshatra {nakshatra}.",
+  "voiceSpecialsOnDay": "Special: {names}.",
+  "@voiceTithiOnDay": {
+    "placeholders": {
+      "paksha": {
+        "type": "String"
+      },
+      "tithi": {
+        "type": "String"
+      },
+      "nakshatra": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceSpecialsOnDay": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

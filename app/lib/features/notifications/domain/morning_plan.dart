@@ -48,20 +48,33 @@ String todayRoute(String date, {required bool autoplay}) =>
 }
 
 /// What is spoken: greeting, tithi/nakshatra, specials, forecast, Dinvishesh.
-String voiceScript(AppLocalizations l10n, DailyBundle b, {String? name}) {
+/// For a day other than today ([today] false) there is no "good morning" and the
+/// wording says "on this day" instead of "today".
+String voiceScript(
+  AppLocalizations l10n,
+  DailyBundle b, {
+  String? name,
+  bool today = true,
+}) {
   final p = b.card<PanchangCard>();
   final r = b.card<RashiPredictionCard>();
   final d = b.card<DinviseshCard>();
   final who = name?.trim();
   return [
-    if (who != null && who.isNotEmpty)
-      l10n.voiceGreetingNamed(who)
-    else
-      l10n.voiceGreeting,
+    if (today)
+      if (who != null && who.isNotEmpty)
+        l10n.voiceGreetingNamed(who)
+      else
+        l10n.voiceGreeting,
     if (p != null) ...[
-      l10n.voiceTithi(_paksha(l10n, p), p.tithi, p.nakshatra),
+      if (today)
+        l10n.voiceTithi(_paksha(l10n, p), p.tithi, p.nakshatra)
+      else
+        l10n.voiceTithiOnDay(_paksha(l10n, p), p.tithi, p.nakshatra),
       if (p.specials.isNotEmpty)
-        l10n.voiceSpecials(p.specials.map((s) => s.name).join(', ')),
+        (today ? l10n.voiceSpecials : l10n.voiceSpecialsOnDay)(
+          p.specials.map((s) => s.name).join(', '),
+        ),
     ],
     if (r != null) ...[r.headline, r.overall],
     if (d != null && d.items.isNotEmpty)

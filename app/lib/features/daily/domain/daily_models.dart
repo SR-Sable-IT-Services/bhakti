@@ -37,6 +37,9 @@ class BundleQuery {
   BundleQuery onDate(String newDate) =>
       BundleQuery(date: newDate, lang: lang, rashi: rashi, location: location);
 
+  BundleQuery withRashi(Rashi newRashi) =>
+      BundleQuery(date: date, lang: lang, rashi: newRashi, location: location);
+
   @override
   bool operator ==(Object other) =>
       other is BundleQuery && other.cacheKey == cacheKey;

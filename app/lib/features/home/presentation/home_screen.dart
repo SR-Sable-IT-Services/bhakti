@@ -1,22 +1,20 @@
-import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/home/presentation/day_hero.dart';
+import 'package:bhakti/features/home/presentation/day_view.dart';
 import 'package:bhakti/features/home/presentation/forecast_card_view.dart';
 import 'package:bhakti/features/home/presentation/panchang_card_view.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final bundle = ref.watch(todayBundleProvider);
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.homeTitle),
@@ -34,26 +32,7 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: bundle.when(
-        data: (b) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: dayWidgets(b),
-        ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l10n.loadError, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () => ref.invalidate(todayBundleProvider),
-                child: Text(l10n.retry),
-              ),
-            ],
-          ),
-        ),
-      ),
+      body: const DayView(),
     );
   }
 }

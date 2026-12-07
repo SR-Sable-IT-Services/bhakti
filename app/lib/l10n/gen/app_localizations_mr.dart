@@ -577,4 +577,36 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get todayPlaying => 'ऐकवत आहे…';
+
+  @override
+  String get dayToday => 'आज';
+
+  @override
+  String get dayTomorrow => 'उद्या';
+
+  @override
+  String get dayYesterday => 'काल';
+
+  @override
+  String get prevDay => 'मागील दिवस';
+
+  @override
+  String get nextDay => 'पुढील दिवस';
+
+  @override
+  String get rashiPicker => 'राशी निवडा';
+
+  @override
+  String get noForecastYet =>
+      'या दिवसाचे राशीभविष्य अजून तयार नाही. दिवसाचे पंचांग खाली दिले आहे.';
+
+  @override
+  String voiceTithiOnDay(String paksha, String tithi, String nakshatra) {
+    return 'या दिवशी $paksha, $tithi, नक्षत्र $nakshatra आहे.';
+  }
+
+  @override
+  String voiceSpecialsOnDay(String names) {
+    return 'विशेष: $names.';
+  }
 }

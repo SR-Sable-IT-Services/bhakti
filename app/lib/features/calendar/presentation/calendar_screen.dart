@@ -3,6 +3,7 @@ import 'package:bhakti/features/calendar/domain/calendar_models.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,7 +42,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.calendarTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         children: [
           Row(
             children: [
@@ -167,19 +168,25 @@ class _DayCell extends StatelessWidget {
         : '${day.dayOfMonth}, ${day.specials.map((s) => s.name).join(', ')}';
     return Semantics(
       label: label,
+      button: true,
       excludeSemantics: true,
-      child: Container(
+      onTap: () => context.push('/today?date=${day.date}'),
+      child: InkWell(
         key: ValueKey('cal-${day.date}'),
-        margin: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          color: day.hasFestival ? scheme.primaryContainer : null,
-          borderRadius: BorderRadius.circular(8),
-          border: day.specials.isNotEmpty && !day.hasFestival
-              ? Border.all(color: scheme.primary)
-              : null,
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => context.push('/today?date=${day.date}'),
+        child: Container(
+          margin: const EdgeInsets.all(2),
+          decoration: BoxDecoration(
+            color: day.hasFestival ? scheme.primaryContainer : null,
+            borderRadius: BorderRadius.circular(8),
+            border: day.specials.isNotEmpty && !day.hasFestival
+                ? Border.all(color: scheme.primary)
+                : null,
+          ),
+          alignment: Alignment.center,
+          child: Text('${day.dayOfMonth}'),
         ),
-        alignment: Alignment.center,
-        child: Text('${day.dayOfMonth}'),
       ),
     );
   }
@@ -197,6 +204,7 @@ class _SpecialRow extends StatelessWidget {
     final date = DateFormat.MMMEd(locale).format(DateTime.parse(day.date));
     return ListTile(
       contentPadding: EdgeInsets.zero,
+      onTap: () => context.push('/today?date=${day.date}'),
       title: Text(day.specials.map((s) => s.name).join(', ')),
       subtitle: Text(
         '$date · ${day.tithi} · '

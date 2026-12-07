@@ -49,7 +49,7 @@ Future<void> pump(WidgetTester tester, Map<String, Object> prefs) async {
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(sp),
-        todayBundleProvider.overrideWith((_) async => _bundle),
+        dayBundleProvider.overrideWith((ref, q) async => _bundle),
         notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
         appConfigProvider.overrideWithValue(
           const AppConfig(flavor: Flavor.dev, apiBaseUrl: 'http://api.test'),

@@ -137,7 +137,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get birthTime => 'Birth time';
 
   @override
-  String get pickDate => 'Choose date';
+  String get pickDate => 'Choose a date';
 
   @override
   String get pickTime => 'Choose time';
@@ -581,4 +581,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayPlaying => 'Playing…';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String get prevDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get rashiPicker => 'Choose a rashi';
+
+  @override
+  String get noForecastYet =>
+      'The forecast for this date is not ready yet. The Panchang for the day is shown below.';
+
+  @override
+  String voiceTithiOnDay(String paksha, String tithi, String nakshatra) {
+    return 'On this day it is $paksha, $tithi, nakshatra $nakshatra.';
+  }
+
+  @override
+  String voiceSpecialsOnDay(String names) {
+    return 'Special: $names.';
+  }
 }

@@ -1054,6 +1054,60 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'ऐकवत आहे…'**
   String get todayPlaying;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In mr, this message translates to:
+  /// **'आज'**
+  String get dayToday;
+
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In mr, this message translates to:
+  /// **'उद्या'**
+  String get dayTomorrow;
+
+  /// No description provided for @dayYesterday.
+  ///
+  /// In mr, this message translates to:
+  /// **'काल'**
+  String get dayYesterday;
+
+  /// No description provided for @prevDay.
+  ///
+  /// In mr, this message translates to:
+  /// **'मागील दिवस'**
+  String get prevDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढील दिवस'**
+  String get nextDay;
+
+  /// No description provided for @rashiPicker.
+  ///
+  /// In mr, this message translates to:
+  /// **'राशी निवडा'**
+  String get rashiPicker;
+
+  /// No description provided for @noForecastYet.
+  ///
+  /// In mr, this message translates to:
+  /// **'या दिवसाचे राशीभविष्य अजून तयार नाही. दिवसाचे पंचांग खाली दिले आहे.'**
+  String get noForecastYet;
+
+  /// No description provided for @voiceTithiOnDay.
+  ///
+  /// In mr, this message translates to:
+  /// **'या दिवशी {paksha}, {tithi}, नक्षत्र {nakshatra} आहे.'**
+  String voiceTithiOnDay(String paksha, String tithi, String nakshatra);
+
+  /// No description provided for @voiceSpecialsOnDay.
+  ///
+  /// In mr, this message translates to:
+  /// **'विशेष: {names}.'**
+  String voiceSpecialsOnDay(String names);
 }
 
 class _AppLocalizationsDelegate
