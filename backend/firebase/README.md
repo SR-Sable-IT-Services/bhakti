@@ -41,6 +41,22 @@ and deploy); that folder is generated and git-ignored.
 9. CI deploy (optional): repo secret `FIREBASE_SERVICE_ACCOUNT_JSON`, repo
    variable `FIREBASE_STAGING_PROJECT`.
 
+## Voice audio (optional, off by default)
+The app always has the on-device voice. If you turn server audio on, the API
+adds `voice.audioUrl` to a day's bundle and the app plays it (falling back to
+the device voice if it cannot). Audio is Marathi or English according to the
+user's language, rendered nightly (03:00 IST) for approved days only, shared
+between cities with identical text, and never contains the user's name.
+1. Enable the Cloud Text-to-Speech API in the Google Cloud project, and
+   Firebase Storage (`firebase deploy --only storage` is part of the normal deploy).
+2. Set `VOICE_AUDIO=on` (and optionally `VOICE_NAME_MR`, `VOICE_NAME_EN`; defaults
+   `mr-IN-Wavenet-A` / `en-IN-Wavenet-A`, check they exist in your project's
+   voice list) in `functions/.env.<project>`, then deploy.
+3. Cost: roughly 12 rashis x 2 languages x ~600 characters per day per distinct
+   text; one run is capped at 300 new files. Wavenet has a monthly free
+   allowance, then per-character pricing; check current Google pricing.
+Turn it off any time with `VOICE_AUDIO=off`; the app silently uses the device voice.
+
 ## Local
 `cd functions && npm ci && npm test` runs everything against an in-memory
 Firestore fake. With firebase-tools and Java you can also run

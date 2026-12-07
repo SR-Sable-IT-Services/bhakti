@@ -66,3 +66,35 @@ export class FirestoreDinviseshStore extends DinviseshStore {
     return day;
   }
 }
+
+/** Index of rendered audio: collection `voice`, doc id = content key. */
+export class FirestoreVoiceStore {
+  constructor(db, collection = 'voice') {
+    this.col = db.collection(collection);
+  }
+
+  async urlFor(key) {
+    const snap = await this.col.doc(key).get();
+    return snap.exists ? snap.data().url : null;
+  }
+
+  async put(key, url, meta = {}) {
+    await this.col.doc(key).set(plain({ url, ...meta, createdAt: new Date().toISOString() }));
+  }
+}
+
+/** Cloud Storage uploader: returns the public (rules-gated) download URL. */
+export class StorageBlobs {
+  constructor(bucket) {
+    this.bucket = bucket;
+  }
+
+  async save(key, buffer) {
+    const path = `voice/${key}.mp3`;
+    await this.bucket.file(path).save(buffer, {
+      contentType: 'audio/mpeg',
+      metadata: { cacheControl: 'public, max-age=31536000, immutable' },
+    });
+    return `https://firebasestorage.googleapis.com/v0/b/${this.bucket.name}/o/${encodeURIComponent(path)}?alt=media`;
+  }
+}

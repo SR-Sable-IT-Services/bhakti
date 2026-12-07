@@ -196,6 +196,7 @@ class DailyBundle {
     required this.rashi,
     required this.location,
     required this.cards,
+    this.audioUrl,
   });
 
   /// Parses a bundle. Cards with an unknown `type`, or a `version` newer than
@@ -223,6 +224,8 @@ class DailyBundle {
       rashi: Rashi.values.byName(json['rashi'] as String),
       location: json['location'] as String,
       cards: cards,
+      audioUrl:
+          (json['voice'] as Map<String, dynamic>?)?['audioUrl'] as String?,
     );
   }
 
@@ -231,6 +234,9 @@ class DailyBundle {
   final Rashi rashi;
   final String location;
   final List<DailyCard> cards;
+
+  /// Server-rendered spoken summary, when the server provides one.
+  final String? audioUrl;
 
   T? card<T extends DailyCard>() {
     for (final c in cards) {

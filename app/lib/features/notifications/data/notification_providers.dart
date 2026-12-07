@@ -12,7 +12,12 @@ final notificationSchedulerProvider = Provider<NotificationScheduler>(
   (_) => PluginNotificationScheduler(),
 );
 
-final voiceServiceProvider = Provider<VoiceService>((_) => TtsVoiceService());
+final voiceServiceProvider = Provider<VoiceService>(
+  (_) => CompositeVoiceService(
+    audio: AudioplayersPlayback(),
+    device: TtsVoiceService(),
+  ),
+);
 
 final morningServiceProvider = Provider<MorningService>(
   (ref) => MorningService(

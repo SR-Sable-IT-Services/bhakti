@@ -1,0 +1,14 @@
+rules_version = '2';
+// Rendered voice audio is public-read (content-addressed, no personal data);
+// only the functions (Admin SDK) can write.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /voice/{file} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

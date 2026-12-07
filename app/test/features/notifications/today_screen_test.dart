@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../support/fakes.dart';
 
 const _bundle = DailyBundle(
+  audioUrl: 'https://audio.test/a.mp3',
   date: '2026-12-08',
   lang: 'mr',
   rashi: Rashi.mesha,
@@ -53,6 +54,8 @@ void main() {
     final voice = await pump(tester, autoplay: true);
     expect(voice.spoken, hasLength(1));
     expect(voice.spoken.single, contains('सर्व ठीक'));
+    // The server's audio URL is handed to the voice service (which prefers it).
+    expect(voice.audioUrls.single, 'https://audio.test/a.mp3');
   });
 
   testWidgets('no autoplay until the user taps Listen', (tester) async {

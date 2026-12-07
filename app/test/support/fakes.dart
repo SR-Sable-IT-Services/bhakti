@@ -44,12 +44,21 @@ class FakeVoice implements VoiceService {
 
   final VoiceStatus status;
   final spoken = <String>[];
+  final audioUrls = <String?>[];
   int stops = 0;
 
   @override
-  Future<VoiceStatus> speak(String text, {required String lang}) async {
+  Future<VoiceResult> speak(
+    String text, {
+    required String lang,
+    String? audioUrl,
+  }) async {
     spoken.add(text);
-    return status;
+    audioUrls.add(audioUrl);
+    return VoiceResult(
+      status,
+      audioUrl == null ? VoiceSource.device : VoiceSource.server,
+    );
   }
 
   @override

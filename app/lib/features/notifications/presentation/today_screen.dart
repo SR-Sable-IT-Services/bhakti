@@ -45,17 +45,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _speaking = true;
       _voiceMissing = false;
     });
-    final status = await _voice.speak(
+    final result = await _voice.speak(
       voiceScript(l10n, b, name: profile.name),
       lang: profile.lang,
+      audioUrl: b.audioUrl,
     );
+    final status = result.status;
     ref
         .read(telemetryProvider)
         .logEvent(
           status == VoiceStatus.languageMissing
               ? AppEvent.voiceUnavailable
               : AppEvent.voicePlayed,
-          params: {'lang': profile.lang},
+          params: {'lang': profile.lang, 'source': result.source.name},
         );
     if (!mounted) return;
     setState(() {

@@ -103,6 +103,16 @@ components:
         cards:
           type: array
           items: { $ref: "#/components/schemas/Card" }
+        voice:
+          type: object
+          description: >
+            Optional, server-rendered spoken summary in `lang`. Present only when
+            the server has audio for exactly this day's text. Clients that do not
+            get it speak the summary with the on-device voice. The audio never
+            contains the user's name.
+          required: [audioUrl]
+          properties:
+            audioUrl: { type: string, format: uri, description: "HTTPS URL of an MP3." }
     Card:
       type: object
       required: [type, version, payload]

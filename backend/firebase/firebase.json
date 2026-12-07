@@ -3,8 +3,15 @@
     {
       "source": "functions",
       "codebase": "default",
-      "ignore": ["node_modules", "test", "tools", ".git"],
-      "predeploy": ["node \"$PROJECT_DIR/functions/scripts/sync-shared.mjs\""]
+      "ignore": [
+        "node_modules",
+        "test",
+        "tools",
+        ".git"
+      ],
+      "predeploy": [
+        "node \"$PROJECT_DIR/functions/scripts/sync-shared.mjs\""
+      ]
     }
   ],
   "firestore": {
@@ -14,16 +21,44 @@
   "hosting": {
     "public": "public",
     "rewrites": [
-      { "source": "/v1/**", "function": { "functionId": "api", "region": "asia-south1" } }
+      {
+        "source": "/v1/**",
+        "function": {
+          "functionId": "api",
+          "region": "asia-south1"
+        }
+      }
     ],
     "headers": [
-      { "source": "/v1/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, s-maxage=1800" }] }
+      {
+        "source": "/v1/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, s-maxage=1800"
+          }
+        ]
+      }
     ]
   },
   "emulators": {
-    "functions": { "port": 5001 },
-    "firestore": { "port": 8080 },
-    "hosting": { "port": 5000 },
-    "ui": { "enabled": false }
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": false
+    },
+    "storage": {
+      "port": 9199
+    }
+  },
+  "storage": {
+    "rules": "storage.rules"
   }
 }

@@ -79,4 +79,13 @@ void main() {
     expect(q.cacheKey, '2026-12-07|mr|meena|pune');
     expect(q.onDate('2026-12-08').cacheKey, '2026-12-08|mr|meena|pune');
   });
+
+  test('parses the optional server voice and tolerates its absence', () {
+    final withVoice = DailyBundle.fromJson({
+      ...bundleJson([]),
+      'voice': {'audioUrl': 'https://audio.test/a.mp3'},
+    });
+    expect(withVoice.audioUrl, 'https://audio.test/a.mp3');
+    expect(DailyBundle.fromJson(bundleJson([])).audioUrl, isNull);
+  });
 }
