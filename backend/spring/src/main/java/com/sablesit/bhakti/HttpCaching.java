@@ -35,7 +35,7 @@ public class HttpCaching {
             protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
                     throws ServletException, IOException {
                 chain.doFilter(req, res); // inside the ETag filter: its buffer is not yet committed
-                if (req.getMethod().equals("GET") && res.getStatus() == 200 && maxAge > 0) {
+                if (req.getMethod().equals("GET") && res.getStatus() == 200 && maxAge > 0 && res.getHeader("Cache-Control") == null) {
                     res.setHeader("Cache-Control", "public, max-age=" + maxAge);
                 }
             }

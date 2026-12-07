@@ -16,6 +16,7 @@ import { buildFacts, buildWeeklyFacts } from '../../content/facts.mjs';
 import { parseEnglishFeed } from '../../dinvishesh/ingest-en.mjs';
 import { parseMarathiDayPage } from '../../dinvishesh/ingest.mjs';
 import { readFile } from 'node:fs/promises';
+import { voiceKey, voiceScriptFor } from '../../api/voice-script.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = join(root, 'src/main/resources/data');
@@ -95,4 +96,11 @@ for (const date of dates) {
 }
 bundles.push({ path: '/v1/calendar?month=2026-11&lang=mr', expected: await call('/v1/calendar?month=2026-11&lang=mr') });
 await writeFile(join(test, 'golden-api.json'), JSON.stringify(bundles));
+// Voice goldens: the spoken script and its content-address key for every golden bundle.
+const voice = bundles.filter((b) => b.expected.cards).map((b) => {
+  const script = voiceScriptFor(b.expected);
+  return { path: b.path, script, keyDefault: script && voiceKey(script, b.expected.lang, ''),
+    keyNamed: script && voiceKey(script, b.expected.lang, 'x-Wavenet-A') };
+});
+await writeFile(join(test, 'golden-voice.json'), JSON.stringify(voice));
 console.log(`exported data + ${golden.length} golden panchang + ${bundles.length} golden API cases`);

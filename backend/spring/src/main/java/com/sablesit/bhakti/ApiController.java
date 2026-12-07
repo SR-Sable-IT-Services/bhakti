@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,7 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class ApiController {
     private final Bundles bundles;
 
-    public ApiController(Bundles bundles) {
+    private final com.sablesit.bhakti.voice.VoiceService voice;
+
+    public ApiController(Bundles bundles, com.sablesit.bhakti.voice.VoiceService voice) {
+        this.voice = voice;
         this.bundles = bundles;
     }
 
@@ -60,6 +64,19 @@ public class ApiController {
                 + Data.LOCATIONS.stream().map(Data.Location::key).collect(Collectors.joining(", ")));
         }
         return s;
+    }
+
+    /** Server-rendered audio, addressed by content key, so it can be cached forever. */
+    @GetMapping("/v1/audio/{file}")
+    public org.springframework.http.ResponseEntity<org.springframework.core.io.Resource> audio(@PathVariable String file) {
+        String key = file.endsWith(".mp3") ? file.substring(0, file.length() - 4) : "";
+        if (!com.sablesit.bhakti.voice.VoiceStore.validKey(key) || !voice.store().exists(key)) {
+            return org.springframework.http.ResponseEntity.notFound().build();
+        }
+        return org.springframework.http.ResponseEntity.ok()
+            .contentType(org.springframework.http.MediaType.parseMediaType("audio/mpeg"))
+            .header("Cache-Control", "public, max-age=31536000, immutable")
+            .body(new org.springframework.core.io.FileSystemResource(voice.store().path(key)));
     }
 
     @GetMapping("/v1/bundle")

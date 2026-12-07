@@ -16,9 +16,13 @@ public class Bundles {
     private final ForecastService forecasts;
     private final DinviseshService dinvishesh;
 
-    public Bundles(ForecastService forecasts, DinviseshService dinvishesh) {
+    private final com.sablesit.bhakti.voice.VoiceService voice;
+
+    public Bundles(ForecastService forecasts, DinviseshService dinvishesh,
+                   com.sablesit.bhakti.voice.VoiceService voice) {
         this.forecasts = forecasts;
         this.dinvishesh = dinvishesh;
+        this.voice = voice;
     }
 
     private static final com.fasterxml.jackson.databind.ObjectMapper MAPPER = new com.fasterxml.jackson.databind.ObjectMapper();
@@ -73,6 +77,7 @@ public class Bundles {
         b.put("rashi", rashi);
         b.put("location", location);
         b.put("cards", cards);
+        voice.attach(b);
         return b;
     }
 

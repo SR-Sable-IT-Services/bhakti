@@ -28,9 +28,11 @@ public class AdminController {
 
     private final DinviseshImporter importer;
     private final BackupService backup;
+    private final com.sablesit.bhakti.voice.VoiceService voice;
 
     public AdminController(ForecastService forecasts, DinviseshService dinvishesh, DinviseshImporter importer,
-                           BackupService backup) {
+                           BackupService backup, com.sablesit.bhakti.voice.VoiceService voice) {
+        this.voice = voice;
         this.importer = importer;
         this.backup = backup;
         this.forecasts = forecasts;
@@ -100,6 +102,35 @@ public class AdminController {
         boolean force = body.path("force").asBoolean(false);
         var r = ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
         return Map.of("created", r.created(), "skipped", r.skipped(), "failed", r.failed());
+    }
+
+    // ---- voice -------------------------------------------------------------------
+
+    /** Renders audio for approved days. Body: {from?, days?, locations?, maxNew?}. */
+    @PostMapping("/voice/render")
+    public Map<String, Object> voiceRender(@RequestBody JsonNode body) {
+        String from = body.path("from").asText(java.time.LocalDate.now(java.time.ZoneId.of("Asia/Kolkata")).toString());
+        int days = body.path("days").asInt(7);
+        int maxNew = body.path("maxNew").asInt(300);
+        if (days < 1 || days > 14 || maxNew < 0) throw new IllegalArgumentException("days must be 1..14 and maxNew >= 0");
+        try {
+            java.time.LocalDate.parse(from);
+        } catch (java.time.format.DateTimeParseException e) {
+            throw new IllegalArgumentException("from must be YYYY-MM-DD");
+        }
+        List<String> locations = new java.util.ArrayList<>();
+        if (body.path("locations").isArray()) body.get("locations").forEach(n -> locations.add(n.asText()));
+        if (locations.isEmpty()) locations.add("pune");
+        for (String l : locations) {
+            if (com.sablesit.bhakti.Data.findLocation(l).isEmpty()) throw new IllegalArgumentException("unknown location: " + l);
+        }
+        try {
+            var r = voice.render(from, days, locations, maxNew);
+            return Map.of("rendered", r.rendered(), "existing", r.existing(), "noForecast", r.noForecast(),
+                "failed", r.failed(), "capped", r.capped());
+        } catch (IllegalStateException e) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.CONFLICT, e.getMessage());
+        }
     }
 
     // ---- backup ------------------------------------------------------------------

@@ -164,6 +164,12 @@ class ImportFlowTest {
     }
 
     @Test
+    void voiceRenderNeedsATtsProvider() throws Exception {
+        call(post("/admin/api/voice/render").content("{\"from\":\"2026-12-10\",\"days\":1}"), 409);
+        call(post("/admin/api/voice/render").content("{\"from\":\"nope\"}"), 400);
+    }
+
+    @Test
     void badImportRequests() throws Exception {
         call(post("/admin/api/dinvishesh/import").content("{\"monthDay\":\"13-40\"}"), 400);
         call(post("/admin/api/dinvishesh/import").content("{\"monthDay\":\"12-08\",\"source\":\"fr\"}"), 400);

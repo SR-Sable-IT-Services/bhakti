@@ -77,6 +77,21 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## Server-rendered voice (M26)
+Optional, off by default. With `bhakti.voice.enabled=true`, a bundle gets `voice.audioUrl` only when
+the audio for exactly that text already exists; otherwise the app speaks with the on-device voice.
+- The spoken script and its content-address key are golden-tested against the Node service
+  (48 bundles, with and without a voice name), so the Node and Spring services would share files.
+- Audio is stored as `<key>.mp3` in `bhakti.voice.dir` (default `./data/audio`; use a persistent
+  volume) and served at `GET /v1/audio/{key}.mp3` with a one-year immutable cache.
+- `POST /admin/api/voice/render {from?, days?, locations?, maxNew?}` renders missing audio for
+  approved days (default 7 days, Pune, at most 300 new files per call as a cost guard; failures are
+  listed and the rest continue). Needs `bhakti.voice.google-api-key` (Cloud Text-to-Speech API
+  key); voice names via `bhakti.voice.name.mr|en`. `bhakti.public-base-url` sets the URL base used in
+  `audioUrl` (default: the request's own address; set it behind a proxy).
+- The Cloud TTS call follows the Node client's request shape, using an API key header instead of an
+  OAuth token. **Not run against the live service**; tested with a stub. Audio is MP3 for the app's player.
+
 ## HTTP caching (M25)
 Public `GET /v1/**` responses carry an `ETag` (revalidate with `If-None-Match` for a 304) and
 `Cache-Control: public, max-age=300` (`bhakti.http.max-age-seconds`, 0 turns it off); errors and
