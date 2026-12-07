@@ -1,0 +1,161 @@
+openapi: 3.0.3
+info:
+  title: Bhakti API
+  version: 0.1.0
+  description: >
+    Content API for the Bhakti app. The app downloads a small "daily bundle"
+    per (date, language, rashi, location) and caches it. A bundle is a list of
+    typed cards; clients MUST ignore card types they do not know.
+servers:
+  - url: http://localhost:8787
+    description: Local mock server (backend/mock)
+paths:
+  /v1/bundle:
+    get:
+      summary: Daily bundle for one day
+      operationId: getBundle
+      parameters:
+        - { $ref: "#/components/parameters/date" }
+        - { $ref: "#/components/parameters/lang" }
+        - { $ref: "#/components/parameters/rashi" }
+        - { $ref: "#/components/parameters/location" }
+      responses:
+        "200":
+          description: The bundle
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DailyBundle" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+  /v1/bundles:
+    get:
+      summary: Consecutive daily bundles (for the offline cache and scheduling)
+      operationId: getBundles
+      parameters:
+        - { $ref: "#/components/parameters/date" }
+        - name: days
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 14, default: 7 }
+        - { $ref: "#/components/parameters/lang" }
+        - { $ref: "#/components/parameters/rashi" }
+        - { $ref: "#/components/parameters/location" }
+      responses:
+        "200":
+          description: Bundles starting at `date`
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [bundles]
+                properties:
+                  bundles:
+                    type: array
+                    items: { $ref: "#/components/schemas/DailyBundle" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+components:
+  parameters:
+    date:
+      name: date
+      in: query
+      required: true
+      description: Local calendar date, YYYY-MM-DD
+      schema: { type: string, format: date }
+    lang:
+      name: lang
+      in: query
+      schema: { type: string, enum: [mr, en], default: mr }
+    rashi:
+      name: rashi
+      in: query
+      required: true
+      schema: { $ref: "#/components/schemas/RashiKey" }
+    location:
+      name: location
+      in: query
+      description: City key, e.g. `pune`
+      schema: { type: string, default: pune }
+  responses:
+    BadRequest:
+      description: Invalid or missing parameter
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    RashiKey:
+      type: string
+      enum: [mesha, vrishabha, mithuna, karka, simha, kanya, tula, vrishchika, dhanu, makara, kumbha, meena]
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    DailyBundle:
+      type: object
+      required: [date, lang, rashi, location, cards]
+      properties:
+        date: { type: string, format: date }
+        lang: { type: string }
+        rashi: { $ref: "#/components/schemas/RashiKey" }
+        location: { type: string }
+        cards:
+          type: array
+          items: { $ref: "#/components/schemas/Card" }
+    Card:
+      type: object
+      required: [type, version, payload]
+      properties:
+        type:
+          type: string
+          description: "Known: panchang, rashi_prediction, dinvishesh. Clients ignore unknown types."
+        version: { type: integer, minimum: 1 }
+        payload: { type: object }
+      discriminator: { propertyName: type }
+    PanchangPayload:
+      description: Payload of a `panchang` card (v1)
+      type: object
+      required: [tithi, paksha, nakshatra, sunrise, sunset, specials]
+      properties:
+        tithi: { type: string }
+        paksha: { type: string, enum: [shukla, krishna] }
+        nakshatra: { type: string }
+        yoga: { type: string }
+        karana: { type: string }
+        marathiMonth: { type: string }
+        sunrise: { type: string, description: "HH:mm local" }
+        sunset: { type: string, description: "HH:mm local" }
+        rahukaal: { type: string, description: "HH:mm-HH:mm local" }
+        specials:
+          type: array
+          items:
+            type: object
+            required: [name]
+            properties:
+              name: { type: string }
+              description: { type: string }
+    RashiPredictionPayload:
+      description: Payload of a `rashi_prediction` card (v1)
+      type: object
+      required: [headline, overall]
+      properties:
+        headline: { type: string }
+        overall: { type: string }
+        career: { type: string }
+        money: { type: string }
+        health: { type: string }
+        relations: { type: string }
+        luckyColour: { type: string }
+        luckyNumber: { type: integer }
+        caution: { type: string }
+    DinvisheshPayload:
+      description: Payload of a `dinvishesh` card (v1)
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [kind, text]
+            properties:
+              kind: { type: string, enum: [event, birth, death, festival] }
+              year: { type: integer }
+              text: { type: string }

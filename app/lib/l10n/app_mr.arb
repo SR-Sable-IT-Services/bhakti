@@ -2,5 +2,60 @@
   "@@locale": "mr",
   "appName": "भक्ती",
   "homeTitle": "आजचा दिवस",
-  "homePlaceholder": "लवकरच येत आहे: राशीभविष्य, पंचांग आणि दिनविशेष."
+  "panchangTitle": "पंचांग",
+  "rashiTitle": "आजचे राशीभविष्य",
+  "dinviseshTitle": "दिनविशेष",
+  "tithi": "तिथी: {value}",
+  "nakshatra": "नक्षत्र: {value}",
+  "sunriseSunset": "सूर्योदय {sunrise} · सूर्यास्त {sunset}",
+  "luckyColour": "शुभ रंग: {value}",
+  "luckyNumber": "शुभ अंक: {value}",
+  "caution": "सावधानता: {value}",
+  "loadError": "माहिती मिळाली नाही. इंटरनेट तपासा.",
+  "retry": "पुन्हा प्रयत्न करा",
+  "@tithi": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nakshatra": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@luckyColour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@luckyNumber": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@caution": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@sunriseSunset": {
+    "placeholders": {
+      "sunrise": {
+        "type": "String"
+      },
+      "sunset": {
+        "type": "String"
+      }
+    }
+  }
 }

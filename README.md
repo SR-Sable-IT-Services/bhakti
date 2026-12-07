@@ -18,7 +18,18 @@ Locales: `mr` (default), `en` — strings in `app/lib/l10n/*.arb`.
 
 Checks (same as CI): `dart format lib test`, `flutter analyze`, `flutter test`.
 
+## Local mock API
+
+The app talks to the API described in [docs/api/openapi.yaml](docs/api/openapi.yaml). Until the real backend exists, run the mock (fake content, no dependencies):
+
+```bash
+cd backend/mock && npm start   # http://localhost:8787
+```
+
+The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
+
 ## Status
 
-M0 scaffold: app skeleton, Android flavors, lint, i18n, PR CI.
+M0: app skeleton, Android flavors, lint, i18n, PR CI.
+M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
 Not yet done: iOS schemes/flavors (needs Xcode on macOS), release/CD pipelines (M7), backend.

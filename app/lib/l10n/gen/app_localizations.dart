@@ -107,11 +107,71 @@ abstract class AppLocalizations {
   /// **'आजचा दिवस'**
   String get homeTitle;
 
-  /// No description provided for @homePlaceholder.
+  /// No description provided for @panchangTitle.
   ///
   /// In mr, this message translates to:
-  /// **'लवकरच येत आहे: राशीभविष्य, पंचांग आणि दिनविशेष.'**
-  String get homePlaceholder;
+  /// **'पंचांग'**
+  String get panchangTitle;
+
+  /// No description provided for @rashiTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजचे राशीभविष्य'**
+  String get rashiTitle;
+
+  /// No description provided for @dinviseshTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'दिनविशेष'**
+  String get dinviseshTitle;
+
+  /// No description provided for @tithi.
+  ///
+  /// In mr, this message translates to:
+  /// **'तिथी: {value}'**
+  String tithi(String value);
+
+  /// No description provided for @nakshatra.
+  ///
+  /// In mr, this message translates to:
+  /// **'नक्षत्र: {value}'**
+  String nakshatra(String value);
+
+  /// No description provided for @sunriseSunset.
+  ///
+  /// In mr, this message translates to:
+  /// **'सूर्योदय {sunrise} · सूर्यास्त {sunset}'**
+  String sunriseSunset(String sunrise, String sunset);
+
+  /// No description provided for @luckyColour.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ रंग: {value}'**
+  String luckyColour(String value);
+
+  /// No description provided for @luckyNumber.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ अंक: {value}'**
+  String luckyNumber(String value);
+
+  /// No description provided for @caution.
+  ///
+  /// In mr, this message translates to:
+  /// **'सावधानता: {value}'**
+  String caution(String value);
+
+  /// No description provided for @loadError.
+  ///
+  /// In mr, this message translates to:
+  /// **'माहिती मिळाली नाही. इंटरनेट तपासा.'**
+  String get loadError;
+
+  /// No description provided for @retry.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुन्हा प्रयत्न करा'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

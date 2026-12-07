@@ -1,0 +1,82 @@
+import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Map<String, dynamic> bundleJson(List<Map<String, dynamic>> cards) => {
+  'date': '2026-12-07',
+  'lang': 'mr',
+  'rashi': 'mesha',
+  'location': 'pune',
+  'cards': cards,
+};
+
+void main() {
+  test('parses all known cards', () {
+    final b = DailyBundle.fromJson(
+      bundleJson([
+        {
+          'type': 'panchang',
+          'version': 1,
+          'payload': {
+            'tithi': 'चतुर्थी',
+            'paksha': 'krishna',
+            'nakshatra': 'रोहिणी',
+            'sunrise': '06:58',
+            'sunset': '17:59',
+            'specials': [
+              {'name': 'संकष्टी चतुर्थी'},
+            ],
+          },
+        },
+        {
+          'type': 'rashi_prediction',
+          'version': 1,
+          'payload': {'headline': 'h', 'overall': 'o', 'luckyNumber': 3},
+        },
+        {
+          'type': 'dinvishesh',
+          'version': 1,
+          'payload': {
+            'items': [
+              {'kind': 'event', 'year': 1950, 'text': 't'},
+            ],
+          },
+        },
+      ]),
+    );
+    expect(b.rashi, Rashi.mesha);
+    expect(b.card<PanchangCard>()!.specials.single.name, 'संकष्टी चतुर्थी');
+    expect(b.card<RashiPredictionCard>()!.luckyNumber, 3);
+    expect(b.card<DinviseshCard>()!.items.single.year, 1950);
+  });
+
+  test('skips unknown card types and newer card versions', () {
+    final b = DailyBundle.fromJson(
+      bundleJson([
+        {'type': 'mantra', 'version': 1, 'payload': <String, dynamic>{}},
+        {
+          'type': 'rashi_prediction',
+          'version': 2,
+          'payload': <String, dynamic>{},
+        },
+        {
+          'type': 'dinvishesh',
+          'version': 1,
+          'payload': {'items': <dynamic>[]},
+        },
+      ]),
+    );
+    expect(b.cards, hasLength(1));
+    expect(b.cards.single, isA<DinviseshCard>());
+  });
+
+  test('cache key and date shifting', () {
+    const q = BundleQuery(
+      date: '2026-12-07',
+      lang: 'mr',
+      rashi: Rashi.meena,
+      location: 'pune',
+    );
+    expect(q.cacheKey, '2026-12-07|mr|meena|pune');
+    expect(q.onDate('2026-12-08').cacheKey, '2026-12-08|mr|meena|pune');
+  });
+}

@@ -2,5 +2,60 @@
   "@@locale": "en",
   "appName": "Bhakti",
   "homeTitle": "Your Day",
-  "homePlaceholder": "Coming soon: your rashi forecast, Panchang and Dinvishesh."
+  "panchangTitle": "Panchang",
+  "rashiTitle": "Today's forecast",
+  "dinviseshTitle": "Dinvishesh",
+  "tithi": "Tithi: {value}",
+  "nakshatra": "Nakshatra: {value}",
+  "sunriseSunset": "Sunrise {sunrise} · Sunset {sunset}",
+  "luckyColour": "Lucky colour: {value}",
+  "luckyNumber": "Lucky number: {value}",
+  "caution": "Caution: {value}",
+  "loadError": "Couldn't load today's content. Check your connection.",
+  "retry": "Try again",
+  "@tithi": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nakshatra": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@luckyColour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@luckyNumber": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@caution": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@sunriseSunset": {
+    "placeholders": {
+      "sunrise": {
+        "type": "String"
+      },
+      "sunset": {
+        "type": "String"
+      }
+    }
+  }
 }
