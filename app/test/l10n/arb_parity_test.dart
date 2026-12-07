@@ -15,7 +15,7 @@ Map<String, String> _strings(String file) {
   };
 }
 
-final _devanagari = RegExp(r'[ऀ-ॿ]');
+final _devanagari = RegExp('[\u0900-\u097F]');
 final _placeholder = RegExp(r'\{(\w+)');
 
 List<String> _placeholders(String s) =>
