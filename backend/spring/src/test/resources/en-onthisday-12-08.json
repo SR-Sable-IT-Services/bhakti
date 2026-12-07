@@ -1,0 +1,21 @@
+{
+  "events": [
+    { "text": "The Treaty of Washington is signed between two nations, ending a long dispute over a river boundary.", "year": 1987,
+      "pages": [{ "titles": { "normalized": "Treaty of Washington" }, "content_urls": { "desktop": { "page": "https://en.wikipedia.org/wiki/Treaty_of_Washington" } } }] },
+    { "text": "The Indian Parliament passes an act that reorganises state boundaries in western India.", "year": 1956, "pages": [] },
+    { "text": "An ancient treaty is ratified.", "year": -300, "pages": [] },
+    { "text": "x", "year": 1999, "pages": [] },
+    { "text": "This is a deliberately very long description that goes on and on and on, well beyond the limit that the app allows for one Dinvishesh line, repeating itself so that the reviewer would have to trim it down by hand before it could ever be shown to anyone on a phone screen at seven in the morning.", "year": 1901, "pages": [] }
+  ],
+  "births": [
+    { "text": "Sample Person, Indian poet and playwright", "year": 1914, "pages": [] },
+    { "text": "Another Person, American inventor", "year": 1865, "pages": [] }
+  ],
+  "deaths": [
+    { "text": "Third Person, Marathi social reformer", "year": 1980, "pages": [] }
+  ],
+  "holidays": [
+    { "text": "Feast of the Immaculate Conception (Catholic Church)", "pages": [] }
+  ],
+  "selected": []
+}

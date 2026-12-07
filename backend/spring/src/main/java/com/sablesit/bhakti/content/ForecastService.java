@@ -37,16 +37,20 @@ public class ForecastService {
         }
     }
 
-    public record DraftResult(int created, int skipped) {}
+    public record DraftResult(int created, int skipped, List<String> failed) {}
 
     private final ForecastRepository repo;
     private final ObjectMapper mapper;
     private final boolean autoApprove;
+    private final ForecastProvider provider;
+    private final TemplateProvider templates;
 
-    public ForecastService(ForecastRepository repo, ObjectMapper mapper,
+    public ForecastService(ForecastRepository repo, ObjectMapper mapper, ForecastProvider provider,
                            @Value("${bhakti.content.auto-approve-templates:false}") boolean autoApprove) {
         this.repo = repo;
         this.mapper = mapper;
+        this.provider = provider;
+        this.templates = new TemplateProvider(mapper);
         this.autoApprove = autoApprove;
     }
 
@@ -70,13 +74,11 @@ public class ForecastService {
     // ---- drafting -----------------------------------------------------------
 
     /** Drafts all twelve rashis for a date. Existing entries are kept unless force. */
-    @Transactional
     public DraftResult draftDay(String date, boolean force) {
         return draft(ForecastEntry.DAY, date, force);
     }
 
     /** Drafts all twelve rashis for the week starting on the given Monday. */
-    @Transactional
     public DraftResult draftWeek(String weekStart, boolean force) {
         if (!Weeks.weekStartOf(weekStart).equals(weekStart)) {
             throw new ReviewException("weekStart must be a Monday: " + weekStart, false);
@@ -84,26 +86,38 @@ public class ForecastService {
         return draft(ForecastEntry.WEEK, weekStart, force);
     }
 
+    /**
+     * Not transactional on purpose: provider calls can take seconds and must not hold a database
+     * transaction. Each rashi is saved on its own; a failure is reported and the rest carry on.
+     */
     private DraftResult draft(String period, String key, boolean force) {
         int created = 0;
         int skipped = 0;
+        List<String> failed = new java.util.ArrayList<>();
         for (String rashi : Forecasts.RASHIS) {
             Optional<ForecastEntry> existing = repo.findByPeriodAndPeriodKeyAndRashi(period, key, rashi);
             if (existing.isPresent() && !force) {
                 skipped++;
                 continue;
             }
+            JsonNode content;
+            try {
+                content = provider.generate(period, key, rashi);
+            } catch (ForecastProvider.ProviderException ex) {
+                failed.add(rashi + ": " + ex.getMessage());
+                continue;
+            }
             ForecastEntry e = existing.orElseGet(ForecastEntry::new);
-            fill(e, period, key, rashi, ForecastEntry.DRAFT, null);
+            fill(e, period, key, rashi, content, provider.name(), ForecastEntry.DRAFT, null);
             repo.save(e);
             created++;
         }
-        return new DraftResult(created, skipped);
+        return new DraftResult(created, skipped, failed);
     }
 
     private ForecastEntry createTemplateEntry(String period, String key, String rashi, String status, String by) {
         ForecastEntry e = new ForecastEntry();
-        fill(e, period, key, rashi, status, by);
+        fill(e, period, key, rashi, templates.generate(period, key, rashi), templates.name(), status, by);
         try {
             return repo.saveAndFlush(e);
         } catch (DataIntegrityViolationException race) {
@@ -112,26 +126,21 @@ public class ForecastService {
         }
     }
 
-    /** Fills an entry with fresh template content, its validation result and history. */
-    private void fill(ForecastEntry e, String period, String key, String rashi, String status, String approver) {
-        ObjectNode content = mapper.createObjectNode();
-        for (String lang : ContentValidator.LANGS) {
-            Map<String, Object> c = ForecastEntry.WEEK.equals(period)
-                ? Forecasts.weekly(key, rashi, lang) : Forecasts.daily(key, rashi, lang);
-            content.set(lang, mapper.valueToTree(c));
-        }
+    /** Fills an entry with generated content, its validation result and history. */
+    private void fill(ForecastEntry e, String period, String key, String rashi, JsonNode content,
+                      String source, String status, String approver) {
         ContentValidator.Result v = ContentValidator.validate(content);
         boolean fresh = e.id == null;
         Instant at = now();
         e.period = period;
         e.periodKey = key;
         e.rashi = rashi;
-        e.source = "template";
+        e.source = source;
         e.contentJson = write(content);
         e.errorsJson = write(v.errors());
         e.warningsJson = write(v.warnings());
         ArrayNode history = fresh ? mapper.createArrayNode() : (ArrayNode) read(e.historyJson);
-        history.add(event(at, "template", "generate", null));
+        history.add(event(at, source, "generate", null));
         if (ForecastEntry.APPROVED.equals(status) && approver != null && v.errors().isEmpty()) {
             e.status = ForecastEntry.APPROVED;
             e.reviewedBy = approver;

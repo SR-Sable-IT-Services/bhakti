@@ -26,7 +26,10 @@ public class AdminController {
     private final ForecastService forecasts;
     private final DinviseshService dinvishesh;
 
-    public AdminController(ForecastService forecasts, DinviseshService dinvishesh) {
+    private final DinviseshImporter importer;
+
+    public AdminController(ForecastService forecasts, DinviseshService dinvishesh, DinviseshImporter importer) {
+        this.importer = importer;
         this.forecasts = forecasts;
         this.dinvishesh = dinvishesh;
     }
@@ -93,10 +96,22 @@ public class AdminController {
         checkPeriod(period, key);
         boolean force = body.path("force").asBoolean(false);
         var r = ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
-        return Map.of("created", r.created(), "skipped", r.skipped());
+        return Map.of("created", r.created(), "skipped", r.skipped(), "failed", r.failed());
     }
 
     // ---- dinvishesh ------------------------------------------------------------
+
+    /** Imports Wikipedia candidates for a day (as PENDING). Body: {monthDay: "MM-DD", source: "mr"|"en"|"both"}. */
+    @PostMapping("/dinvishesh/import")
+    public Map<String, Object> dinviseshImport(@RequestBody JsonNode body) throws java.io.IOException {
+        String monthDay = body.path("monthDay").asText("");
+        String source = body.path("source").asText("both");
+        var results = new java.util.ArrayList<Map<String, Object>>();
+        for (String s : source.equals("both") ? List.of("mr", "en") : List.of(source)) {
+            results.add(importer.importDay(monthDay, s));
+        }
+        return Map.of("results", results);
+    }
 
     @GetMapping("/dinvishesh")
     public Map<String, Object> dinviseshList(@RequestParam(defaultValue = "pending") String status) {
@@ -135,6 +150,11 @@ public class AdminController {
     ResponseEntity<Map<String, String>> review(ForecastService.ReviewException e) {
         return ResponseEntity.status(e.isNotFound() ? HttpStatus.NOT_FOUND : HttpStatus.BAD_REQUEST)
             .body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(java.io.IOException.class)
+    ResponseEntity<Map<String, String>> upstream(java.io.IOException e) {
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(Map.of("error", String.valueOf(e.getMessage())));
     }
 
     @ExceptionHandler({IllegalArgumentException.class, org.springframework.web.bind.MissingServletRequestParameterException.class,

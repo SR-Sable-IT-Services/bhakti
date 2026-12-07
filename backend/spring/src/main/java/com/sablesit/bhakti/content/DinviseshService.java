@@ -95,6 +95,12 @@ public class DinviseshService {
         }
         DinviseshItem i = repo.findById(id)
             .orElseThrow(() -> new ForecastService.ReviewException("no item " + id, true));
+        if (DinviseshItem.APPROVED.equals(status)) {
+            List<String> errors = ItemValidator.validate(i);
+            if (!errors.isEmpty()) {
+                throw new ForecastService.ReviewException("cannot approve: " + String.join("; ", errors), false);
+            }
+        }
         i.status = status;
         i.reviewedBy = reviewer.trim();
         i.reviewedAt = Instant.now().truncatedTo(ChronoUnit.SECONDS);

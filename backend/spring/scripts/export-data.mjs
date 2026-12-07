@@ -10,6 +10,12 @@ import { fileURLToPath } from 'node:url';
 import * as names from '../../panchang/names.mjs';
 import { computePanchang, LOCATIONS } from '../../panchang/panchang.mjs';
 import { TEMPLATE_DATA } from '../../content/providers/template.mjs';
+import { SYSTEM_PROMPT, WEEKLY_SYSTEM_PROMPT } from '../../content/prompt.mjs';
+import { OUTPUT_SCHEMA } from '../../content/schema.mjs';
+import { buildFacts, buildWeeklyFacts } from '../../content/facts.mjs';
+import { parseEnglishFeed } from '../../dinvishesh/ingest-en.mjs';
+import { parseMarathiDayPage } from '../../dinvishesh/ingest.mjs';
+import { readFile } from 'node:fs/promises';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = join(root, 'src/main/resources/data');
@@ -21,6 +27,26 @@ await writeFile(join(data, 'names.json'), `${JSON.stringify({ ...names }, null, 
 await copyFile(join(root, '../panchang/locations.json'), join(data, 'locations.json'));
 await copyFile(join(root, '../dinvishesh/curated.json'), join(data, 'dinvishesh-curated.json'));
 await writeFile(join(data, 'forecast-templates.json'), `${JSON.stringify(TEMPLATE_DATA, null, 1)}\n`);
+
+await writeFile(join(data, 'prompts.json'), `${JSON.stringify({
+  system: SYSTEM_PROMPT, weeklySystem: WEEKLY_SYSTEM_PROMPT, schema: OUTPUT_SCHEMA }, null, 1)}\n`);
+
+// Facts goldens (the model is shown exactly this JSON) and Wikipedia parser goldens.
+const factsCases = [];
+for (const [date, rashi] of [['2026-12-07', 'karka'], ['2026-11-08', 'mesha'], ['2026-03-03', 'meena'], ['2026-09-14', 'tula']]) {
+  factsCases.push({ kind: 'day', date, rashi, expected: buildFacts({ date, rashi }) });
+}
+for (const [weekStart, rashi] of [['2026-12-07', 'karka'], ['2026-11-02', 'simha']]) {
+  factsCases.push({ kind: 'week', weekStart, rashi, expected: buildWeeklyFacts({ weekStart, rashi }) });
+}
+await writeFile(join(test, 'golden-facts.json'), JSON.stringify(factsCases));
+
+const fixtures = join(root, '../dinvishesh/fixtures');
+await copyFile(join(fixtures, 'mr-december-8.wikitext'), join(test, 'mr-december-8.wikitext'));
+await copyFile(join(fixtures, 'en-onthisday-12-08.json'), join(test, 'en-onthisday-12-08.json'));
+const mrParsed = parseMarathiDayPage(await readFile(join(fixtures, 'mr-december-8.wikitext'), 'utf8'), { title: 'डिसेंबर ८', revid: 123 });
+const enParsed = parseEnglishFeed(JSON.parse(await readFile(join(fixtures, 'en-onthisday-12-08.json'), 'utf8')), '12-08');
+await writeFile(join(test, 'golden-ingest.json'), JSON.stringify({ mr: mrParsed, en: enParsed }));
 
 // Golden output: every day of 2026 for Pune (both languages), plus a spread of
 // cities and dates, so festival rules, times and names must match exactly.

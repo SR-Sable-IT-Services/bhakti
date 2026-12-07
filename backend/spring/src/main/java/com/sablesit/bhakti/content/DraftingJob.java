@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 /**
  * Nightly (01:30 IST): drafts the coming days and weeks as DRAFT for review.
  * Existing entries, approved or not, are never overwritten. The text comes from
- * the template provider; an AI provider can replace it behind {@link ForecastService}.
+ * the configured {@link ForecastProvider} (template or AI).
  */
 @Component
 @ConditionalOnProperty(name = "bhakti.content.drafting.enabled", havingValue = "true")
@@ -37,9 +37,18 @@ public class DraftingJob {
     /** Drafts [today, today + days) and the weeks that start on or after this week's Monday. */
     public void run(LocalDate today) {
         int created = 0;
-        for (int i = 0; i < days; i++) created += forecasts.draftDay(today.plusDays(i).toString(), false).created();
+        int failed = 0;
+        for (int i = 0; i < days; i++) {
+            var r = forecasts.draftDay(today.plusDays(i).toString(), false);
+            created += r.created();
+            failed += r.failed().size();
+        }
         LocalDate monday = LocalDate.parse(com.sablesit.bhakti.Weeks.weekStartOf(today.toString()));
-        for (int i = 0; i < weeks; i++) created += forecasts.draftWeek(monday.plusWeeks(i).toString(), false).created();
-        LOG.info("drafting: {} new drafts", created);
+        for (int i = 0; i < weeks; i++) {
+            var r = forecasts.draftWeek(monday.plusWeeks(i).toString(), false);
+            created += r.created();
+            failed += r.failed().size();
+        }
+        LOG.info("drafting: {} new drafts, {} failed", created, failed);
     }
 }

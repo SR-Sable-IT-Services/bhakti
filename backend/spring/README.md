@@ -52,12 +52,30 @@ entry is invisible. Panchang is always computed.
 - **API** (Bearer token): `GET /admin/api/entries?period=day|week&key=YYYY-MM-DD`,
   `GET /admin/api/entries/pending`, `PUT|POST .../entries/{period}/{key}/{rashi}[/approve|/reject]`,
   `POST /admin/api/draft {period,key,force}`, `GET /admin/api/dinvishesh?status=pending`,
-  `POST /admin/api/dinvishesh/{id}/approve|reject`.
+  `POST /admin/api/dinvishesh/{id}/approve|reject`, `POST /admin/api/dinvishesh/import`.
 - **Nightly drafting:** `bhakti.content.drafting.enabled=true` drafts the next 7 days and 2
-  weeks at 01:30 IST as DRAFT, never overwriting existing entries. The text is the
-  **template wording**; an AI provider (the Node `anthropic` one) has not been ported.
+  weeks at 01:30 IST as DRAFT, never overwriting existing entries. A rashi that fails is
+  reported (`failed` in the draft response, logged by the job) and the others still run; re-run
+  to retry it. Provider calls happen outside database transactions.
+
+## AI drafting and Wikipedia import (M17)
+- **AI provider:** `BHAKTI_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` (model `BHAKTI_MODEL`,
+  default `claude-opus-5-5`) drafts through the Messages API with the same prompts, JSON schema
+  and grounding facts as the Node service (`FactsBuilder` is golden-tested against
+  `facts.mjs`; prompts are exported by `scripts/export-data.mjs`). Refusals, truncation and bad
+  JSON are errors, never partial content. Output is always a DRAFT for a person to approve; the
+  dev auto-approve path keeps using the template text. The Node client uses a beta
+  server-side-fallback option that is **not** sent here.
+  **Unverified against the live API** (request shape is tested only against a local stub): try
+  one draft with your key and check the result before relying on it.
+- **Wikipedia importers:** `POST /admin/api/dinvishesh/import {monthDay:"MM-DD", source:"mr|en|both"}`
+  adds PENDING items from Marathi Wikipedia (wikitext) and the English "On this day" feed
+  (CC BY-SA 4.0, attribution kept on each item). Needs `BHAKTI_CONTACT` (URL or email) for the
+  User-Agent; 429/`Retry-After` is honoured. `bhakti.content.ingest.enabled=true` imports the
+  next 3 days at 02:00 IST. Parsers are golden-tested against the Node ones on the same fixtures.
+  Approving an item now runs the Node `validateItem` checks (kind, year, length 220, script).
+  Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
-  Wikipedia importers have not been ported; `DinviseshService.addPending` is the hook.
 
 ## What this is and is not
 - Forecasts depend on date and rashi only (computed for Pune as the reference city, like the
