@@ -77,6 +77,14 @@ entry is invisible. Panchang is always computed.
   Not run against the live Wikipedia from here.
 - Curated Dinvishesh is loaded as approved at startup (git review is its approval).
 
+## Backup and restore (M20)
+- `GET /admin/api/export` downloads all forecast entries and Dinvishesh items (statuses, reviewers
+  and history included) as one JSON document; `POST /admin/api/import[?overwrite=true]` restores
+  it. Existing rows are kept unless `overwrite`. Restore re-validates: an entry only comes back
+  APPROVED if it still passes today's checks; bad rows are listed under `rejected`, not imported.
+  Take an export before upgrades or database moves (for example H2 to PostgreSQL). It is a
+  review-state backup, not a replacement for database backups.
+
 ## Deploying (M18)
 - `GET /healthz` returns 200 `{"status":"ok"}` only while the database answers (503 otherwise).
 - `docker compose up --build` (in this folder, with `POSTGRES_PASSWORD` and `REVIEW_TOKEN` set)

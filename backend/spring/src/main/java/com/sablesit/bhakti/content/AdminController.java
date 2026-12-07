@@ -27,9 +27,12 @@ public class AdminController {
     private final DinviseshService dinvishesh;
 
     private final DinviseshImporter importer;
+    private final BackupService backup;
 
-    public AdminController(ForecastService forecasts, DinviseshService dinvishesh, DinviseshImporter importer) {
+    public AdminController(ForecastService forecasts, DinviseshService dinvishesh, DinviseshImporter importer,
+                           BackupService backup) {
         this.importer = importer;
+        this.backup = backup;
         this.forecasts = forecasts;
         this.dinvishesh = dinvishesh;
     }
@@ -97,6 +100,21 @@ public class AdminController {
         boolean force = body.path("force").asBoolean(false);
         var r = ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
         return Map.of("created", r.created(), "skipped", r.skipped(), "failed", r.failed());
+    }
+
+    // ---- backup ------------------------------------------------------------------
+
+    /** The whole review state as JSON (statuses and history included). */
+    @GetMapping("/export")
+    public JsonNode export() {
+        return backup.export();
+    }
+
+    /** Restores an export. Existing rows are kept unless ?overwrite=true. */
+    @PostMapping("/import")
+    public Map<String, Object> restore(@RequestBody JsonNode doc, @RequestParam(defaultValue = "false") boolean overwrite) {
+        var r = backup.restore(doc, overwrite);
+        return Map.of("added", r.added(), "replaced", r.replaced(), "kept", r.kept(), "rejected", r.rejected());
     }
 
     // ---- dinvishesh ------------------------------------------------------------
