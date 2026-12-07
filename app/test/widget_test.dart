@@ -3,7 +3,7 @@ import 'package:bhakti/core/config/app_config.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
-import 'package:flutter/widgets.dart' show UniqueKey;
+import 'package:flutter/widgets.dart' show UniqueKey, ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -120,15 +120,22 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // Hero: date, tithi, when it ends, the special day as a pill.
+    expect(find.textContaining('डिसेंबर'), findsOneWidget);
+    expect(find.text('कृष्ण पक्ष, चतुर्थी'), findsOneWidget);
+    expect(find.text('उद्या 04:10 पर्यंत'), findsOneWidget);
     expect(find.text('संकष्टी चतुर्थी'), findsOneWidget);
-    expect(
-      find.text('तिथी: कृष्ण पक्ष, चतुर्थी (उद्या 04:10 पर्यंत)'),
-      findsOneWidget,
-    );
-    expect(find.text('मास: कार्तिक'), findsOneWidget);
-    expect(find.text('राहूकाळ: 08:00-09:30'), findsOneWidget);
-    expect(find.text('अभिजित मुहूर्त: 12:03-12:48'), findsOneWidget);
-    expect(find.text('चंद्र रास: तूळ'), findsOneWidget);
+    // Panchang card: labelled facts, good times, times to avoid.
+    expect(find.text('मास'), findsOneWidget);
+    expect(find.text('कार्तिक'), findsOneWidget);
+    expect(find.text('चंद्र रास'), findsOneWidget);
+    expect(find.text('तूळ'), findsOneWidget);
+    expect(find.text('शुभ वेळा'), findsOneWidget);
+    expect(find.text('अभिजित मुहूर्त'), findsOneWidget);
+    expect(find.text('12:03-12:48'), findsOneWidget);
+    expect(find.text('टाळण्याच्या वेळा'), findsOneWidget);
+    expect(find.text('राहूकाळ'), findsOneWidget);
+    expect(find.text('08:00-09:30'), findsOneWidget);
   });
 
   testWidgets('home shows the reviewed forecast, or no forecast card', (
@@ -167,8 +174,12 @@ void main() {
       ]),
     );
     expect(find.text('आजचे राशीभविष्य: कर्क'), findsOneWidget);
-    expect(find.text('कामकाज: प्रगती'), findsOneWidget);
-    expect(find.text('शुभ अंक: 4'), findsOneWidget);
+    expect(find.text('शुभ दिवस'), findsOneWidget);
+    expect(find.text('कामकाज'), findsOneWidget);
+    expect(find.text('प्रगती'), findsOneWidget);
+    expect(find.text('शुभ अंक'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.byKey(const ValueKey('lucky-swatch')), findsNothing);
     expect(find.textContaining('निश्चित भाकित नाही'), findsOneWidget);
 
     await pump(bundle([])); // no approved forecast yet

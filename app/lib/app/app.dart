@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bhakti/app/router.dart';
+import 'package:bhakti/app/theme.dart';
 import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
@@ -78,9 +79,10 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
     }
     final lang = ref.watch(profileProvider.select((p) => p?.lang)) ?? 'mr';
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(lang),
@@ -88,11 +90,3 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
     );
   }
 }
-
-ThemeData _theme(Brightness brightness) => ThemeData(
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: const Color(0xFFE65100),
-    brightness: brightness,
-  ),
-  useMaterial3: true,
-);

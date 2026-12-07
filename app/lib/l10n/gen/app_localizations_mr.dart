@@ -505,4 +505,76 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get devServerSaved => 'जतन केले. मजकूर पुन्हा लोड होईल.';
+
+  @override
+  String get labelNakshatra => 'नक्षत्र';
+
+  @override
+  String get labelYoga => 'योग';
+
+  @override
+  String get labelKarana => 'करण';
+
+  @override
+  String get labelMonth => 'मास';
+
+  @override
+  String get labelMoonSign => 'चंद्र रास';
+
+  @override
+  String get labelSunrise => 'सूर्योदय';
+
+  @override
+  String get labelSunset => 'सूर्यास्त';
+
+  @override
+  String get labelBrahma => 'ब्रह्म मुहूर्त';
+
+  @override
+  String get labelAbhijit => 'अभिजित मुहूर्त';
+
+  @override
+  String get labelRahu => 'राहूकाळ';
+
+  @override
+  String get labelYamaganda => 'यमगंड';
+
+  @override
+  String get labelGulika => 'गुलिक काळ';
+
+  @override
+  String get groupGoodTimes => 'शुभ वेळा';
+
+  @override
+  String get groupAvoidTimes => 'टाळण्याच्या वेळा';
+
+  @override
+  String get labelCareer => 'कामकाज';
+
+  @override
+  String get labelMoney => 'आर्थिक';
+
+  @override
+  String get labelHealth => 'आरोग्य';
+
+  @override
+  String get labelRelations => 'नातेसंबंध';
+
+  @override
+  String get labelLuckyColour => 'शुभ रंग';
+
+  @override
+  String get labelLuckyNumber => 'शुभ अंक';
+
+  @override
+  String get labelCaution => 'सावधानता';
+
+  @override
+  String get todayListenLong => 'आजचे मार्गदर्शन ऐका';
+
+  @override
+  String get todayStopLong => 'ऐकणे थांबवा';
+
+  @override
+  String get todayPlaying => 'ऐकवत आहे…';
 }

@@ -910,6 +910,150 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'जतन केले. मजकूर पुन्हा लोड होईल.'**
   String get devServerSaved;
+
+  /// No description provided for @labelNakshatra.
+  ///
+  /// In mr, this message translates to:
+  /// **'नक्षत्र'**
+  String get labelNakshatra;
+
+  /// No description provided for @labelYoga.
+  ///
+  /// In mr, this message translates to:
+  /// **'योग'**
+  String get labelYoga;
+
+  /// No description provided for @labelKarana.
+  ///
+  /// In mr, this message translates to:
+  /// **'करण'**
+  String get labelKarana;
+
+  /// No description provided for @labelMonth.
+  ///
+  /// In mr, this message translates to:
+  /// **'मास'**
+  String get labelMonth;
+
+  /// No description provided for @labelMoonSign.
+  ///
+  /// In mr, this message translates to:
+  /// **'चंद्र रास'**
+  String get labelMoonSign;
+
+  /// No description provided for @labelSunrise.
+  ///
+  /// In mr, this message translates to:
+  /// **'सूर्योदय'**
+  String get labelSunrise;
+
+  /// No description provided for @labelSunset.
+  ///
+  /// In mr, this message translates to:
+  /// **'सूर्यास्त'**
+  String get labelSunset;
+
+  /// No description provided for @labelBrahma.
+  ///
+  /// In mr, this message translates to:
+  /// **'ब्रह्म मुहूर्त'**
+  String get labelBrahma;
+
+  /// No description provided for @labelAbhijit.
+  ///
+  /// In mr, this message translates to:
+  /// **'अभिजित मुहूर्त'**
+  String get labelAbhijit;
+
+  /// No description provided for @labelRahu.
+  ///
+  /// In mr, this message translates to:
+  /// **'राहूकाळ'**
+  String get labelRahu;
+
+  /// No description provided for @labelYamaganda.
+  ///
+  /// In mr, this message translates to:
+  /// **'यमगंड'**
+  String get labelYamaganda;
+
+  /// No description provided for @labelGulika.
+  ///
+  /// In mr, this message translates to:
+  /// **'गुलिक काळ'**
+  String get labelGulika;
+
+  /// No description provided for @groupGoodTimes.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ वेळा'**
+  String get groupGoodTimes;
+
+  /// No description provided for @groupAvoidTimes.
+  ///
+  /// In mr, this message translates to:
+  /// **'टाळण्याच्या वेळा'**
+  String get groupAvoidTimes;
+
+  /// No description provided for @labelCareer.
+  ///
+  /// In mr, this message translates to:
+  /// **'कामकाज'**
+  String get labelCareer;
+
+  /// No description provided for @labelMoney.
+  ///
+  /// In mr, this message translates to:
+  /// **'आर्थिक'**
+  String get labelMoney;
+
+  /// No description provided for @labelHealth.
+  ///
+  /// In mr, this message translates to:
+  /// **'आरोग्य'**
+  String get labelHealth;
+
+  /// No description provided for @labelRelations.
+  ///
+  /// In mr, this message translates to:
+  /// **'नातेसंबंध'**
+  String get labelRelations;
+
+  /// No description provided for @labelLuckyColour.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ रंग'**
+  String get labelLuckyColour;
+
+  /// No description provided for @labelLuckyNumber.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ अंक'**
+  String get labelLuckyNumber;
+
+  /// No description provided for @labelCaution.
+  ///
+  /// In mr, this message translates to:
+  /// **'सावधानता'**
+  String get labelCaution;
+
+  /// No description provided for @todayListenLong.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजचे मार्गदर्शन ऐका'**
+  String get todayListenLong;
+
+  /// No description provided for @todayStopLong.
+  ///
+  /// In mr, this message translates to:
+  /// **'ऐकणे थांबवा'**
+  String get todayStopLong;
+
+  /// No description provided for @todayPlaying.
+  ///
+  /// In mr, this message translates to:
+  /// **'ऐकवत आहे…'**
+  String get todayPlaying;
 }
 
 class _AppLocalizationsDelegate

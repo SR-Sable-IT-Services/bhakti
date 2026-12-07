@@ -509,4 +509,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devServerSaved => 'Saved. Content will reload.';
+
+  @override
+  String get labelNakshatra => 'Nakshatra';
+
+  @override
+  String get labelYoga => 'Yoga';
+
+  @override
+  String get labelKarana => 'Karana';
+
+  @override
+  String get labelMonth => 'Month';
+
+  @override
+  String get labelMoonSign => 'Moon sign';
+
+  @override
+  String get labelSunrise => 'Sunrise';
+
+  @override
+  String get labelSunset => 'Sunset';
+
+  @override
+  String get labelBrahma => 'Brahma muhurta';
+
+  @override
+  String get labelAbhijit => 'Abhijit muhurta';
+
+  @override
+  String get labelRahu => 'Rahu Kaal';
+
+  @override
+  String get labelYamaganda => 'Yamaganda';
+
+  @override
+  String get labelGulika => 'Gulika kaal';
+
+  @override
+  String get groupGoodTimes => 'Good times';
+
+  @override
+  String get groupAvoidTimes => 'Times to avoid';
+
+  @override
+  String get labelCareer => 'Work';
+
+  @override
+  String get labelMoney => 'Money';
+
+  @override
+  String get labelHealth => 'Wellbeing';
+
+  @override
+  String get labelRelations => 'Relationships';
+
+  @override
+  String get labelLuckyColour => 'Lucky colour';
+
+  @override
+  String get labelLuckyNumber => 'Lucky number';
+
+  @override
+  String get labelCaution => 'Caution';
+
+  @override
+  String get todayListenLong => 'Listen to today\'s guidance';
+
+  @override
+  String get todayStopLong => 'Stop listening';
+
+  @override
+  String get todayPlaying => 'Playing…';
 }

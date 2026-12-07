@@ -1,6 +1,6 @@
-// Every screen, both languages, at 200% text on a small (320x568) phone:
-// nothing may overflow or throw. Complements accessibility_test.dart (home,
-// onboarding, settings at 360x640).
+// Every screen, both languages, light and dark, at 200% text on a 320px-wide phone
+// (tall enough that every card is built): nothing may overflow, and tap targets and
+// contrast hold. Complements accessibility_test.dart (home, onboarding, settings at 360x640).
 import 'package:bhakti/app/app.dart';
 import 'package:bhakti/app/router.dart';
 import 'package:bhakti/core/config/app_config.dart';
@@ -16,9 +16,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fakes.dart';
 
+// Every field filled with long text: the worst case for the layout.
 const List<DailyCard> _cards = [
   PanchangCard(
-    tithi: 'Chaturthi',
+    tithi: 'Krishna Chaturthi',
     paksha: 'krishna',
     nakshatra: 'Purva Bhadrapada',
     sunrise: '07:00',
@@ -26,13 +27,48 @@ const List<DailyCard> _cards = [
     yoga: 'Siddha',
     karana: 'Bava',
     marathiMonth: 'Kartika',
+    moonRashi: 'Kumbha',
     rahukaal: '08:00-09:30',
-    specials: [PanchangSpecial(name: 'Sankashti Chaturthi')],
+    yamaganda: '10:30-12:00',
+    gulika: '13:30-15:00',
+    brahmaMuhurta: '05:18-06:06',
+    abhijit: '12:03-12:48',
+    tithiEndsAt: '2026-12-08T04:10',
+    specials: [
+      PanchangSpecial(name: 'Sankashti Chaturthi'),
+      PanchangSpecial(name: 'Ekadashi'),
+    ],
   ),
   RashiPredictionCard(
-    headline: 'A steady day',
-    overall: 'Take today calmly and avoid rushing important decisions.',
-    career: 'Keep steady and patient at work.',
+    headline: 'A steady day for patient work',
+    overall: 'Take today calmly and avoid rushing important decisions; listen first.',
+    career: 'Keep steady and patient at work, and finish what you started.',
+    money: 'Put big money decisions off for now and review small expenses.',
+    health: 'Take a little rest, drink water and go for a gentle walk.',
+    relations: 'Speak gently; a kind word at home goes a long way today.',
+    luckyColour: 'Orange',
+    luckyNumber: 7,
+    caution:
+        'Avoid starting arguments in the afternoon; stay calm and patient.',
+  ),
+  RashiWeeklyCard(
+    weekStart: '2026-12-07',
+    weekEnd: '2026-12-13',
+    headline: 'A week for steady effort',
+    overall: 'Active work suits Monday and Tuesday; keep Thursday for rest.',
+    career: 'Plan the week on Monday.',
+    luckyColour: 'Sky blue',
+    luckyNumber: 3,
+  ),
+  DinviseshCard(
+    items: [
+      DinviseshItem(
+        kind: 'birth',
+        text: 'A well-known poet was born in Pune.',
+        year: 1894,
+        source: 'Wikipedia',
+      ),
+    ],
   ),
 ];
 
@@ -41,14 +77,14 @@ void main() {
     for (final lang in ['mr', 'en']) {
       for (final route in ['/', '/today', '/calendar', '/about', '/settings']) {
         testWidgets(
-          '$route ($lang${dark ? ', dark' : ''}) fits at 200% text on 320x568',
+          '$route ($lang${dark ? ', dark' : ''}) fits at 200% text on a 320px-wide phone, full height',
           (tester) async {
             SharedPreferences.setMockInitialValues({
               'profile': '{"lang":"$lang","rashi":"mesha"}',
             });
             final sp = await SharedPreferences.getInstance();
             tester.view
-              ..physicalSize = const Size(320, 568) * 2
+              ..physicalSize = const Size(320, 4000) * 2
               ..devicePixelRatio = 2;
             tester.platformDispatcher.textScaleFactorTestValue = 2;
             tester.platformDispatcher.platformBrightnessTestValue = dark

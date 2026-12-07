@@ -98,33 +98,96 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           }
           return ListView(
             padding: const EdgeInsets.all(16),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: FilledButton.icon(
-                  key: const ValueKey('voice-toggle'),
-                  onPressed: _speaking ? _stop : () => _speak(b),
-                  icon: Icon(_speaking ? Icons.stop : Icons.volume_up),
-                  label: Text(_speaking ? l10n.todayStop : l10n.todayListen),
+            children: dayWidgets(
+              b,
+              afterHero: Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _ListenButton(
+                      speaking: _speaking,
+                      onPressed: _speaking ? _stop : () => _speak(b),
+                    ),
+                    if (_voiceMissing)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          l10n.voiceUnavailable,
+                          key: const ValueKey('voice-missing'),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              if (_voiceMissing)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    l10n.voiceUnavailable,
-                    key: const ValueKey('voice-missing'),
-                  ),
-                ),
-              const SizedBox(height: 12),
-              for (final card in b.cards)
-                DailyCardView(card: card, date: b.date, rashi: b.rashi),
-            ],
+            ),
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l10n.loadError)),
       ),
+    );
+  }
+}
+
+/// Big, full-width and labelled: the main action of this screen. While the
+/// summary plays it turns into a Stop button and says so (no animation, so it
+/// never keeps the screen busy).
+class _ListenButton extends StatelessWidget {
+  const _ListenButton({required this.speaking, required this.onPressed});
+
+  final bool speaking;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton.icon(
+          key: const ValueKey('voice-toggle'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(64),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            textStyle: theme.textTheme.titleMedium,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(32),
+            ),
+          ),
+          onPressed: onPressed,
+          icon: Icon(
+            speaking ? Icons.stop_circle_outlined : Icons.volume_up,
+            size: 30,
+          ),
+          label: Text(speaking ? l10n.todayStopLong : l10n.todayListenLong),
+        ),
+        if (speaking)
+          Semantics(
+            liveRegion: true,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.graphic_eq,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.todayPlaying,
+                    key: const ValueKey('voice-playing'),
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

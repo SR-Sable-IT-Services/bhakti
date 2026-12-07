@@ -35,6 +35,29 @@ Future<void> _loadFonts(String dir) async {
     loader.addFont(Future.syncValue(ByteData.sublistView(bytes)));
   }
   await loader.load();
+  // The app's own Devanagari family (bundled in assets/fonts), loaded from the same files.
+  final app = FontLoader('NotoSansDevanagari');
+  for (final f in [
+    'NotoSansDevanagari-Regular.ttf',
+    'NotoSansDevanagari-Bold.ttf',
+  ]) {
+    final bytes = File('assets/fonts/$f').readAsBytesSync();
+    app.addFont(Future.syncValue(ByteData.sublistView(bytes)));
+  }
+  await app.load();
+  // Flutter's icon font, so icons are not drawn as empty boxes in the PNGs.
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(
+      Future.syncValue(
+        ByteData.sublistView(
+          File(
+            '${Platform.environment['FLUTTER_ROOT'] ?? '/root/fl/flutter'}'
+            '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ).readAsBytesSync(),
+        ),
+      ),
+    );
+  await icons.load();
 }
 
 void main() {
@@ -43,17 +66,21 @@ void main() {
   final fonts = Platform.environment['FONT_DIR'];
   final skip = api == null || out == null || fonts == null;
 
-  const shots = <(String, String, String)>[
-    // (language, route, file)
-    ('mr', '/', '01-home'),
-    ('mr', '/today', '02-your-day'),
-    ('mr', '/calendar', '03-calendar'),
-    ('en', '/', '04-home-en'),
-    ('en', '/today', '05-your-day-en'),
-    ('en', '/settings', '06-settings-en'),
+  const shots = <(String, String, String, double)>[
+    // (language, route, file, scroll offset in logical px)
+    ('mr', '/', '01-home', 0),
+    ('mr', '/today', '02-your-day', 0),
+    ('mr', '/today', '02b-your-day-more', 520),
+    ('mr', '/today', '02c-panchang', 1560),
+    ('mr', '/calendar', '03-calendar', 0),
+    ('en', '/', '04-home-en', 0),
+    ('en', '/today', '05-your-day-en', 0),
+    ('en', '/today', '05b-your-day-more-en', 520),
+    ('en', '/today', '05c-panchang-en', 1560),
+    ('en', '/settings', '06-settings-en', 0),
   ];
 
-  for (final (lang, route, name) in shots) {
+  for (final (lang, route, name, scroll) in shots) {
     testWidgets('$name ($lang $route)', (tester) async {
       final realClient = HttpOverrides.runWithHttpOverrides(
         HttpClient.new,
@@ -108,10 +135,17 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       await tester.pump(const Duration(seconds: 1));
+      if (scroll > 0) {
+        tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position
+            .jumpTo(scroll);
+        await tester.pump(const Duration(milliseconds: 300));
+      }
       await tester.runAsync(() async {
         final boundary =
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-        final image = await boundary.toImage(pixelRatio: 1);
+        final image = await boundary.toImage(pixelRatio: 3);
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
         Directory(out!).createSync(recursive: true);
         File('$out/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
