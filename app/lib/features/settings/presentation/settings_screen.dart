@@ -1,7 +1,9 @@
 import 'package:app_settings/app_settings.dart';
 import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/ui/choice_row.dart';
+import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
+import 'package:bhakti/features/notifications/background/background_refresh.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
@@ -9,6 +11,7 @@ import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_picker.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -177,6 +180,8 @@ class _NotificationHelpState extends ConsumerState<_NotificationHelp> {
           },
         ),
         const SizedBox(height: 8),
+        Text(_lastRefreshText(context, ref, l10n)),
+        const SizedBox(height: 8),
         Text(l10n.batteryTips),
         TextButton(
           onPressed: () => AppSettings.openAppSettings(
@@ -187,4 +192,17 @@ class _NotificationHelpState extends ConsumerState<_NotificationHelp> {
       ],
     );
   }
+}
+
+String _lastRefreshText(
+  BuildContext context,
+  WidgetRef ref,
+  AppLocalizations l10n,
+) {
+  final raw = ref.read(sharedPreferencesProvider).getString(lastRefreshKey);
+  final at = raw == null ? null : DateTime.tryParse(raw);
+  if (at == null) return l10n.neverRefreshed;
+  return l10n.lastRefresh(
+    DateFormat.yMMMd(l10n.localeName).add_jm().format(at),
+  );
 }

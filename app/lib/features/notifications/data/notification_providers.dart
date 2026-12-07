@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bhakti/features/daily/data/daily_providers.dart';
+import 'package:bhakti/features/notifications/background/background_scheduler.dart';
 import 'package:bhakti/features/notifications/data/morning_service.dart';
 import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
@@ -17,6 +18,10 @@ final voiceServiceProvider = Provider<VoiceService>(
     audio: AudioplayersPlayback(),
     device: TtsVoiceService(),
   ),
+);
+
+final backgroundRefresherProvider = Provider<BackgroundRefresher>(
+  (_) => WorkmanagerRefresher(),
 );
 
 final morningServiceProvider = Provider<MorningService>(
@@ -39,4 +44,12 @@ final morningSyncProvider = Provider<void>((ref) {
   unawaited(
     job.catchError((Object e) => debugPrint('Morning schedule failed: $e')),
   );
+});
+
+/// Keeps the periodic background top-up registered while there is a profile,
+/// and removes it when the data is deleted.
+final backgroundSyncProvider = Provider<void>((ref) {
+  final onboarded = ref.watch(profileProvider.select((p) => p != null));
+  final refresher = ref.read(backgroundRefresherProvider);
+  unawaited(onboarded ? refresher.ensureScheduled() : refresher.cancel());
 });

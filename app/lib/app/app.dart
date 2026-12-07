@@ -44,7 +44,11 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp> {
 
   @override
   Widget build(BuildContext context) {
-    if (_notificationsReady) ref.watch(morningSyncProvider);
+    if (_notificationsReady) {
+      ref
+        ..watch(morningSyncProvider)
+        ..watch(backgroundSyncProvider);
+    }
     final lang = ref.watch(profileProvider.select((p) => p?.lang)) ?? 'mr';
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,

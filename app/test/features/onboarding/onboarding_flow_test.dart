@@ -32,6 +32,7 @@ Future<ProviderContainer> pumpApp(
       notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
       // The sync needs a real API config; MorningService has its own tests.
       morningSyncProvider.overrideWithValue(null),
+      backgroundSyncProvider.overrideWithValue(null),
     ],
   );
   addTearDown(container.dispose);
@@ -99,6 +100,8 @@ void main() {
         find.byKey(const ValueKey('delete-data')),
         200,
       );
+      await tester.ensureVisible(find.byKey(const ValueKey('delete-data')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('delete-data')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('confirm-delete')));

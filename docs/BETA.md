@@ -15,6 +15,9 @@ before production for new personal accounts; check current rules).
 - [ ] Android 13/14/15: permission prompt, notification fires at set time
 - [ ] Reboot: notifications still scheduled; airplane mode: cached days still notify
 - [ ] Tap notification: opens Your Day, speaks; Marathi voice absent -> message shown
+- [ ] Background top-up: leave the app unopened for 2+ days (airplane mode on, then off); Settings shows a recent "Last background update"; notifications for days 8-14 still exist
+- [ ] Force-stop the app (Android): the OS may stop periodic jobs until the next launch, confirm the behaviour you see
+- [ ] iOS: background refresh is best-effort and may run rarely or not at all; confirm in Settings > Background App Refresh
 - [ ] Xiaomi/Oppo/Samsung battery-saver: delay behaviour and the in-app guidance
 - [ ] Timezone / DST change; change notification time in Settings -> reschedules
 - [ ] TalkBack pass; 200% font size; dark mode

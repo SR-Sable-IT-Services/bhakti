@@ -4,6 +4,7 @@ import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/firebase_telemetry.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
+import 'package:bhakti/features/notifications/background/background_scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,6 +17,11 @@ Future<void> main() async {
     config,
     consent: prefs.getBool(TelemetryConsent.prefsKey) ?? false,
   );
+  try {
+    await WorkmanagerRefresher.initialize();
+  } on Object catch (e) {
+    debugPrint('Background work unavailable: $e');
+  }
   final container = ProviderContainer(
     overrides: [
       appConfigProvider.overrideWithValue(config),

@@ -35,6 +35,7 @@ void main() {
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           // The sync needs a real API config; MorningService has its own tests.
           morningSyncProvider.overrideWithValue(null),
+          backgroundSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),
@@ -69,6 +70,7 @@ void main() {
           todayBundleProvider.overrideWith((_) async => bundle),
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           morningSyncProvider.overrideWithValue(null),
+          backgroundSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),
@@ -112,6 +114,7 @@ void main() {
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           // The sync needs a real API config; MorningService has its own tests.
           morningSyncProvider.overrideWithValue(null),
+          backgroundSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),
@@ -203,6 +206,7 @@ void main() {
           notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
           // The sync needs a real API config; MorningService has its own tests.
           morningSyncProvider.overrideWithValue(null),
+          backgroundSyncProvider.overrideWithValue(null),
         ],
         child: const BhaktiApp(),
       ),

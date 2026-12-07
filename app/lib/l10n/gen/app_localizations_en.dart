@@ -403,4 +403,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String weekRange(String start, String end) {
     return '$start to $end';
   }
+
+  @override
+  String lastRefresh(String time) {
+    return 'Last background update: $time';
+  }
+
+  @override
+  String get neverRefreshed => 'No background update has run yet.';
 }

@@ -51,6 +51,7 @@ Future<void> pump(WidgetTester tester, Map<String, Object> prefs) async {
         todayBundleProvider.overrideWith((_) async => _bundle),
         notificationSchedulerProvider.overrideWithValue(FakeScheduler()),
         morningSyncProvider.overrideWithValue(null),
+        backgroundSyncProvider.overrideWithValue(null),
       ],
       child: const BhaktiApp(),
     ),

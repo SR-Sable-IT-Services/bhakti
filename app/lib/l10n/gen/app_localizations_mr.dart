@@ -402,4 +402,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String weekRange(String start, String end) {
     return '$start ते $end';
   }
+
+  @override
+  String lastRefresh(String time) {
+    return 'शेवटचे पार्श्वभूमी अपडेट: $time';
+  }
+
+  @override
+  String get neverRefreshed => 'पार्श्वभूमी अपडेट अजून झालेले नाही.';
 }

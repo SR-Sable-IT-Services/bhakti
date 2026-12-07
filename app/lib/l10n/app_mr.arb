@@ -373,5 +373,14 @@
         "type": "String"
       }
     }
+  },
+  "lastRefresh": "शेवटचे पार्श्वभूमी अपडेट: {time}",
+  "neverRefreshed": "पार्श्वभूमी अपडेट अजून झालेले नाही.",
+  "@lastRefresh": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

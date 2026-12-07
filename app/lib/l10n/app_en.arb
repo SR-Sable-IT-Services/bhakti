@@ -373,5 +373,14 @@
         "type": "String"
       }
     }
+  },
+  "lastRefresh": "Last background update: {time}",
+  "neverRefreshed": "No background update has run yet.",
+  "@lastRefresh": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -730,6 +730,18 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'{start} ते {end}'**
   String weekRange(String start, String end);
+
+  /// No description provided for @lastRefresh.
+  ///
+  /// In mr, this message translates to:
+  /// **'शेवटचे पार्श्वभूमी अपडेट: {time}'**
+  String lastRefresh(String time);
+
+  /// No description provided for @neverRefreshed.
+  ///
+  /// In mr, this message translates to:
+  /// **'पार्श्वभूमी अपडेट अजून झालेले नाही.'**
+  String get neverRefreshed;
 }
 
 class _AppLocalizationsDelegate
