@@ -210,4 +210,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String greeting(String name) {
     return 'Namaste, $name';
   }
+
+  @override
+  String tithiEnds(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String tithiEndsTomorrow(String time) {
+    return 'until $time tomorrow';
+  }
+
+  @override
+  String yogaKarana(String yoga, String karana) {
+    return 'Yoga: $yoga · Karana: $karana';
+  }
+
+  @override
+  String lunarMonth(String value) {
+    return 'Month: $value';
+  }
+
+  @override
+  String rahukaal(String value) {
+    return 'Rahu Kaal: $value';
+  }
+
+  @override
+  String get paksha_shukla => 'Shukla paksha';
+
+  @override
+  String get paksha_krishna => 'Krishna paksha';
+
+  @override
+  String get settingsCity => 'City';
+
+  @override
+  String get cityLabel => 'City (for Panchang)';
 }

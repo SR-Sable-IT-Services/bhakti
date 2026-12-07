@@ -48,6 +48,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Welcome'), findsOneWidget);
 
+    // Pick a city (dropdown opens a menu of cities in English).
+    await tester.tap(find.byKey(const ValueKey('city-dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nashik').last);
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byKey(const ValueKey('onboarding-next')));
     await tester.pumpAndSettle();
 
@@ -66,6 +72,7 @@ void main() {
     final profile = container.read(profileProvider)!;
     expect(profile.rashi, Rashi.karka);
     expect(profile.lang, 'en');
+    expect(profile.location, 'nashik');
     expect(find.text('Your Day'), findsOneWidget); // home, in English
   });
 

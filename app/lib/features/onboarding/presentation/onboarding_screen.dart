@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/location/domain/city.dart';
+import 'package:bhakti/features/location/presentation/city_dropdown.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/rashi/domain/rashi_calculator.dart';
@@ -34,6 +36,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   RashiGuess? _guess;
   int _notifyMinutes = UserProfile.defaultNotifyMinutes;
   bool _voice = true;
+  String _city = defaultCityKey;
   bool _showRashiError = false;
 
   @override
@@ -100,6 +103,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             birthMinutes: _findMode && !_unknownTime ? _birthMinutes : null,
             notifyMinutes: _notifyMinutes,
             voiceEnabled: _voice,
+            location: _city,
           ),
         );
     // The router redirects to home once the profile exists.
@@ -188,6 +192,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         controller: _name,
         decoration: InputDecoration(labelText: l10n.nameLabel),
         textCapitalization: TextCapitalization.words,
+      ),
+      const SizedBox(height: 16),
+      CityDropdown(
+        value: _city,
+        lang: _lang,
+        label: l10n.cityLabel,
+        onChanged: (v) => setState(() => _city = v),
       ),
     ],
   );

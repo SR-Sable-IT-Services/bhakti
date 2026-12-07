@@ -37,6 +37,48 @@ void main() {
     expect(find.text('शुभ दिवस'), findsOneWidget);
   });
 
+  testWidgets('home shows Panchang details and specials', (tester) async {
+    final prefs = await onboardedPrefs();
+    const bundle = DailyBundle(
+      date: '2026-12-07',
+      lang: 'mr',
+      rashi: Rashi.mesha,
+      location: 'pune',
+      cards: [
+        PanchangCard(
+          tithi: 'चतुर्थी',
+          paksha: 'krishna',
+          nakshatra: 'रोहिणी',
+          sunrise: '07:00',
+          sunset: '17:58',
+          yoga: 'सिद्ध',
+          karana: 'बव',
+          marathiMonth: 'कार्तिक',
+          rahukaal: '08:00-09:30',
+          tithiEndsAt: '2026-12-08T04:10',
+          specials: [PanchangSpecial(name: 'संकष्टी चतुर्थी')],
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          todayBundleProvider.overrideWith((_) async => bundle),
+        ],
+        child: const BhaktiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('संकष्टी चतुर्थी'), findsOneWidget);
+    expect(
+      find.text('तिथी: कृष्ण पक्ष, चतुर्थी (उद्या 04:10 पर्यंत)'),
+      findsOneWidget,
+    );
+    expect(find.text('मास: कार्तिक'), findsOneWidget);
+    expect(find.text('राहूकाळ: 08:00-09:30'), findsOneWidget);
+  });
+
   testWidgets('home shows retry on error', (tester) async {
     final prefs = await onboardedPrefs();
     await tester.pumpWidget(

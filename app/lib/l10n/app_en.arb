@@ -128,5 +128,52 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tithiEnds": "until {time}",
+  "@tithiEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tithiEndsTomorrow": "until {time} tomorrow",
+  "@tithiEndsTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yogaKarana": "Yoga: {yoga} · Karana: {karana}",
+  "@yogaKarana": {
+    "placeholders": {
+      "yoga": {
+        "type": "String"
+      },
+      "karana": {
+        "type": "String"
+      }
+    }
+  },
+  "lunarMonth": "Month: {value}",
+  "@lunarMonth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rahukaal": "Rahu Kaal: {value}",
+  "@rahukaal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "paksha_shukla": "Shukla paksha",
+  "paksha_krishna": "Krishna paksha",
+  "settingsCity": "City",
+  "cityLabel": "City (for Panchang)"
 }

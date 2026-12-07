@@ -1,4 +1,5 @@
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/location/domain/city.dart';
 
 class UserProfile {
   const UserProfile({
@@ -9,7 +10,7 @@ class UserProfile {
     this.birthMinutes,
     this.notifyMinutes = defaultNotifyMinutes,
     this.voiceEnabled = true,
-    this.location = 'pune',
+    this.location = defaultCityKey,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -20,7 +21,7 @@ class UserProfile {
     birthMinutes: json['birthMinutes'] as int?,
     notifyMinutes: json['notifyMinutes'] as int? ?? defaultNotifyMinutes,
     voiceEnabled: json['voiceEnabled'] as bool? ?? true,
-    location: json['location'] as String? ?? 'pune',
+    location: json['location'] as String? ?? defaultCityKey,
   );
 
   /// 07:00.
@@ -50,6 +51,7 @@ class UserProfile {
     String? name,
     int? notifyMinutes,
     bool? voiceEnabled,
+    String? location,
   }) => UserProfile(
     lang: lang ?? this.lang,
     rashi: rashi ?? this.rashi,
@@ -58,7 +60,7 @@ class UserProfile {
     birthMinutes: birthMinutes,
     notifyMinutes: notifyMinutes ?? this.notifyMinutes,
     voiceEnabled: voiceEnabled ?? this.voiceEnabled,
-    location: location,
+    location: location ?? this.location,
   );
 
   Map<String, dynamic> toJson() => {

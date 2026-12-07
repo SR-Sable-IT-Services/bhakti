@@ -19,6 +19,25 @@ test('bundle has known card types and required fields', async () => {
   });
 });
 
+test('panchang card is computed for the requested city', async () => {
+  await withServer(async (base) => {
+    const get = async (location) => (await (await fetch(
+      `${base}/v1/bundle?date=2026-12-07&rashi=mesha&lang=en&location=${location}`)).json())
+      .cards.find((c) => c.type === 'panchang').payload;
+    const pune = await get('pune');
+    const delhi = await get('delhi');
+    assert.match(pune.sunrise, /^\d\d:\d\d$/);
+    assert.notEqual(pune.sunrise, delhi.sunrise);
+    assert.equal(pune.marathiMonth, 'Kartika'); // new moon is ~Dec 9, 2026
+  });
+});
+
+test('unknown location is 400', async () => {
+  await withServer(async (base) => {
+    assert.equal((await fetch(`${base}/v1/bundle?date=2026-12-07&rashi=mesha&location=atlantis`)).status, 400);
+  });
+});
+
 test('bundles returns consecutive days', async () => {
   await withServer(async (base) => {
     const r = await fetch(`${base}/v1/bundles?date=2026-12-30&days=3&rashi=meena&lang=en`);

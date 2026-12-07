@@ -128,5 +128,52 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tithiEnds": "{time} पर्यंत",
+  "@tithiEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tithiEndsTomorrow": "उद्या {time} पर्यंत",
+  "@tithiEndsTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yogaKarana": "योग: {yoga} · करण: {karana}",
+  "@yogaKarana": {
+    "placeholders": {
+      "yoga": {
+        "type": "String"
+      },
+      "karana": {
+        "type": "String"
+      }
+    }
+  },
+  "lunarMonth": "मास: {value}",
+  "@lunarMonth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rahukaal": "राहूकाळ: {value}",
+  "@rahukaal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "paksha_shukla": "शुक्ल पक्ष",
+  "paksha_krishna": "कृष्ण पक्ष",
+  "settingsCity": "शहर",
+  "cityLabel": "शहर (पंचांगासाठी)"
 }

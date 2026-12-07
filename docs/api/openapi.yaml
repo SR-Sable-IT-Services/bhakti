@@ -71,8 +71,8 @@ components:
     location:
       name: location
       in: query
-      description: City key, e.g. `pune`
-      schema: { type: string, default: pune }
+      description: City key; Panchang (sunrise, tithi at sunrise) depends on it. Unknown keys are a 400.
+      schema: { $ref: "#/components/schemas/LocationKey" }
   responses:
     BadRequest:
       description: Invalid or missing parameter
@@ -83,6 +83,10 @@ components:
     RashiKey:
       type: string
       enum: [mesha, vrishabha, mithuna, karka, simha, kanya, tula, vrishchika, dhanu, makara, kumbha, meena]
+    LocationKey:
+      type: string
+      default: pune
+      enum: [pune, mumbai, thane, nashik, nagpur, chhatrapati-sambhajinagar, kolhapur, solapur, satara, sangli, amravati, delhi, bengaluru, hyderabad, ahmedabad, indore, kolkata, chennai]
     Error:
       type: object
       required: [error]
@@ -95,7 +99,7 @@ components:
         date: { type: string, format: date }
         lang: { type: string }
         rashi: { $ref: "#/components/schemas/RashiKey" }
-        location: { type: string }
+        location: { $ref: "#/components/schemas/LocationKey" }
         cards:
           type: array
           items: { $ref: "#/components/schemas/Card" }
@@ -119,10 +123,11 @@ components:
         nakshatra: { type: string }
         yoga: { type: string }
         karana: { type: string }
-        marathiMonth: { type: string }
+        marathiMonth: { type: string, description: "Amanta month, prefixed with the local word for Adhik in an adhik month" }
         sunrise: { type: string, description: "HH:mm local" }
         sunset: { type: string, description: "HH:mm local" }
         rahukaal: { type: string, description: "HH:mm-HH:mm local" }
+        tithiEndsAt: { type: string, description: "Local time the sunrise tithi ends, YYYY-MM-DDTHH:mm (may be the next day)" }
         specials:
           type: array
           items:

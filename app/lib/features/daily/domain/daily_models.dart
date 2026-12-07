@@ -72,6 +72,7 @@ class PanchangCard extends DailyCard {
     this.karana,
     this.marathiMonth,
     this.rahukaal,
+    this.tithiEndsAt,
   });
 
   factory PanchangCard.fromPayload(Map<String, dynamic> p) => PanchangCard(
@@ -99,6 +100,9 @@ class PanchangCard extends DailyCard {
   final String? karana;
   final String? marathiMonth;
   final String? rahukaal;
+
+  /// Local `YYYY-MM-DDTHH:mm` when the sunrise tithi ends.
+  final String? tithiEndsAt;
   final List<PanchangSpecial> specials;
 }
 

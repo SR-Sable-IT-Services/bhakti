@@ -26,7 +26,9 @@ class HomeScreen extends ConsumerWidget {
       body: bundle.when(
         data: (b) => ListView(
           padding: const EdgeInsets.all(16),
-          children: [for (final card in b.cards) _CardView(card: card)],
+          children: [
+            for (final card in b.cards) _CardView(card: card, date: b.date),
+          ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(
@@ -48,24 +50,17 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _CardView extends StatelessWidget {
-  const _CardView({required this.card});
+  const _CardView({required this.card, required this.date});
 
   final DailyCard card;
+  final String date;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final (title, lines) = switch (card) {
-      PanchangCard c => (
-        l10n.panchangTitle,
-        [
-          l10n.tithi(c.tithi),
-          l10n.nakshatra(c.nakshatra),
-          l10n.sunriseSunset(c.sunrise, c.sunset),
-          for (final s in c.specials) s.name,
-        ],
-      ),
+      PanchangCard c => (l10n.panchangTitle, _panchangLines(l10n, c, date)),
       RashiPredictionCard c => (
         l10n.rashiTitle,
         [
@@ -104,3 +99,30 @@ class _CardView extends StatelessWidget {
 
 String _dinviseshLine(DinviseshItem i) =>
     i.year == null ? i.text : '${i.year}: ${i.text}';
+
+List<String> _panchangLines(
+  AppLocalizations l10n,
+  PanchangCard c,
+  String date,
+) {
+  final paksha = c.paksha == 'shukla'
+      ? l10n.paksha_shukla
+      : l10n.paksha_krishna;
+  final endsAt = c.tithiEndsAt;
+  String? ends;
+  if (endsAt != null && endsAt.length >= 16) {
+    final time = endsAt.substring(11, 16);
+    ends = endsAt.substring(0, 10) == date
+        ? l10n.tithiEnds(time)
+        : l10n.tithiEndsTomorrow(time);
+  }
+  return [
+    for (final s in c.specials) s.name,
+    '${l10n.tithi('$paksha, ${c.tithi}')}${ends == null ? '' : ' ($ends)'}',
+    l10n.nakshatra(c.nakshatra),
+    if (c.yoga != null && c.karana != null) l10n.yogaKarana(c.yoga!, c.karana!),
+    if (c.marathiMonth != null) l10n.lunarMonth(c.marathiMonth!),
+    l10n.sunriseSunset(c.sunrise, c.sunset),
+    if (c.rahukaal != null) l10n.rahukaal(c.rahukaal!),
+  ];
+}

@@ -1,18 +1,12 @@
-// Zero-dependency mock of the Bhakti API (docs/api/openapi.yaml).
-// Deterministic, fake content for development and contract tests only.
+// Zero-dependency dev server for the Bhakti API (docs/api/openapi.yaml).
+// Panchang is really computed (backend/panchang); rashi predictions and
+// Dinvishesh are placeholder text for development and contract tests only.
 import http from 'node:http';
+import { computePanchang, findLocation, LOCATIONS } from '../panchang/panchang.mjs';
 
 export const RASHIS = ['mesha', 'vrishabha', 'mithuna', 'karka', 'simha', 'kanya',
   'tula', 'vrishchika', 'dhanu', 'makara', 'kumbha', 'meena'];
 const LANGS = ['mr', 'en'];
-const TITHIS = {
-  mr: ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी',
-    'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पौर्णिमा'],
-  en: ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami',
-    'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Purnima'],
-};
-const NAKSHATRAS = { mr: ['अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशीर्ष'],
-  en: ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira'] };
 const COLOURS = { mr: ['लाल', 'पिवळा', 'हिरवा', 'निळा'], en: ['Red', 'Yellow', 'Green', 'Blue'] };
 
 const dayNumber = (date) => Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000);
@@ -22,19 +16,11 @@ const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 8640
 
 export function buildBundle({ date, lang, rashi, location }) {
   const n = dayNumber(date);
-  const t = n % 15;
   const mr = lang === 'mr';
-  const specials = [];
-  if (t === 3) specials.push({ name: mr ? 'संकष्टी चतुर्थी' : 'Sankashti Chaturthi' });
-  if (t === 10) specials.push({ name: mr ? 'एकादशी' : 'Ekadashi' });
   return {
     date, lang, rashi, location,
     cards: [
-      { type: 'panchang', version: 1, payload: {
-        tithi: TITHIS[lang][t], paksha: n % 30 < 15 ? 'shukla' : 'krishna',
-        nakshatra: NAKSHATRAS[lang][n % 5], yoga: 'Siddha', karana: 'Bava',
-        marathiMonth: mr ? 'मार्गशीर्ष' : 'Margashirsha',
-        sunrise: '06:58', sunset: '17:59', rahukaal: '15:30-16:45', specials } },
+      { type: 'panchang', version: 1, payload: computePanchang({ date, location, lang }) },
       { type: 'rashi_prediction', version: 1, payload: {
         headline: mr ? 'आजचा दिवस शुभ आहे (नमुना मजकूर)' : 'A good day ahead (sample text)',
         overall: mr ? 'हा केवळ नमुना मजकूर आहे.' : 'This is placeholder content only.',
@@ -58,6 +44,9 @@ function parseQuery(url) {
   if (!isDate(date)) return { error: 'date must be YYYY-MM-DD' };
   if (!LANGS.includes(lang)) return { error: `lang must be one of ${LANGS.join(', ')}` };
   if (!RASHIS.includes(rashi)) return { error: 'rashi is missing or unknown' };
+  if (!findLocation(location)) {
+    return { error: `location must be one of ${LOCATIONS.map((l) => l.key).join(', ')}` };
+  }
   return { date, lang, rashi, location, p };
 }
 

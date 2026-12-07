@@ -454,6 +454,60 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'नमस्कार, {name}'**
   String greeting(String name);
+
+  /// No description provided for @tithiEnds.
+  ///
+  /// In mr, this message translates to:
+  /// **'{time} पर्यंत'**
+  String tithiEnds(String time);
+
+  /// No description provided for @tithiEndsTomorrow.
+  ///
+  /// In mr, this message translates to:
+  /// **'उद्या {time} पर्यंत'**
+  String tithiEndsTomorrow(String time);
+
+  /// No description provided for @yogaKarana.
+  ///
+  /// In mr, this message translates to:
+  /// **'योग: {yoga} · करण: {karana}'**
+  String yogaKarana(String yoga, String karana);
+
+  /// No description provided for @lunarMonth.
+  ///
+  /// In mr, this message translates to:
+  /// **'मास: {value}'**
+  String lunarMonth(String value);
+
+  /// No description provided for @rahukaal.
+  ///
+  /// In mr, this message translates to:
+  /// **'राहूकाळ: {value}'**
+  String rahukaal(String value);
+
+  /// No description provided for @paksha_shukla.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुक्ल पक्ष'**
+  String get paksha_shukla;
+
+  /// No description provided for @paksha_krishna.
+  ///
+  /// In mr, this message translates to:
+  /// **'कृष्ण पक्ष'**
+  String get paksha_krishna;
+
+  /// No description provided for @settingsCity.
+  ///
+  /// In mr, this message translates to:
+  /// **'शहर'**
+  String get settingsCity;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In mr, this message translates to:
+  /// **'शहर (पंचांगासाठी)'**
+  String get cityLabel;
 }
 
 class _AppLocalizationsDelegate

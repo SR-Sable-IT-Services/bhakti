@@ -1,3 +1,4 @@
+import 'package:bhakti/features/location/presentation/city_dropdown.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
@@ -31,6 +32,13 @@ class SettingsScreen extends ConsumerWidget {
             selected: {profile.lang},
             onSelectionChanged: (s) =>
                 controller.save(profile.copyWith(lang: s.first)),
+          ),
+          const SizedBox(height: 16),
+          CityDropdown(
+            value: profile.location,
+            lang: profile.lang,
+            label: l10n.cityLabel,
+            onChanged: (v) => controller.save(profile.copyWith(location: v)),
           ),
           const SizedBox(height: 24),
           Text('${l10n.settingsRashi}: ${l10n.rashiName(profile.rashi)}'),

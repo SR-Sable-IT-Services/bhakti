@@ -209,4 +209,41 @@ class AppLocalizationsMr extends AppLocalizations {
   String greeting(String name) {
     return 'नमस्कार, $name';
   }
+
+  @override
+  String tithiEnds(String time) {
+    return '$time पर्यंत';
+  }
+
+  @override
+  String tithiEndsTomorrow(String time) {
+    return 'उद्या $time पर्यंत';
+  }
+
+  @override
+  String yogaKarana(String yoga, String karana) {
+    return 'योग: $yoga · करण: $karana';
+  }
+
+  @override
+  String lunarMonth(String value) {
+    return 'मास: $value';
+  }
+
+  @override
+  String rahukaal(String value) {
+    return 'राहूकाळ: $value';
+  }
+
+  @override
+  String get paksha_shukla => 'शुक्ल पक्ष';
+
+  @override
+  String get paksha_krishna => 'कृष्ण पक्ष';
+
+  @override
+  String get settingsCity => 'शहर';
+
+  @override
+  String get cityLabel => 'शहर (पंचांगासाठी)';
 }
