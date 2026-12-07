@@ -153,7 +153,10 @@ components:
         luckyNumber: { type: integer }
         caution: { type: string }
     DinvisheshPayload:
-      description: Payload of a `dinvishesh` card (v1)
+      description: >
+        Payload of a `dinvishesh` card (v1): approved "this day" items for the
+        requested language. The card is omitted when there are none.
+        Items drawn from Wikipedia carry `source`/`sourceUrl` for attribution (CC BY-SA 4.0).
       type: object
       required: [items]
       properties:
@@ -166,3 +169,5 @@ components:
               kind: { type: string, enum: [event, birth, death, festival] }
               year: { type: integer }
               text: { type: string }
+              source: { type: string, description: "Attribution name, present for third-party text" }
+              sourceUrl: { type: string, nullable: true }

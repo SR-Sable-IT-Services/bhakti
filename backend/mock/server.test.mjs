@@ -8,14 +8,22 @@ import { seedDev } from '../content/seed-dev.mjs';
 import { approveEntry, rejectEntry } from '../content/review.mjs';
 import { generateDay } from '../content/generate.mjs';
 import { templateProvider } from '../content/providers/template.mjs';
+import { DinviseshStore } from '../dinvishesh/store.mjs';
+import { seedCurated } from '../dinvishesh/seed-curated.mjs';
+import { approveItem } from '../dinvishesh/review.mjs';
 import { createServer, RASHIS } from './server.mjs';
 
 let store;
+let dvStore;
 async function withServer(fn) {
   store ??= new FileStore(await mkdtemp(join(tmpdir(), 'bhakti-api-')));
   await seedDev({ store, from: '2026-12-07', days: 3 });
   await seedDev({ store, from: '2026-12-30', days: 3 });
-  const server = createServer({ store }).listen(0);
+  if (!dvStore) {
+    dvStore = new DinviseshStore(await mkdtemp(join(tmpdir(), 'bhakti-dv-api-')));
+    await seedCurated(dvStore);
+  }
+  const server = createServer({ store, dinviseshStore: dvStore }).listen(0);
   const { port } = server.address();
   try { await fn(`http://127.0.0.1:${port}`); } finally { server.close(); }
 }
@@ -25,7 +33,7 @@ test('bundle has known card types and required fields', async () => {
     const r = await fetch(`${base}/v1/bundle?date=2026-12-07&rashi=mesha`);
     assert.equal(r.status, 200);
     const b = await r.json();
-    assert.deepEqual(b.cards.map((c) => c.type), ['panchang', 'rashi_prediction', 'dinvishesh']);
+    assert.deepEqual(b.cards.map((c) => c.type), ['panchang', 'rashi_prediction']); // 12-07 has no curated day
     assert.ok(b.cards[1].payload.headline.length > 0);
     for (const c of b.cards) assert.ok(c.version >= 1 && typeof c.payload === 'object');
     assert.equal(b.lang, 'mr');
@@ -84,18 +92,42 @@ test('only approved forecasts are served; edits and rejections unpublish', async
     const q = (rashi) => `${base}/v1/bundle?date=2026-12-20&rashi=${rashi}&lang=mr`;
     const types = async (rashi) => (await (await fetch(q(rashi))).json()).cards.map((c) => c.type);
     // No content for that date yet: no forecast card, everything else still served.
-    assert.deepEqual(await types('mesha'), ['panchang', 'dinvishesh']);
+    assert.deepEqual(await types('mesha'), ['panchang']);
     // A draft is not served.
     await generateDay({ store, provider: templateProvider, date: '2026-12-20' });
-    assert.deepEqual(await types('mesha'), ['panchang', 'dinvishesh']);
+    assert.deepEqual(await types('mesha'), ['panchang']);
     // Approval publishes exactly the reviewed text, in the requested language.
     await approveEntry(store, { date: '2026-12-20', rashi: 'mesha', reviewer: 'Asha' });
     const cards = (await (await fetch(q('mesha'))).json()).cards;
-    assert.deepEqual(cards.map((c) => c.type), ['panchang', 'rashi_prediction', 'dinvishesh']);
+    assert.deepEqual(cards.map((c) => c.type), ['panchang', 'rashi_prediction']);
     assert.match(cards[1].payload.headline, /[\u0900-\u097F]/);
     // Other rashis are unaffected; rejecting unpublishes.
-    assert.deepEqual(await types('tula'), ['panchang', 'dinvishesh']);
+    assert.deepEqual(await types('tula'), ['panchang']);
     await rejectEntry(store, { date: '2026-12-20', rashi: 'mesha', reviewer: 'Asha' });
-    assert.deepEqual(await types('mesha'), ['panchang', 'dinvishesh']);
+    assert.deepEqual(await types('mesha'), ['panchang']);
+  });
+});
+
+test('dinvishesh card appears only for days with approved items, in the right language', async () => {
+  await withServer(async (base) => {
+    const get = async (date, lang) => (await (await fetch(
+      `${base}/v1/bundle?date=${date}&rashi=mesha&lang=${lang}`)).json()).cards.find((c) => c.type === 'dinvishesh');
+    assert.equal(await get('2026-12-07', 'mr'), undefined);
+    const may1 = await get('2026-05-01', 'mr');
+    assert.match(may1.payload.items[0].text, /महाराष्ट्र दिन/);
+    assert.equal(may1.payload.items[0].year, 1960);
+    assert.match((await get('2026-05-01', 'en')).payload.items[0].text, /Maharashtra Day/);
+    // A pending item for the same day is not served.
+    await dvStore.addItems('05-01', [{ origin: 'wikimedia-mr', kind: 'event', year: 1999,
+      text: { mr: 'प्रलंबित मजकूर.' }, source: { name: 'मराठी विकिपीडिया', url: 'u', license: 'CC BY-SA 4.0' } }]);
+    assert.equal((await get('2026-05-01', 'mr')).payload.items.length, 1);
+    // Once approved, it is served with attribution.
+    const day = await dvStore.load('05-01');
+    const pending = day.items.find((i) => i.status === 'pending');
+    await approveItem(dvStore, { monthDay: '05-01', id: pending.id, reviewer: 'Asha' });
+    const items = (await get('2026-05-01', 'mr')).payload.items;
+    const wikiItem = items.find((i) => i.year === 1999);
+    assert.equal(wikiItem.source, 'मराठी विकिपीडिया');
+    assert.equal(wikiItem.sourceUrl, 'u');
   });
 });

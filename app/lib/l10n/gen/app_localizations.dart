@@ -544,6 +544,48 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही.'**
   String get forecastDisclaimer;
+
+  /// No description provided for @kindEvent.
+  ///
+  /// In mr, this message translates to:
+  /// **'घटना'**
+  String get kindEvent;
+
+  /// No description provided for @kindBirth.
+  ///
+  /// In mr, this message translates to:
+  /// **'जन्म'**
+  String get kindBirth;
+
+  /// No description provided for @kindDeath.
+  ///
+  /// In mr, this message translates to:
+  /// **'निधन'**
+  String get kindDeath;
+
+  /// No description provided for @kindFestival.
+  ///
+  /// In mr, this message translates to:
+  /// **'विशेष'**
+  String get kindFestival;
+
+  /// No description provided for @dinviseshItem.
+  ///
+  /// In mr, this message translates to:
+  /// **'{kind} · {year}: {text}'**
+  String dinviseshItem(String kind, String year, String text);
+
+  /// No description provided for @dinviseshItemNoYear.
+  ///
+  /// In mr, this message translates to:
+  /// **'{kind}: {text}'**
+  String dinviseshItemNoYear(String kind, String text);
+
+  /// No description provided for @dinviseshSource.
+  ///
+  /// In mr, this message translates to:
+  /// **'स्रोत: {name} (CC BY-SA 4.0)'**
+  String dinviseshSource(String name);
 }
 
 class _AppLocalizationsDelegate

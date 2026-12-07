@@ -125,6 +125,44 @@ void main() {
     expect(find.text('आजचा दिवस'), findsOneWidget);
   });
 
+  testWidgets('home shows Dinvishesh items with attribution', (tester) async {
+    final prefs = await onboardedPrefs();
+    const bundle = DailyBundle(
+      date: '2026-05-01',
+      lang: 'mr',
+      rashi: Rashi.mesha,
+      location: 'pune',
+      cards: [
+        DinviseshCard(
+          items: [
+            DinviseshItem(kind: 'event', year: 1960, text: 'महाराष्ट्र दिन'),
+            DinviseshItem(
+              kind: 'birth',
+              year: 1927,
+              text: 'एक व्यक्ती',
+              source: 'मराठी विकिपीडिया',
+            ),
+            DinviseshItem(kind: 'festival', text: 'कामगार दिन'),
+          ],
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          todayBundleProvider.overrideWith((_) async => bundle),
+        ],
+        child: const BhaktiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('घटना · 1960: महाराष्ट्र दिन'), findsOneWidget);
+    expect(find.text('जन्म · 1927: एक व्यक्ती'), findsOneWidget);
+    expect(find.text('विशेष: कामगार दिन'), findsOneWidget);
+    expect(find.text('स्रोत: मराठी विकिपीडिया (CC BY-SA 4.0)'), findsOneWidget);
+  });
+
   testWidgets('home shows retry on error', (tester) async {
     final prefs = await onboardedPrefs();
     await tester.pumpWidget(

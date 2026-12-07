@@ -18,6 +18,9 @@ jobs:
       - name: Panchang engine
         run: npm test
         working-directory: backend/panchang
+      - name: Dinvishesh
+        run: npm test
+        working-directory: backend/dinvishesh
       - name: Forecast content pipeline
         run: |
           npm ci

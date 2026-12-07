@@ -276,4 +276,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get forecastDisclaimer =>
       'General guidance only, not a firm prediction.';
+
+  @override
+  String get kindEvent => 'Event';
+
+  @override
+  String get kindBirth => 'Birth';
+
+  @override
+  String get kindDeath => 'Death';
+
+  @override
+  String get kindFestival => 'Observance';
+
+  @override
+  String dinviseshItem(String kind, String year, String text) {
+    return '$kind · $year: $text';
+  }
+
+  @override
+  String dinviseshItemNoYear(String kind, String text) {
+    return '$kind: $text';
+  }
+
+  @override
+  String dinviseshSource(String name) {
+    return 'Source: $name (CC BY-SA 4.0)';
+  }
 }

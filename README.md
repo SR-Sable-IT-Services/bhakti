@@ -22,6 +22,10 @@ Checks (same as CI): `dart format lib test`, `flutter analyze`, `flutter test`.
 
 `backend/panchang` computes Panchang (tithi with end time, nakshatra, yoga, karana, amanta month incl. Adhik, sunrise/sunset, Rahu Kaal, vrats and a few festivals) with no external API or data. Tests check it against known 2025-26 dates. `npm test` inside that folder.
 
+## Dinvishesh
+
+`backend/dinvishesh` serves reviewed "this day" items: curated Marathi entries plus candidates ingested from Marathi Wikipedia that a human approves (CC BY-SA attribution carried through). See [backend/dinvishesh/README.md](backend/dinvishesh/README.md).
+
 ## Forecast content (AI draft, human review)
 
 `backend/content` drafts daily rashi forecasts (Claude, grounded in real Panchang and Chandra bala), validates them, and holds them for a human reviewer. Only approved text is served. See [backend/content/README.md](backend/content/README.md).
@@ -40,6 +44,7 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
+M5: Dinvishesh (curated + Marathi Wikipedia ingest, review UI, attribution in the app).
 M4: forecast pipeline (draft, validate, review tool, publish-only-approved) and forecast card in the app.
 M3: Panchang computed by `backend/panchang`, city selection, richer Panchang card.
 M2: onboarding (language, rashi by choice or computed from birth details, notification time), profile storage, settings, delete-my-data.

@@ -216,5 +216,42 @@
       }
     }
   },
-  "forecastDisclaimer": "हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही."
+  "forecastDisclaimer": "हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही.",
+  "kindEvent": "घटना",
+  "kindBirth": "जन्म",
+  "kindDeath": "निधन",
+  "kindFestival": "विशेष",
+  "dinviseshItem": "{kind} · {year}: {text}",
+  "@dinviseshItem": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "dinviseshItemNoYear": "{kind}: {text}",
+  "@dinviseshItemNoYear": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "dinviseshSource": "स्रोत: {name} (CC BY-SA 4.0)",
+  "@dinviseshSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -216,5 +216,42 @@
       }
     }
   },
-  "forecastDisclaimer": "General guidance only, not a firm prediction."
+  "forecastDisclaimer": "General guidance only, not a firm prediction.",
+  "kindEvent": "Event",
+  "kindBirth": "Birth",
+  "kindDeath": "Death",
+  "kindFestival": "Observance",
+  "dinviseshItem": "{kind} · {year}: {text}",
+  "@dinviseshItem": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "dinviseshItemNoYear": "{kind}: {text}",
+  "@dinviseshItemNoYear": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "dinviseshSource": "Source: {name} (CC BY-SA 4.0)",
+  "@dinviseshSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

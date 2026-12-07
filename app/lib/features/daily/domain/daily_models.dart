@@ -144,17 +144,26 @@ class RashiPredictionCard extends DailyCard {
 }
 
 class DinviseshItem {
-  const DinviseshItem({required this.kind, required this.text, this.year});
+  const DinviseshItem({
+    required this.kind,
+    required this.text,
+    this.year,
+    this.source,
+  });
 
   factory DinviseshItem.fromJson(Map<String, dynamic> json) => DinviseshItem(
     kind: json['kind'] as String,
     text: json['text'] as String,
     year: json['year'] as int?,
+    source: json['source'] as String?,
   );
 
   final String kind;
   final String text;
   final int? year;
+
+  /// Attribution name for third-party text (e.g. Wikipedia), if any.
+  final String? source;
 }
 
 class DinviseshCard extends DailyCard {

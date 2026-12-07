@@ -275,4 +275,31 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get forecastDisclaimer =>
       'हे मार्गदर्शन केवळ सामान्य स्वरूपाचे आहे; निश्चित भाकित नाही.';
+
+  @override
+  String get kindEvent => 'घटना';
+
+  @override
+  String get kindBirth => 'जन्म';
+
+  @override
+  String get kindDeath => 'निधन';
+
+  @override
+  String get kindFestival => 'विशेष';
+
+  @override
+  String dinviseshItem(String kind, String year, String text) {
+    return '$kind · $year: $text';
+  }
+
+  @override
+  String dinviseshItemNoYear(String kind, String text) {
+    return '$kind: $text';
+  }
+
+  @override
+  String dinviseshSource(String name) {
+    return 'स्रोत: $name (CC BY-SA 4.0)';
+  }
 }

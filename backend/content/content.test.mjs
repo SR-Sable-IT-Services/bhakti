@@ -180,3 +180,39 @@ test('review server: auth, edit/approve over HTTP, size limit, no unauthenticate
   }
   assert.throws(() => createReviewServer({ store, token: 'short' }), /REVIEW_TOKEN/);
 });
+
+test('review server: dinvishesh items can be listed, edited, approved and rejected', async () => {
+  const { DinviseshStore } = await import('../dinvishesh/store.mjs');
+  const dvStore = new DinviseshStore(await mkdtemp(join(tmpdir(), 'bhakti-dv-rs-')));
+  await dvStore.addItems('12-08', [{ origin: 'wikimedia-mr', kind: 'event', year: 1980,
+    text: { mr: 'नमुना घटना येथे.' }, relevance: 1,
+    source: { name: 'मराठी विकिपीडिया', url: 'u', license: 'CC BY-SA 4.0' } }]);
+  const store = await newStore();
+  const server = createReviewServer({ store, token: 'test-token-123456', dinviseshStore: dvStore });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const auth = { authorization: 'Bearer test-token-123456', 'content-type': 'application/json' };
+  try {
+    assert.equal((await fetch(`${base}/dinvishesh`)).status, 200);
+    assert.equal((await fetch(`${base}/api/dinvishesh?day=12-08`)).status, 401);
+    const day = await (await fetch(`${base}/api/dinvishesh?day=12-08`, { headers: auth })).json();
+    const id = day.items[0].id;
+    const put = await fetch(`${base}/api/dinvishesh/12-08/${id}`, { method: 'PUT', headers: auth,
+      body: JSON.stringify({ reviewer: 'Asha', text: { mr: 'सुधारित घटना.', en: 'Edited event.' }, year: 1981 }) });
+    assert.equal(put.status, 200);
+    const ok = await fetch(`${base}/api/dinvishesh/12-08/${id}/approve`, { method: 'POST', headers: auth,
+      body: JSON.stringify({ reviewer: 'Asha' }) });
+    assert.equal(ok.status, 200);
+    const served = await dvStore.getApproved('12-08', 'en');
+    assert.equal(served[0].text.en, 'Edited event.');
+    assert.equal(served[0].year, 1981);
+    const noName = await fetch(`${base}/api/dinvishesh/12-08/${id}/reject`, { method: 'POST', headers: auth, body: '{}' });
+    assert.equal(noName.status, 400);
+    const rej = await fetch(`${base}/api/dinvishesh/12-08/${id}/reject`, { method: 'POST', headers: auth,
+      body: JSON.stringify({ reviewer: 'Asha' }) });
+    assert.equal(rej.status, 200);
+    assert.deepEqual(await dvStore.getApproved('12-08', 'en'), []);
+  } finally {
+    server.close();
+  }
+});

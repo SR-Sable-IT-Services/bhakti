@@ -85,7 +85,14 @@ class _CardView extends StatelessWidget {
       ),
       DinviseshCard c => (
         l10n.dinviseshTitle,
-        [for (final i in c.items) _dinviseshLine(i)],
+        [
+          for (final i in c.items) _dinviseshLine(l10n, i),
+          for (final name in {
+            for (final i in c.items)
+              if (i.source != null) i.source!,
+          })
+            l10n.dinviseshSource(name),
+        ],
       ),
     };
     return Card(
@@ -109,8 +116,17 @@ class _CardView extends StatelessWidget {
   }
 }
 
-String _dinviseshLine(DinviseshItem i) =>
-    i.year == null ? i.text : '${i.year}: ${i.text}';
+String _dinviseshLine(AppLocalizations l10n, DinviseshItem i) {
+  final kind = switch (i.kind) {
+    'birth' => l10n.kindBirth,
+    'death' => l10n.kindDeath,
+    'festival' => l10n.kindFestival,
+    _ => l10n.kindEvent,
+  };
+  return i.year == null
+      ? l10n.dinviseshItemNoYear(kind, i.text)
+      : l10n.dinviseshItem(kind, '${i.year}', i.text);
+}
 
 List<String> _panchangLines(
   AppLocalizations l10n,

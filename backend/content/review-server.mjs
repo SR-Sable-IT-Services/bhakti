@@ -4,7 +4,10 @@ import { timingSafeEqual } from 'node:crypto';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { approveEntry, editEntry, rejectEntry } from './review.mjs';
+import { approveItem, editItem, rejectItem } from '../dinvishesh/review.mjs';
+import { DINVISHESH_PAGE } from './dinvishesh-page.mjs';
 import { REVIEW_PAGE } from './review-page.mjs';
+import { DinviseshStore } from '../dinvishesh/store.mjs';
 import { FileStore } from './store.mjs';
 
 const MAX_BODY = 1_000_000;
@@ -26,7 +29,7 @@ async function readJson(req) {
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
 }
 
-export function createReviewServer({ store, token }) {
+export function createReviewServer({ store, token, dinviseshStore }) {
   if (!token || token.length < 12) throw new Error('REVIEW_TOKEN must be at least 12 characters');
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
@@ -37,11 +40,17 @@ export function createReviewServer({ store, token }) {
     if (req.method === 'GET' && url.pathname === '/') {
       return send(200, REVIEW_PAGE, 'text/html; charset=utf-8');
     }
+    if (req.method === 'GET' && url.pathname === '/dinvishesh' && dinviseshStore) {
+      return send(200, DINVISHESH_PAGE, 'text/html; charset=utf-8');
+    }
     if (!url.pathname.startsWith('/api/')) return send(404, { error: 'not found' });
     if (!tokenOk(req.headers.authorization, token)) return send(401, { error: 'unauthorized' });
     try {
       if (req.method === 'GET' && url.pathname === '/api/entries') {
         return send(200, { entries: await store.list(url.searchParams.get('date') ?? '') });
+      }
+      if (dinviseshStore && url.pathname.startsWith('/api/dinvishesh')) {
+        return await handleDinvishesh(req, res, url, send, dinviseshStore);
       }
       const m = url.pathname.match(/^\/api\/entries\/(\d{4}-\d{2}-\d{2})\/([a-z]+)(\/approve|\/reject)?$/);
       if (!m) return send(404, { error: 'not found' });
@@ -72,9 +81,31 @@ export function createReviewServer({ store, token }) {
   });
 }
 
+async function handleDinvishesh(req, res, url, send, store) {
+  if (req.method === 'GET' && url.pathname === '/api/dinvishesh') {
+    return send(200, await store.load(url.searchParams.get('day') ?? ''));
+  }
+  const m = url.pathname.match(/^\/api\/dinvishesh\/(\d\d-\d\d)\/([0-9a-f]{12})(\/approve|\/reject)?$/);
+  if (!m) return send(404, { error: 'not found' });
+  const [, monthDay, id, action] = m;
+  if (Number(req.headers['content-length'] ?? 0) > MAX_BODY) {
+    res.setHeader('connection', 'close');
+    return send(413, { error: 'body too large' });
+  }
+  const body = await readJson(req);
+  const reviewer = body.reviewer;
+  if (req.method === 'PUT' && !action) {
+    return send(200, await editItem(store, { monthDay, id, text: body.text, year: body.year ?? undefined, reviewer }));
+  }
+  if (req.method === 'POST' && action === '/approve') return send(200, await approveItem(store, { monthDay, id, reviewer }));
+  if (req.method === 'POST' && action === '/reject') return send(200, await rejectItem(store, { monthDay, id, reviewer }));
+  return send(405, { error: 'method not allowed' });
+}
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = process.env.CONTENT_DIR ?? fileURLToPath(new URL('./data', import.meta.url));
   const port = Number(process.env.PORT ?? 8788);
-  createReviewServer({ store: new FileStore(dir), token: process.env.REVIEW_TOKEN })
+  const dvDir = process.env.DINVISHESH_DIR ?? fileURLToPath(new URL('../dinvishesh/data', import.meta.url));
+  createReviewServer({ store: new FileStore(dir), token: process.env.REVIEW_TOKEN,
+    dinviseshStore: new DinviseshStore(dvDir) })
     .listen(port, '127.0.0.1', () => console.log(`review UI on http://127.0.0.1:${port}`));
 }
