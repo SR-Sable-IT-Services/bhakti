@@ -1,4 +1,5 @@
 import 'package:bhakti/features/about/presentation/about_screen.dart';
+import 'package:bhakti/features/calendar/presentation/calendar_screen.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/home/presentation/home_screen.dart';
 import 'package:bhakti/features/notifications/presentation/today_screen.dart';
@@ -36,6 +37,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               formatDate(ref.read(clockProvider)()),
           autoplay: state.uri.queryParameters['autoplay'] == '1',
         ),
+      ),
+      GoRoute(
+        path: '/calendar',
+        builder: (_, state) =>
+            CalendarScreen(month: state.uri.queryParameters['month']),
       ),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),

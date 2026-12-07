@@ -397,5 +397,31 @@
         "type": "String"
       }
     }
+  },
+  "calendarTitle": "Festival calendar",
+  "calendarPrevMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarThisMonth": "Festivals and observances",
+  "calendarNone": "No festivals or observances this month.",
+  "calendarLoadError": "Couldn't load the calendar. Check your connection.",
+  "calendarFestivalMark": "Festival",
+  "calendarVratMark": "Observance",
+  "festivalRemindersTitle": "Festival reminders",
+  "festivalRemindersBody": "An evening reminder the day before major festivals.",
+  "festivalReminderTitle": "Tomorrow: {names}",
+  "festivalReminderBody": "Tithi tomorrow: {tithi}",
+  "@festivalReminderTitle": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@festivalReminderBody": {
+    "placeholders": {
+      "tithi": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -397,5 +397,31 @@
         "type": "String"
       }
     }
+  },
+  "calendarTitle": "सण-उत्सव दिनदर्शिका",
+  "calendarPrevMonth": "मागील महिना",
+  "calendarNextMonth": "पुढील महिना",
+  "calendarThisMonth": "सण आणि व्रते",
+  "calendarNone": "या महिन्यात सण किंवा व्रते नाहीत.",
+  "calendarLoadError": "दिनदर्शिका लोड करता आली नाही. कनेक्शन तपासा.",
+  "calendarFestivalMark": "सण",
+  "calendarVratMark": "व्रत",
+  "festivalRemindersTitle": "सणांची आठवण",
+  "festivalRemindersBody": "मोठ्या सणांच्या आदल्या संध्याकाळी आठवण.",
+  "festivalReminderTitle": "उद्या: {names}",
+  "festivalReminderBody": "उद्याची तिथी: {tithi}",
+  "@festivalReminderTitle": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "@festivalReminderBody": {
+    "placeholders": {
+      "tithi": {
+        "type": "String"
+      }
+    }
   }
 }

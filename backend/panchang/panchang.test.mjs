@@ -116,3 +116,22 @@ test('moon rashi is named in both languages', () => {
   assert.match(p('2026-12-07', 'pune', 'mr').moonRashi, /^[\u0900-\u097F]+$/);
   assert.match(p('2026-12-07', 'pune', 'en').moonRashi, /\(/);
 });
+
+test('more festivals, 2026 (Holi and Dussehra dates need astrologer review)', () => {
+  assert.ok(names('2026-01-14').includes('Makar Sankranti'));
+  assert.ok(names('2026-04-02').includes('Hanuman Jayanti'));
+  assert.ok(names('2026-08-17').includes('Nag Panchami'));
+  assert.ok(names('2026-08-28').some((n) => n.includes('Raksha Bandhan')));
+  assert.ok(names('2026-09-04').includes('Janmashtami'));
+  assert.ok(names('2026-11-08').includes('Lakshmi Pujan'));
+  assert.ok(names('2026-11-11').includes('Bhaubeej'));
+  const kinds = p('2026-11-08').specials.map((s) => s.kind);
+  assert.ok(kinds.includes('festival'));
+});
+
+test('Marathi names exist for every festival of a year', () => {
+  for (let i = 0; i < 366; i++) {
+    const date = new Date(Date.UTC(2026, 0, 1) + i * 864e5).toISOString().slice(0, 10);
+    for (const s of p(date, 'pune', 'mr').specials) assert.match(s.name, /[ऀ-ॿ]/, `${date} ${s.name}`);
+  }
+});

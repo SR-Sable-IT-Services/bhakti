@@ -1,3 +1,5 @@
+import 'package:bhakti/features/calendar/data/calendar_repository.dart';
+import 'package:bhakti/features/calendar/domain/calendar_models.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/data/daily_repository.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
@@ -15,11 +17,15 @@ class MorningService {
     required this.repository,
     required this.scheduler,
     required this.clock,
+    this.calendar,
   });
 
   final DailyRepository repository;
   final NotificationScheduler scheduler;
   final DateTime Function() clock;
+
+  /// Needed only for festival reminders.
+  final CalendarRepository? calendar;
 
   Future<void> reschedule(UserProfile profile, {int days = 14}) async {
     if (!await scheduler.areEnabled()) {
@@ -48,15 +54,60 @@ class MorningService {
       }
     }
     final l10n = lookupAppLocalizations(Locale(profile.lang));
-    await scheduler.replaceAll(
-      planMorningNotifications(
+    final plan = [
+      ...planMorningNotifications(
         bundles: bundles,
         profile: profile,
         now: now,
         l10n: l10n,
       ),
+      if (profile.festivalReminders)
+        ...planFestivalReminders(
+          days: await _calendarDays(profile, now, days),
+          now: now,
+          l10n: l10n,
+        ),
+    ];
+    await scheduler.replaceAll(
+      plan,
       channelName: l10n.notifChannelName,
       channelDescription: l10n.notifChannelDesc,
     );
+  }
+
+  /// Calendar days from today to [days] ahead (plus one, so tomorrow's
+  /// festival is known when the window ends); months that fail to load are
+  /// skipped.
+  Future<List<CalendarDay>> _calendarDays(
+    UserProfile profile,
+    DateTime now,
+    int days,
+  ) async {
+    final repo = calendar;
+    if (repo == null) return const [];
+    final last = DateTime(now.year, now.month, now.day + days + 1);
+    final months = <String>{
+      for (
+        var d = DateTime(now.year, now.month);
+        !d.isAfter(last);
+        d = DateTime(d.year, d.month + 1)
+      )
+        formatDate(d).substring(0, 7),
+    };
+    final out = <CalendarDay>[];
+    for (final m in months) {
+      try {
+        out.addAll(
+          (await repo.month(
+            m,
+            lang: profile.lang,
+            location: profile.location,
+          )).days,
+        );
+      } on Object {
+        // Offline and never cached: no reminders for that month.
+      }
+    }
+    return out;
   }
 }

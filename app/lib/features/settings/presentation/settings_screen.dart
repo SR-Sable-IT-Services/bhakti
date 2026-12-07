@@ -82,6 +82,15 @@ class SettingsScreen extends ConsumerWidget {
                 controller.save(profile.copyWith(voiceEnabled: v)),
           ),
           SwitchListTile(
+            key: const ValueKey('festival-reminders'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.festivalRemindersTitle),
+            subtitle: Text(l10n.festivalRemindersBody),
+            value: profile.festivalReminders,
+            onChanged: (v) =>
+                controller.save(profile.copyWith(festivalReminders: v)),
+          ),
+          SwitchListTile(
             key: const ValueKey('telemetry-consent'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.telemetryConsentTitle),

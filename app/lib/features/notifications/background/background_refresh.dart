@@ -1,6 +1,7 @@
 import 'dart:ui' show DartPluginRegistrant;
 
 import 'package:bhakti/core/config/app_config.dart';
+import 'package:bhakti/features/calendar/data/calendar_repository.dart';
 import 'package:bhakti/features/daily/data/bundle_cache.dart';
 import 'package:bhakti/features/daily/data/daily_api.dart';
 import 'package:bhakti/features/daily/data/daily_repository.dart';
@@ -55,6 +56,7 @@ Future<bool> runBackgroundRefresh({
       ),
       scheduler: scheduler,
       clock: now,
+      calendar: CalendarRepository(dio: http, prefs: prefs),
     ).reschedule(profile);
     await prefs.setString(lastRefreshKey, now().toIso8601String());
     return true;

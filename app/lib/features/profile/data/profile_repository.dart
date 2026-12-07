@@ -26,7 +26,9 @@ class ProfileRepository {
   /// Removes the profile and every cached bundle.
   Future<void> deleteAll() async {
     await _prefs.remove(_key);
-    for (final k in _prefs.getKeys().where((k) => k.startsWith('bundle:'))) {
+    for (final k in _prefs.getKeys().where(
+      (k) => k.startsWith('bundle:') || k.startsWith('calendar:'),
+    )) {
       await _prefs.remove(k);
     }
   }

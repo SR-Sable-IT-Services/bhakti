@@ -19,6 +19,12 @@ class HomeScreen extends ConsumerWidget {
         title: Text(l10n.homeTitle),
         actions: [
           IconButton(
+            key: const ValueKey('open-calendar'),
+            tooltip: l10n.calendarTitle,
+            icon: const Icon(Icons.calendar_month),
+            onPressed: () => context.push('/calendar'),
+          ),
+          IconButton(
             tooltip: l10n.settingsTitle,
             icon: const Icon(Icons.settings),
             onPressed: () => context.push('/settings'),

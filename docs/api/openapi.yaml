@@ -26,6 +26,49 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/DailyBundle" }
         "400": { $ref: "#/components/responses/BadRequest" }
+  /v1/calendar:
+    get:
+      summary: Tithi and special days for every day of a month (computed, no content store)
+      operationId: getCalendar
+      parameters:
+        - { name: month, in: query, required: true, schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' } }
+        - name: lang
+          in: query
+          schema: { type: string, enum: [mr, en], default: mr }
+        - name: location
+          in: query
+          schema: { type: string, default: pune }
+      responses:
+        "200":
+          description: One entry per day
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [month, days]
+                properties:
+                  month: { type: string }
+                  lang: { type: string }
+                  location: { type: string }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, tithi, paksha, specials]
+                      properties:
+                        date: { type: string }
+                        tithi: { type: string }
+                        paksha: { type: string, enum: [shukla, krishna] }
+                        marathiMonth: { type: string }
+                        specials:
+                          type: array
+                          items:
+                            type: object
+                            required: [name, kind]
+                            properties:
+                              name: { type: string }
+                              kind: { type: string, enum: [vrat, festival] }
+        "400": { $ref: "#/components/responses/BadRequest" }
   /v1/bundles:
     get:
       summary: Consecutive daily bundles (for the offline cache and scheduling)
@@ -150,6 +193,7 @@ components:
             required: [name]
             properties:
               name: { type: string }
+              kind: { type: string, enum: [vrat, festival], description: "festival = major day; vrat = recurring observance" }
               description: { type: string }
     RashiPredictionPayload:
       description: >

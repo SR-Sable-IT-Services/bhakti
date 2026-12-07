@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bhakti/features/calendar/data/calendar_providers.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/notifications/background/background_scheduler.dart';
 import 'package:bhakti/features/notifications/data/morning_service.dart';
@@ -29,6 +30,7 @@ final morningServiceProvider = Provider<MorningService>(
     repository: ref.watch(dailyRepositoryProvider),
     scheduler: ref.watch(notificationSchedulerProvider),
     clock: ref.watch(clockProvider),
+    calendar: ref.watch(calendarRepositoryProvider),
   ),
 );
 

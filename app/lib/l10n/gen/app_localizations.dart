@@ -790,6 +790,78 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'अ‍ॅपविषयी'**
   String get aboutRow;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सण-उत्सव दिनदर्शिका'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarPrevMonth.
+  ///
+  /// In mr, this message translates to:
+  /// **'मागील महिना'**
+  String get calendarPrevMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढील महिना'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarThisMonth.
+  ///
+  /// In mr, this message translates to:
+  /// **'सण आणि व्रते'**
+  String get calendarThisMonth;
+
+  /// No description provided for @calendarNone.
+  ///
+  /// In mr, this message translates to:
+  /// **'या महिन्यात सण किंवा व्रते नाहीत.'**
+  String get calendarNone;
+
+  /// No description provided for @calendarLoadError.
+  ///
+  /// In mr, this message translates to:
+  /// **'दिनदर्शिका लोड करता आली नाही. कनेक्शन तपासा.'**
+  String get calendarLoadError;
+
+  /// No description provided for @calendarFestivalMark.
+  ///
+  /// In mr, this message translates to:
+  /// **'सण'**
+  String get calendarFestivalMark;
+
+  /// No description provided for @calendarVratMark.
+  ///
+  /// In mr, this message translates to:
+  /// **'व्रत'**
+  String get calendarVratMark;
+
+  /// No description provided for @festivalRemindersTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सणांची आठवण'**
+  String get festivalRemindersTitle;
+
+  /// No description provided for @festivalRemindersBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'मोठ्या सणांच्या आदल्या संध्याकाळी आठवण.'**
+  String get festivalRemindersBody;
+
+  /// No description provided for @festivalReminderTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'उद्या: {names}'**
+  String festivalReminderTitle(String names);
+
+  /// No description provided for @festivalReminderBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'उद्याची तिथी: {tithi}'**
+  String festivalReminderBody(String tithi);
 }
 
 class _AppLocalizationsDelegate

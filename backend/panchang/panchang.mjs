@@ -43,10 +43,17 @@ function karanaName(elong, lang) {
   return N.KARANA_MOVABLE[lang][(k - 1) % 7];
 }
 
-const S = (mr, en) => ({ mr, en });
+/** A named special day; `kind` is 'vrat' (observance) or 'festival'. */
+const S = (mr, en, kind = 'vrat') => ({ mr, en, kind });
+const F = (mr, en) => S(mr, en, 'festival');
 
 function nextDay(y, m, d) {
   const n = new Date(Date.UTC(y, m - 1, d) + DAY);
+  return [n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()];
+}
+
+function prevDay(y, m, d) {
+  const n = new Date(Date.UTC(y, m - 1, d) - DAY);
   return [n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()];
 }
 
@@ -104,6 +111,30 @@ function specials({ t, weekday }) {
   if (at(t.midnight, [29]) !== null && monthAt(t.midnight) === 10) {
     out.push(S('महाशिवरात्री', 'Maha Shivaratri'));
   }
+  // Festivals (amanta months: 0 Chaitra ... 11 Phalguna). Tithi numbers 1-30.
+  const festival = (ms, tithis, month, name) => {
+    if (ms !== null && tithis.includes(n(ms)) && monthAt(ms) === month) out.push(name);
+  };
+  festival(t.sunset, [15], 11, F('होळी (होलिका दहन)', 'Holi (Holika Dahan)'));
+  festival(sunriseRule([15]), [15], 0, F('हनुमान जयंती', 'Hanuman Jayanti'));
+  festival(t.midday, [3], 1, F('अक्षय्य तृतीया', 'Akshaya Tritiya'));
+  festival(t.midday, [5], 4, F('नागपंचमी', 'Nag Panchami'));
+  festival(sunriseRule([15]), [15], 4, F('नारळी पौर्णिमा / रक्षाबंधन', 'Narali Purnima / Raksha Bandhan'));
+  festival(t.midnight, [23], 4, F('गोकुळाष्टमी', 'Janmashtami'));
+  festival(t.midday, [14], 5, F('अनंत चतुर्दशी', 'Anant Chaturdashi'));
+  festival(sunriseRule([1]), [1], 6, F('नवरात्र प्रारंभ (घटस्थापना)', 'Navratri begins (Ghatasthapana)'));
+  festival(t.midday, [10], 6, F('दसरा (विजयादशमी)', 'Dussehra (Vijayadashami)'));
+  festival(t.sunset, [27], 6, F('वसुबारस', 'Vasubaras'));
+  festival(t.sunset, [28], 6, F('धनत्रयोदशी', 'Dhantrayodashi'));
+  festival(t.sunrise, [29], 6, F('नरक चतुर्दशी', 'Narak Chaturdashi'));
+  festival(t.sunset, [30], 6, F('लक्ष्मीपूजन', 'Lakshmi Pujan'));
+  festival(t.sunrise, [1], 7, F('दिवाळी पाडवा (बलिप्रतिपदा)', 'Diwali Padwa (Balipratipada)'));
+  festival(t.midday, [2], 7, F('भाऊबीज', 'Bhaubeej'));
+  // Makar Sankranti: the sun enters sidereal Makara (270 deg) after the
+  // previous sunset and up to this sunset.
+  if (sunSidereal(t.prevSunset) < 270 && sunSidereal(t.sunset) >= 270) {
+    out.push(F('मकरसंक्रांती', 'Makar Sankranti'));
+  }
   return out;
 }
 
@@ -143,6 +174,7 @@ export function computePanchang({ date, location, lang }) {
       sunrise, sunset, midday: atLocal(12), evening: atLocal(21, 30),
       midnight: atLocal(23, 59),
       nextSunrise: sunriseSunset(...nextDay(y, mo, d), loc.lat, loc.lon).sunrise,
+      prevSunset: sunriseSunset(...prevDay(y, mo, d), loc.lat, loc.lon).sunset,
     },
     weekday,
   });
@@ -163,7 +195,7 @@ export function computePanchang({ date, location, lang }) {
     brahmaMuhurta: `${hhmm(sunrise - 96 * 60000)}-${hhmm(sunrise - 48 * 60000)}`,
     moonRashi: N.RASHI[lang][Math.floor(moonSid / 30)],
     tithiEndsAt: localIso(tithiEnd(sunrise)),
-    specials: found.map((s) => ({ name: s[lang] })),
+    specials: found.map((s) => ({ name: s[lang], kind: s.kind })),
   };
 }
 

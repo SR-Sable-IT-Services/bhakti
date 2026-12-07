@@ -79,6 +79,7 @@ function parseQuery(url) {
  */
 export async function handleApi({ method, url }, { store, dinviseshStore, voice, weeklyStore } = {}) {
   if (method !== 'GET') return { status: 405, body: { error: 'method not allowed' } };
+  if (url.pathname === '/v1/calendar') return calendar(url);
   if (url.pathname !== '/v1/bundle' && url.pathname !== '/v1/bundles') {
     return { status: 404, body: { error: 'not found' } };
   }
@@ -96,4 +97,29 @@ export async function handleApi({ method, url }, { store, dinviseshStore, voice,
     bundles.push(await buildBundle({ ...q, date: addDays(q.date, i) }, store, dinviseshStore, voice, weeklyStore));
   }
   return { status: 200, body: { bundles } };
+}
+
+/**
+ * Month calendar: tithi and special days for every day of `month` (YYYY-MM).
+ * Pure computation (no content store), so it is cheap and cacheable.
+ */
+function calendar(url) {
+  const p = url.searchParams;
+  const month = p.get('month');
+  const lang = p.get('lang') ?? 'mr';
+  const location = p.get('location') ?? 'pune';
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month ?? '')) return { status: 400, body: { error: 'month must be YYYY-MM' } };
+  if (!LANGS.includes(lang)) return { status: 400, body: { error: `lang must be one of ${LANGS.join(', ')}` } };
+  if (!findLocation(location)) {
+    return { status: 400, body: { error: `location must be one of ${LOCATIONS.map((l) => l.key).join(', ')}` } };
+  }
+  const [y, m] = month.split('-').map(Number);
+  const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const days = [];
+  for (let d = 1; d <= count; d++) {
+    const date = `${month}-${String(d).padStart(2, '0')}`;
+    const c = computePanchang({ date, location, lang });
+    days.push({ date, tithi: c.tithi, paksha: c.paksha, marathiMonth: c.marathiMonth, specials: c.specials });
+  }
+  return { status: 200, body: { month, lang, location, days } };
 }

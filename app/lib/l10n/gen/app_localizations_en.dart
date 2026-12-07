@@ -439,4 +439,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutRow => 'About this app';
+
+  @override
+  String get calendarTitle => 'Festival calendar';
+
+  @override
+  String get calendarPrevMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarThisMonth => 'Festivals and observances';
+
+  @override
+  String get calendarNone => 'No festivals or observances this month.';
+
+  @override
+  String get calendarLoadError =>
+      'Couldn\'t load the calendar. Check your connection.';
+
+  @override
+  String get calendarFestivalMark => 'Festival';
+
+  @override
+  String get calendarVratMark => 'Observance';
+
+  @override
+  String get festivalRemindersTitle => 'Festival reminders';
+
+  @override
+  String get festivalRemindersBody =>
+      'An evening reminder the day before major festivals.';
+
+  @override
+  String festivalReminderTitle(String names) {
+    return 'Tomorrow: $names';
+  }
+
+  @override
+  String festivalReminderBody(String tithi) {
+    return 'Tithi tomorrow: $tithi';
+  }
 }

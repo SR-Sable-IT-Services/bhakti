@@ -158,3 +158,24 @@ test('weekly card appears on every day of an approved week, and only then', asyn
     assert.ok(!b.cards.some((c) => c.type === 'rashi_weekly'));
   } finally { server.close(); }
 });
+
+test('calendar returns every day of the month with specials', async () => {
+  await withServer(async (base) => {
+    const r = await fetch(`${base}/v1/calendar?month=2026-11&lang=en`);
+    assert.equal(r.status, 200);
+    const b = await r.json();
+    assert.equal(b.days.length, 30);
+    assert.equal(b.days[0].date, '2026-11-01');
+    const diwali = b.days.find((d) => d.date === '2026-11-08');
+    assert.ok(diwali.specials.some((s) => s.name === 'Lakshmi Pujan' && s.kind === 'festival'));
+    assert.ok(b.days.every((d) => d.tithi && d.paksha));
+  });
+});
+
+test('calendar rejects bad input', async () => {
+  await withServer(async (base) => {
+    for (const q of ['month=2026-13', 'month=abc', 'month=2026-11&lang=xx', 'month=2026-11&location=nowhere']) {
+      assert.equal((await fetch(`${base}/v1/calendar?${q}`)).status, 400, q);
+    }
+  });
+});

@@ -438,4 +438,45 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get aboutRow => 'अ‍ॅपविषयी';
+
+  @override
+  String get calendarTitle => 'सण-उत्सव दिनदर्शिका';
+
+  @override
+  String get calendarPrevMonth => 'मागील महिना';
+
+  @override
+  String get calendarNextMonth => 'पुढील महिना';
+
+  @override
+  String get calendarThisMonth => 'सण आणि व्रते';
+
+  @override
+  String get calendarNone => 'या महिन्यात सण किंवा व्रते नाहीत.';
+
+  @override
+  String get calendarLoadError =>
+      'दिनदर्शिका लोड करता आली नाही. कनेक्शन तपासा.';
+
+  @override
+  String get calendarFestivalMark => 'सण';
+
+  @override
+  String get calendarVratMark => 'व्रत';
+
+  @override
+  String get festivalRemindersTitle => 'सणांची आठवण';
+
+  @override
+  String get festivalRemindersBody => 'मोठ्या सणांच्या आदल्या संध्याकाळी आठवण.';
+
+  @override
+  String festivalReminderTitle(String names) {
+    return 'उद्या: $names';
+  }
+
+  @override
+  String festivalReminderBody(String tithi) {
+    return 'उद्याची तिथी: $tithi';
+  }
 }

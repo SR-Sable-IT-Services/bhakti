@@ -27,3 +27,9 @@ before production for new personal accounts; check current rules).
 ## Feedback to collect
 Is the Panchang accurate for your city/day? Is the Marathi natural? Is the
 notification time reliable? Is the voice summary too long?
+
+## Festival calendar (M14)
+- Open the calendar from Home: festival days are filled, observances outlined; the list below matches the grid.
+- Compare festival dates for the current year with a trusted Marathi panchang (esp. Holi, Dussehra, Diwali days, Raksha Bandhan, Sankranti) and report differences.
+- Turn on Settings → Festival reminders; the evening before a festival (20:00) a reminder should arrive; tapping it opens that month.
+- Airplane mode: a month already opened still shows.

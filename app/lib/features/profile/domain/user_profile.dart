@@ -11,6 +11,7 @@ class UserProfile {
     this.notifyMinutes = defaultNotifyMinutes,
     this.voiceEnabled = true,
     this.location = defaultCityKey,
+    this.festivalReminders = false,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -22,6 +23,7 @@ class UserProfile {
     notifyMinutes: json['notifyMinutes'] as int? ?? defaultNotifyMinutes,
     voiceEnabled: json['voiceEnabled'] as bool? ?? true,
     location: json['location'] as String? ?? defaultCityKey,
+    festivalReminders: json['festivalReminders'] as bool? ?? false,
   );
 
   /// 07:00.
@@ -45,6 +47,9 @@ class UserProfile {
   /// City key used for Panchang.
   final String location;
 
+  /// Evening-before reminder for major festivals (off by default).
+  final bool festivalReminders;
+
   UserProfile copyWith({
     String? lang,
     Rashi? rashi,
@@ -52,6 +57,7 @@ class UserProfile {
     int? notifyMinutes,
     bool? voiceEnabled,
     String? location,
+    bool? festivalReminders,
   }) => UserProfile(
     lang: lang ?? this.lang,
     rashi: rashi ?? this.rashi,
@@ -61,6 +67,7 @@ class UserProfile {
     notifyMinutes: notifyMinutes ?? this.notifyMinutes,
     voiceEnabled: voiceEnabled ?? this.voiceEnabled,
     location: location ?? this.location,
+    festivalReminders: festivalReminders ?? this.festivalReminders,
   );
 
   Map<String, dynamic> toJson() => {
@@ -72,5 +79,6 @@ class UserProfile {
     'notifyMinutes': notifyMinutes,
     'voiceEnabled': voiceEnabled,
     'location': location,
+    'festivalReminders': festivalReminders,
   };
 }
