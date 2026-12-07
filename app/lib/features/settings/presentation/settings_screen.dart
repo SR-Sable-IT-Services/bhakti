@@ -165,6 +165,10 @@ class _NotificationHelpState extends ConsumerState<_NotificationHelp> {
       .read(notificationSchedulerProvider)
       .areEnabled();
 
+  late final Future<bool> _exact = ref
+      .read(notificationSchedulerProvider)
+      .canScheduleExact();
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -175,6 +179,31 @@ class _NotificationHelpState extends ConsumerState<_NotificationHelp> {
         Text(
           l10n.notificationsSection,
           style: Theme.of(context).textTheme.titleSmall,
+        ),
+        FutureBuilder<bool>(
+          future: _exact,
+          builder: (context, snap) {
+            if (snap.data ?? true) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.exactAlarmsNeeded,
+                    key: const ValueKey('exact-needed'),
+                  ),
+                  TextButton(
+                    key: const ValueKey('exact-allow'),
+                    onPressed: ref
+                        .read(notificationSchedulerProvider)
+                        .requestExactAlarms,
+                    child: Text(l10n.allowExactAlarms),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
         FutureBuilder<bool>(
           future: _enabled,

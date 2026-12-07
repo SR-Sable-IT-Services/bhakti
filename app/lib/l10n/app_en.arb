@@ -300,6 +300,8 @@
   "voiceUnavailable": "No Marathi voice is installed on this phone. Download one in the phone's text-to-speech settings.",
   "notificationsSection": "Morning notification",
   "notificationsDenied": "Notifications are off. Turn them on to get the morning update.",
+  "exactAlarmsNeeded": "To read your day aloud at exactly the chosen time, allow \"Alarms & reminders\" for this app.",
+  "allowExactAlarms": "Allow exact time",
   "openSystemSettings": "Open phone settings",
   "batteryTips": "On some phones, battery saving can delay notifications. If that happens, remove battery restrictions for this app.",
   "notifTitleSpecial": "{special} · {tithi}",

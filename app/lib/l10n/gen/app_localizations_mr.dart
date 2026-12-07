@@ -350,6 +350,13 @@ class AppLocalizationsMr extends AppLocalizations {
       'सूचना बंद आहेत. सकाळची माहिती मिळण्यासाठी त्या सुरू करा.';
 
   @override
+  String get exactAlarmsNeeded =>
+      'निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला \"अलार्म आणि रिमाइंडर\" परवानगी द्या.';
+
+  @override
+  String get allowExactAlarms => 'अचूक वेळेची परवानगी द्या';
+
+  @override
   String get openSystemSettings => 'फोनच्या सेटिंग्ज उघडा';
 
   @override

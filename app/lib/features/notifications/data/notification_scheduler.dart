@@ -20,6 +20,13 @@ abstract class NotificationScheduler {
   Future<bool> requestPermission();
   Future<bool> areEnabled();
 
+  /// Whether reminders fire at the exact minute (Android 12+ needs the
+  /// user's "Alarms & reminders" permission; other platforms: always).
+  Future<bool> canScheduleExact();
+
+  /// Opens the system screen where the user allows exact reminders.
+  Future<void> requestExactAlarms();
+
   /// Replaces everything scheduled so far with [plan].
   Future<void> replaceAll(
     List<PlannedNotification> plan, {
@@ -105,23 +112,43 @@ class PluginNotificationScheduler implements NotificationScheduler {
   }
 
   @override
+  Future<bool> canScheduleExact() async {
+    final android = _android;
+    if (android == null) return true;
+    return await android.canScheduleExactNotifications() ?? false;
+  }
+
+  @override
+  Future<void> requestExactAlarms() async {
+    await _android?.requestExactAlarmsPermission();
+    await _android?.requestFullScreenIntentPermission();
+  }
+
+  @override
   Future<void> replaceAll(
     List<PlannedNotification> plan, {
     required String channelName,
     required String channelDescription,
   }) async {
     await _plugin.cancelAllPendingNotifications();
-    final details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        _channelId,
-        channelName,
-        channelDescription: channelDescription,
-        importance: Importance.high,
-        priority: Priority.high,
-      ),
-      iOS: const DarwinNotificationDetails(),
-    );
+    final exact = await canScheduleExact();
     for (final n in plan) {
+      // A spoken morning update opens the app over the lock screen at the
+      // chosen time, so the voice starts without a tap (Android decides
+      // whether to show it full-screen or as a heads-up).
+      final spoken = n.payload.contains('autoplay=1');
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          channelName,
+          channelDescription: channelDescription,
+          importance: Importance.max,
+          priority: Priority.max,
+          category: spoken ? AndroidNotificationCategory.alarm : null,
+          fullScreenIntent: spoken,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
       await _plugin.zonedSchedule(
         id: n.id,
         title: n.title,
@@ -129,9 +156,11 @@ class PluginNotificationScheduler implements NotificationScheduler {
         payload: n.payload,
         scheduledDate: zonedInstant(n.at, tz.local),
         notificationDetails: details,
-        // Inexact needs no exact-alarm permission; a few minutes' drift is
-        // fine for a morning update.
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        // Exact when the user allowed it; otherwise inexact (a few minutes'
+        // drift) so scheduling never throws.
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
       );
     }
   }

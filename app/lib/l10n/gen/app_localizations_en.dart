@@ -351,6 +351,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notifications are off. Turn them on to get the morning update.';
 
   @override
+  String get exactAlarmsNeeded =>
+      'To read your day aloud at exactly the chosen time, allow \"Alarms & reminders\" for this app.';
+
+  @override
+  String get allowExactAlarms => 'Allow exact time';
+
+  @override
   String get openSystemSettings => 'Open phone settings';
 
   @override

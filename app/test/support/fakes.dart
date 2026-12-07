@@ -37,6 +37,15 @@ class FakeScheduler implements NotificationScheduler {
   @override
   Future<bool> areEnabled() async => enabled;
 
+  bool exact = true;
+  bool exactRequested = false;
+
+  @override
+  Future<bool> canScheduleExact() async => exact;
+
+  @override
+  Future<void> requestExactAlarms() async => exactRequested = true;
+
   @override
   Future<void> replaceAll(
     List<PlannedNotification> plan, {

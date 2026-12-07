@@ -659,6 +659,18 @@ abstract class AppLocalizations {
   /// **'सूचना बंद आहेत. सकाळची माहिती मिळण्यासाठी त्या सुरू करा.'**
   String get notificationsDenied;
 
+  /// No description provided for @exactAlarmsNeeded.
+  ///
+  /// In mr, this message translates to:
+  /// **'निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला \"अलार्म आणि रिमाइंडर\" परवानगी द्या.'**
+  String get exactAlarmsNeeded;
+
+  /// No description provided for @allowExactAlarms.
+  ///
+  /// In mr, this message translates to:
+  /// **'अचूक वेळेची परवानगी द्या'**
+  String get allowExactAlarms;
+
   /// No description provided for @openSystemSettings.
   ///
   /// In mr, this message translates to:
