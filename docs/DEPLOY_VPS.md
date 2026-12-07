@@ -101,4 +101,4 @@ The API serves APPROVED content only (the dev profile auto-approves; this setup 
 - M38 (done): `backend/spring/deploy/` (install.sh, systemd unit, Caddyfile, env example, README); see its README for what was and was not tested.
 - M39 (done): `deploy/backup.sh`, `restore.sh`, systemd timer; restore tested on local PostgreSQL (see deploy/README.md).
 - M40 (done): `deploy/update.sh` (backup, restart, health check, rollback) and `.github/workflows/deploy-vps.yml` (manual); see deploy/README.md.
-- M41: end-to-end run on your real VPS with the staging app build (needs a server from you; I cannot create one).
+- M41 (prepared, NOT run): `deploy/FIRST_RUN.md` checklist and `deploy/verify.sh`. The run itself needs your server and domain; I cannot create one.

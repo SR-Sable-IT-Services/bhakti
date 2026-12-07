@@ -10,6 +10,7 @@ Plan and rationale: `docs/DEPLOY_VPS.md`.
 | `backup.sh`, `restore.sh` | `/opt/bhakti/` | nightly `pg_dump` + app export; restore from a dump |
 | `bhakti-backup.service/.timer` | `/etc/systemd/system/` | runs the backup at 03:15 IST |
 | `update.sh` | `/opt/bhakti/` | install a new jar: backup, restart, health check, automatic rollback |
+| `verify.sh` | run from your laptop | checks a deployed URL: health, TLS, redirect, caching headers, admin auth, closed ports, OpenAPI contract, approved content |
 | `Caddyfile` | `/etc/caddy/Caddyfile` | HTTPS for your domain, proxy to 127.0.0.1:8787 |
 
 ```bash
@@ -82,3 +83,12 @@ valid jar that cannot start (rolled back to the good jar, healthy again, exit 1)
 `actionlint` are clean; the sudo rule passes `visudo -c`. **Not run:** the workflow itself on GitHub
 (no secrets, no VPS), real systemd restarts, the sudo rule on a server, the refuse-if-backup-fails
 path, or a rollback after a schema migration.
+
+## Verifying a deployment, first run (M41)
+`FIRST_RUN.md` is the ordered checklist for the first real run. `verify.sh <url> [token]` prints
+PASS/FAIL/SKIP per check and exits 1 on any FAIL.
+Tested here against the local jar on PostgreSQL 16 over plain HTTP: all applicable checks pass; a
+wrong token and a dead port give FAILs and exit 1. It found a mistake in my own script (it used a HEAD
+request, and the backend only sets ETag/Cache-Control on GET, which is all the app uses; fixed).
+**Not run:** the HTTPS, redirect and closed-port checks (they need a real server with a certificate);
+the end-to-end run on a VPS itself.
