@@ -2,8 +2,8 @@ name: Release
 
 # Tag vX.Y.Z -> signed prod AAB -> Google Play internal track (as a draft).
 # Promotion to production stays manual in Play Console.
-# iOS/TestFlight is not wired yet: it needs iOS flavors and signing set up on
-# a Mac first (docs/RELEASE.md).
+# The iOS job uploads to TestFlight (fastlane) and skips with a warning until
+# the Apple secrets exist (docs/RELEASE.md).
 
 on:
   push:
@@ -70,3 +70,45 @@ jobs:
             --track internal \
             --release_status draft \
             --json_key_data "$PLAY_JSON"
+
+  ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      HAS_SECRETS: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8_BASE64 != '' && secrets.MATCH_GIT_URL != '' && secrets.MATCH_PASSWORD != '' }}
+    steps:
+      - name: Check secrets
+        run: |
+          [ "$HAS_SECRETS" = "true" ] || echo "::warning::iOS release skipped: Apple secrets are not configured (docs/RELEASE.md)."
+      - uses: actions/checkout@v4
+        if: env.HAS_SECRETS == 'true'
+      - uses: subosito/flutter-action@v2
+        if: env.HAS_SECRETS == 'true'
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - name: Verify
+        if: env.HAS_SECRETS == 'true'
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter analyze
+          flutter test
+      - name: Upload to TestFlight
+        if: env.HAS_SECRETS == 'true'
+        working-directory: app/ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          BUILD_NAME: ${{ github.ref_name }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          export BUILD_NAME="${BUILD_NAME#v}"
+          gem install fastlane --no-document
+          fastlane beta

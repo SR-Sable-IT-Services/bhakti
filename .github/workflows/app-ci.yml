@@ -44,3 +44,29 @@ jobs:
         with:
           name: bhakti-dev-debug-apk
           path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
+
+  ios-flavors:
+    # Keeps the generated iOS project in sync with scripts/setup_flavors.rb.
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - run: gem install xcodeproj --no-document
+      - run: ruby app/ios/scripts/setup_flavors.rb
+      - name: Project must already contain the flavors
+        run: git diff --exit-code -- app/ios
+      - name: List schemes (proves Xcode can read the project)
+        run: xcodebuild -list -project app/ios/Runner.xcodeproj
+      - name: Build dev flavor for iOS (no signing)
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter build ios --debug --flavor dev --no-codesign --dart-define-from-file=config/dev.json
