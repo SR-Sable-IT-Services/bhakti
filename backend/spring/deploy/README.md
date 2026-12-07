@@ -9,6 +9,7 @@ Plan and rationale: `docs/DEPLOY_VPS.md`.
 | `bhakti.env.example` | `/etc/bhakti.env` (600) | settings; `install.sh` fills in random passwords/tokens |
 | `backup.sh`, `restore.sh` | `/opt/bhakti/` | nightly `pg_dump` + app export; restore from a dump |
 | `bhakti-backup.service/.timer` | `/etc/systemd/system/` | runs the backup at 03:15 IST |
+| `update.sh` | `/opt/bhakti/` | install a new jar: backup, restart, health check, automatic rollback |
 | `Caddyfile` | `/etc/caddy/Caddyfile` | HTTPS for your domain, proxy to 127.0.0.1:8787 |
 
 ```bash
@@ -53,3 +54,31 @@ rejected it and approved another, stopped the app, restored, and the entries mat
 exactly; refusal without `--yes`; a truncated gzip refused; a dump with an SQL error left the data
 unchanged; retention deleted a 30-day-old file and kept others. **Not run:** the systemd timer, the
 `systemctl` stop/start path in `restore.sh`, the rsync off-site copy, and `install.sh` end to end.
+
+## Updating, by hand or from GitHub Actions (M40)
+`update.sh <new.jar>` (as root): checks the file is a bootable jar, takes a backup and refuses to
+continue if the backup fails, keeps the old jar as `bhakti.jar.prev`, restarts, waits for `/healthz`
+(90 s), and if the new version is unhealthy puts the old jar back and restarts it (exit 1). Flyway
+migrations only go forward: if a new version migrated the schema and then failed, the rolled-back jar
+may not match the schema; restore the pre-update dump with `restore.sh`.
+
+Manual: `scp build/libs/<jar> you@vps:/tmp/bhakti-new.jar && ssh you@vps sudo /opt/bhakti/update.sh /tmp/bhakti-new.jar`
+
+GitHub Actions: workflow `Deploy backend to VPS` (`.github/workflows/deploy-vps.yml`), manual
+(workflow_dispatch), choose `staging` or `production`. One-time setup:
+1. On the VPS, re-run `install.sh` with `DEPLOY_USER=deploy` (installs `update.sh` and a sudo rule that
+   allows that user to run only `/opt/bhakti/update.sh /tmp/bhakti-new.jar` as root).
+2. Make a deploy key: `ssh-keygen -t ed25519 -f deploy_key -N ''`; append `deploy_key.pub` to
+   `~deploy/.ssh/authorized_keys`.
+3. In GitHub, create Environments `staging` (and `production`, ideally with required reviewers) and add
+   secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (the private key), `VPS_KNOWN_HOSTS` (the output of
+   `ssh-keyscan <host>`, taken from a network you trust: the workflow refuses unknown hosts). Optional
+   variable `DEPLOY_HEALTH_URL` (for example `https://api-staging.example.org/healthz`).
+4. Run the workflow. It tests, builds, copies, updates and checks the public URL.
+
+Tested here: `update.sh` against the real jar and PostgreSQL 16 with a fake `systemctl` that really
+restarts the jar: a non-zip file refused; a good update (backup taken, `.prev` kept, healthy); a
+valid jar that cannot start (rolled back to the good jar, healthy again, exit 1). `shellcheck` and
+`actionlint` are clean; the sudo rule passes `visudo -c`. **Not run:** the workflow itself on GitHub
+(no secrets, no VPS), real systemd restarts, the sudo rule on a server, the refuse-if-backup-fails
+path, or a rollback after a schema migration.

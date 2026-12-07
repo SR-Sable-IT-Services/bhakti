@@ -2,7 +2,7 @@
 # Sets up the Bhakti backend on a fresh Ubuntu 24.04 VPS (phases 1-4 of docs/DEPLOY_VPS.md).
 # Idempotent: safe to run again; it never overwrites /etc/bhakti.env or the database password.
 #
-#   sudo DOMAIN=api-staging.example.org JAR=./bhakti-backend-0.1.0.jar ./install.sh
+#   sudo DOMAIN=api-staging.example.org JAR=./bhakti-backend-0.1.0.jar [DEPLOY_USER=deploy] ./install.sh
 #
 # Not covered (do by hand, see the plan): SSH hardening, DNS, copying backups off the server.
 set -euo pipefail
@@ -66,10 +66,21 @@ systemctl restart bhakti
 
 echo "== nightly backup"
 apt-get install -y -qq rsync >/dev/null
-install -m 750 -o root -g root "$HERE/backup.sh" "$HERE/restore.sh" "$APP_DIR/"
+install -m 750 -o root -g root "$HERE/backup.sh" "$HERE/restore.sh" "$HERE/update.sh" "$APP_DIR/"
 install -m 644 "$HERE/bhakti-backup.service" "$HERE/bhakti-backup.timer" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now bhakti-backup.timer >/dev/null
+
+# Optional: let the CI deploy user run exactly one command as root (see deploy/README.md).
+if [ -n "${DEPLOY_USER:-}" ]; then
+  echo "== sudo rule for $DEPLOY_USER"
+  [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || { echo "bad DEPLOY_USER" >&2; exit 1; }
+  rule="$DEPLOY_USER ALL=(root) NOPASSWD: $APP_DIR/update.sh /tmp/bhakti-new.jar"
+  printf '%s\n' "$rule" >/etc/sudoers.d/bhakti-deploy.tmp
+  visudo -cf /etc/sudoers.d/bhakti-deploy.tmp >/dev/null
+  chmod 440 /etc/sudoers.d/bhakti-deploy.tmp
+  mv /etc/sudoers.d/bhakti-deploy.tmp /etc/sudoers.d/bhakti-deploy
+fi
 
 echo "== Caddy"
 sed "s|^api-staging.example.org|$DOMAIN|" "$HERE/Caddyfile" >/etc/caddy/Caddyfile
