@@ -6,8 +6,11 @@ import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
+import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
+import 'package:bhakti/features/widget/domain/widget_days.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter/widgets.dart' show Locale;
+import 'package:intl/date_symbol_data_local.dart';
 
 /// Keeps the next `days` mornings scheduled, from cached bundles. Runs when
 /// the app opens and whenever the profile changes, so offline days still get
@@ -18,20 +21,20 @@ class MorningService {
     required this.scheduler,
     required this.clock,
     this.calendar,
+    this.widget,
   });
 
   final DailyRepository repository;
   final NotificationScheduler scheduler;
   final DateTime Function() clock;
 
-  /// Needed only for festival reminders.
+  /// Festival reminders and the widget's "next festival" line.
   final CalendarRepository? calendar;
 
+  /// Home-screen widget; kept current even when notifications are off.
+  final WidgetPublisher? widget;
+
   Future<void> reschedule(UserProfile profile, {int days = 14}) async {
-    if (!await scheduler.areEnabled()) {
-      await scheduler.cancelAll();
-      return;
-    }
     final now = clock();
     final first = BundleQuery(
       date: formatDate(now),
@@ -54,6 +57,17 @@ class MorningService {
       }
     }
     final l10n = lookupAppLocalizations(Locale(profile.lang));
+    // The background isolate has no UI to load date symbols for us.
+    await initializeDateFormatting(profile.lang);
+    final calendarDays = await _calendarDays(profile, now, days);
+    await widget?.publish(
+      buildWidgetDays(bundles: bundles, calendar: calendarDays, l10n: l10n),
+      emptyText: l10n.widgetEmpty,
+    );
+    if (!await scheduler.areEnabled()) {
+      await scheduler.cancelAll();
+      return;
+    }
     final plan = [
       ...planMorningNotifications(
         bundles: bundles,
@@ -62,11 +76,7 @@ class MorningService {
         l10n: l10n,
       ),
       if (profile.festivalReminders)
-        ...planFestivalReminders(
-          days: await _calendarDays(profile, now, days),
-          now: now,
-          l10n: l10n,
-        ),
+        ...planFestivalReminders(days: calendarDays, now: now, l10n: l10n),
     ];
     await scheduler.replaceAll(
       plan,

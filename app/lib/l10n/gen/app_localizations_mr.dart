@@ -479,4 +479,15 @@ class AppLocalizationsMr extends AppLocalizations {
   String festivalReminderBody(String tithi) {
     return 'उद्याची तिथी: $tithi';
   }
+
+  @override
+  String widgetNextFestival(String name, String date) {
+    return 'पुढील: $name, $date';
+  }
+
+  @override
+  String get widgetEmpty => 'आजचे पाहण्यासाठी भक्ती उघडा';
+
+  @override
+  String get widgetDescription => 'आजची तिथी, भविष्य आणि पुढील सण';
 }

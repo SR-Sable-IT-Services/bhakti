@@ -44,6 +44,25 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
+        <!-- Home-screen widget; the receiver below flips it to the new date
+             after midnight and survives reboots. -->
+        <receiver
+            android:name=".BhaktiWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bhakti_widget_info"/>
+        </receiver>
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetScheduledUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
         <!-- Telemetry is opt-in: Firebase must not collect anything before the
              user agrees (the app enables collection in Dart after consent). -->
         <meta-data android:name="firebase_analytics_collection_enabled" android:value="false"/>

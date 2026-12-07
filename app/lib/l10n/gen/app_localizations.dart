@@ -862,6 +862,24 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'उद्याची तिथी: {tithi}'**
   String festivalReminderBody(String tithi);
+
+  /// No description provided for @widgetNextFestival.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढील: {name}, {date}'**
+  String widgetNextFestival(String name, String date);
+
+  /// No description provided for @widgetEmpty.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजचे पाहण्यासाठी भक्ती उघडा'**
+  String get widgetEmpty;
+
+  /// No description provided for @widgetDescription.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजची तिथी, भविष्य आणि पुढील सण'**
+  String get widgetDescription;
 }
 
 class _AppLocalizationsDelegate

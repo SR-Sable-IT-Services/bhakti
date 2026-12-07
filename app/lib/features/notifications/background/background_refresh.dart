@@ -8,6 +8,7 @@ import 'package:bhakti/features/daily/data/daily_repository.dart';
 import 'package:bhakti/features/notifications/data/morning_service.dart';
 import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
 import 'package:bhakti/features/profile/data/profile_repository.dart';
+import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,6 +33,7 @@ Future<bool> runBackgroundRefresh({
   required NotificationScheduler scheduler,
   Dio? dio,
   DateTime Function()? clock,
+  WidgetPublisher? widget,
 }) async {
   try {
     await prefs
@@ -57,6 +59,7 @@ Future<bool> runBackgroundRefresh({
       scheduler: scheduler,
       clock: now,
       calendar: CalendarRepository(dio: http, prefs: prefs),
+      widget: widget ?? HomeWidgetPublisher(),
     ).reschedule(profile);
     await prefs.setString(lastRefreshKey, now().toIso8601String());
     return true;

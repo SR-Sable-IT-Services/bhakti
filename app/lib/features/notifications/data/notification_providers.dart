@@ -7,6 +7,7 @@ import 'package:bhakti/features/notifications/data/morning_service.dart';
 import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,12 +26,17 @@ final backgroundRefresherProvider = Provider<BackgroundRefresher>(
   (_) => WorkmanagerRefresher(),
 );
 
+final widgetPublisherProvider = Provider<WidgetPublisher>(
+  (_) => HomeWidgetPublisher(),
+);
+
 final morningServiceProvider = Provider<MorningService>(
   (ref) => MorningService(
     repository: ref.watch(dailyRepositoryProvider),
     scheduler: ref.watch(notificationSchedulerProvider),
     clock: ref.watch(clockProvider),
     calendar: ref.watch(calendarRepositoryProvider),
+    widget: ref.watch(widgetPublisherProvider),
   ),
 );
 
@@ -41,7 +47,10 @@ final morningSyncProvider = Provider<void>((ref) {
   final scheduler = ref.read(notificationSchedulerProvider);
   final service = ref.read(morningServiceProvider);
   final job = profile == null
-      ? scheduler.cancelAll()
+      ? Future.wait([
+          scheduler.cancelAll(),
+          ref.read(widgetPublisherProvider).clear(),
+        ])
       : service.reschedule(profile);
   unawaited(
     job.catchError((Object e) => debugPrint('Morning schedule failed: $e')),

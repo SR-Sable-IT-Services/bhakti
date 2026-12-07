@@ -423,5 +423,18 @@
         "type": "String"
       }
     }
+  },
+  "widgetNextFestival": "पुढील: {name}, {date}",
+  "widgetEmpty": "आजचे पाहण्यासाठी भक्ती उघडा",
+  "widgetDescription": "आजची तिथी, भविष्य आणि पुढील सण",
+  "@widgetNextFestival": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -8,6 +8,8 @@ import 'package:bhakti/features/calendar/presentation/calendar_screen.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/notifications/background/background_refresh.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
+import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
+import 'package:bhakti/features/widget/domain/widget_days.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +29,23 @@ CalendarDay _day(String date, {List<CalendarSpecial> specials = const []}) =>
 
 const _festival = CalendarSpecial(name: 'Lakshmi Pujan', festival: true);
 const _vrat = CalendarSpecial(name: 'Ekadashi', festival: false);
+
+class _FakeWidget implements WidgetPublisher {
+  List<WidgetDay>? published;
+  String? empty;
+
+  @override
+  Future<void> publish(
+    List<WidgetDay> days, {
+    required String emptyText,
+  }) async {
+    published = days;
+    empty = emptyText;
+  }
+
+  @override
+  Future<void> clear() async => published = const [];
+}
 
 /// Answers /v1/calendar and /v1/bundles for the background job.
 class _Server implements HttpClientAdapter {
@@ -116,6 +135,27 @@ void main() {
       expect(await reminders(on: true), 1); // only the festival on the 10th
     },
   );
+
+  test('widget is fed even when notifications are off (Marathi too)', () async {
+    SharedPreferences.setMockInitialValues({
+      'profile': '{"lang":"mr","rashi":"mesha"}',
+    });
+    final widget = _FakeWidget();
+    final scheduler = FakeScheduler(enabled: false);
+    final ok = await runBackgroundRefresh(
+      prefs: await SharedPreferences.getInstance(),
+      config: const AppConfig(flavor: Flavor.dev, apiBaseUrl: 'http://t'),
+      scheduler: scheduler,
+      dio: Dio(BaseOptions(baseUrl: 'http://t'))..httpClientAdapter = _Server(),
+      clock: () => DateTime(2026, 12, 7, 8),
+      widget: widget,
+    );
+    expect(ok, isTrue);
+    expect(widget.published, isNotNull);
+    expect(widget.empty, contains('भक्ती'));
+    expect(scheduler.scheduled, isEmpty);
+    expect(scheduler.cancelled, isTrue);
+  });
 
   Future<void> pumpScreen(WidgetTester tester, {String? month}) async {
     await tester.pumpWidget(

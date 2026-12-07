@@ -423,5 +423,18 @@
         "type": "String"
       }
     }
+  },
+  "widgetNextFestival": "Next: {name}, {date}",
+  "widgetEmpty": "Open Bhakti to load today",
+  "widgetDescription": "Today's tithi, forecast and the next festival",
+  "@widgetNextFestival": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

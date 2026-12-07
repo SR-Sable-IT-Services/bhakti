@@ -481,4 +481,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String festivalReminderBody(String tithi) {
     return 'Tithi tomorrow: $tithi';
   }
+
+  @override
+  String widgetNextFestival(String name, String date) {
+    return 'Next: $name, $date';
+  }
+
+  @override
+  String get widgetEmpty => 'Open Bhakti to load today';
+
+  @override
+  String get widgetDescription =>
+      'Today\'s tithi, forecast and the next festival';
 }
