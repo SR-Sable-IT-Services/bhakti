@@ -23,7 +23,9 @@ git -C "$ROOT" diff --exit-code --stat -- backend/spring/src/main/resources/stat
 
 JAR="$(ls "$ROOT"/backend/spring/build/libs/*.jar | grep -v plain | head -1)"
 contract() {
-  java -jar "$JAR" --server.port=$PORT "${@:2}" >/dev/null 2>&1 &
+  # In-memory database: nothing is written to the working tree.
+  SPRING_DATASOURCE_URL="jdbc:h2:mem:fullcheck$RANDOM;MODE=PostgreSQL;DB_CLOSE_DELAY=-1" \
+    java -jar "$JAR" --server.port=$PORT "${@:2}" >/dev/null 2>&1 &
   local pid=$!
   trap 'kill $pid 2>/dev/null || true' RETURN
   for _ in $(seq 60); do curl -sf "localhost:$PORT/healthz" >/dev/null && break; sleep 1; done

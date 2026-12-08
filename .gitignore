@@ -7,3 +7,8 @@
 # Built APKs are not committed (see dist/README.md)
 dist/*.apk
 dist/*.sha256
+
+# Local H2 databases created when a jar is started from here
+data/
+*.mv.db
+*.trace.db
