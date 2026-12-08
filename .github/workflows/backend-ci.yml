@@ -2,10 +2,10 @@ name: Backend CI
 
 on:
   pull_request:
-    paths: ["backend/**", "docs/api/**", ".github/workflows/backend-ci.yml"]
+    paths: ["backend/**", "docs/api/**", "admin-ui/**", "scripts/build-admin-ui.sh", ".github/workflows/backend-ci.yml"]
   push:
     branches: [main]
-    paths: ["backend/**", "docs/api/**", ".github/workflows/backend-ci.yml"]
+    paths: ["backend/**", "docs/api/**", "admin-ui/**", "scripts/build-admin-ui.sh", ".github/workflows/backend-ci.yml"]
 
 jobs:
   test:

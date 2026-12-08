@@ -128,3 +128,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M63: home-screen widget hides empty lines and reads as one sentence to TalkBack (compiles in a debug build; not seen on a launcher).
 - M64: deploy/verify.sh (with a reviewer token) warns which upcoming days lack fully approved rashi forecasts.
 - M65: scripts/full-check.sh runs every suite plus the app contract tests against the real backend jar (strict and dev mode); all pass.
+- M66: backend CI now also runs when admin-ui/ changes (before, an admin UI edit skipped the tests and the stale-build check).
