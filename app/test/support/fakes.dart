@@ -37,6 +37,17 @@ class FakeScheduler implements NotificationScheduler {
   @override
   Future<bool> areEnabled() async => enabled;
 
+  final tests = <String>[];
+
+  @override
+  Future<void> showTest({
+    required String title,
+    required String body,
+    required String route,
+    required String channelName,
+    required String channelDescription,
+  }) async => tests.add(route);
+
   bool exact = true;
   bool exactRequested = false;
 

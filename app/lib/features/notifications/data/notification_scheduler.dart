@@ -34,6 +34,15 @@ abstract class NotificationScheduler {
     required String channelDescription,
   });
   Future<void> cancelAll();
+
+  /// Shows a notification right now, so the user can see what it looks like.
+  Future<void> showTest({
+    required String title,
+    required String body,
+    required String route,
+    required String channelName,
+    required String channelDescription,
+  });
 }
 
 class PluginNotificationScheduler implements NotificationScheduler {
@@ -167,6 +176,30 @@ class PluginNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<void> cancelAll() => _plugin.cancelAllPendingNotifications();
+
+  @override
+  Future<void> showTest({
+    required String title,
+    required String body,
+    required String route,
+    required String channelName,
+    required String channelDescription,
+  }) => _plugin.show(
+    id: 1,
+    title: title,
+    body: body,
+    payload: route,
+    notificationDetails: NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        channelName,
+        channelDescription: channelDescription,
+        importance: Importance.max,
+        priority: Priority.max,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    ),
+  );
 }
 
 /// The wall-clock time [at] in [zone]. A time that does not exist that day

@@ -671,6 +671,60 @@ abstract class AppLocalizations {
   /// **'अचूक वेळेची परवानगी द्या'**
   String get allowExactAlarms;
 
+  /// No description provided for @sectionPersonal.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुमच्याबद्दल'**
+  String get sectionPersonal;
+
+  /// No description provided for @sectionReminders.
+  ///
+  /// In mr, this message translates to:
+  /// **'आठवणी'**
+  String get sectionReminders;
+
+  /// No description provided for @sectionPrivacy.
+  ///
+  /// In mr, this message translates to:
+  /// **'गोपनीयता आणि माहिती'**
+  String get sectionPrivacy;
+
+  /// No description provided for @sendTestNotification.
+  ///
+  /// In mr, this message translates to:
+  /// **'चाचणी सूचना पाठवा'**
+  String get sendTestNotification;
+
+  /// No description provided for @testNotificationTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'चाचणी सूचना'**
+  String get testNotificationTitle;
+
+  /// No description provided for @testNotificationBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुमची सकाळची सूचना अशी दिसेल. ऐकण्यासाठी टॅप करा.'**
+  String get testNotificationBody;
+
+  /// No description provided for @legendFestival.
+  ///
+  /// In mr, this message translates to:
+  /// **'सण'**
+  String get legendFestival;
+
+  /// No description provided for @legendVrat.
+  ///
+  /// In mr, this message translates to:
+  /// **'व्रत'**
+  String get legendVrat;
+
+  /// No description provided for @loadErrorHint.
+  ///
+  /// In mr, this message translates to:
+  /// **'इंटरनेट मिळताच दिवसाची माहिती दिसेल.'**
+  String get loadErrorHint;
+
   /// No description provided for @openSystemSettings.
   ///
   /// In mr, this message translates to:

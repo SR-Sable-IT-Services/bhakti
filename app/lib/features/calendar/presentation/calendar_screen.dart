@@ -138,6 +138,14 @@ class _MonthView extends StatelessWidget {
             for (final d in month.days) _DayCell(day: d, l10n: l10n),
           ],
         ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 16,
+          children: [
+            _Legend(Icons.celebration, l10n.legendFestival),
+            _Legend(Icons.spa_outlined, l10n.legendVrat),
+          ],
+        ),
         const SizedBox(height: 16),
         Text(
           l10n.calendarThisMonth,
@@ -152,6 +160,23 @@ class _MonthView extends StatelessWidget {
       ],
     );
   }
+}
+
+class _Legend extends StatelessWidget {
+  const _Legend(this.icon, this.label);
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 16, color: Theme.of(context).colorScheme.primary),
+      const SizedBox(width: 4),
+      Text(label, style: Theme.of(context).textTheme.labelMedium),
+    ],
+  );
 }
 
 class _DayCell extends StatelessWidget {
@@ -185,7 +210,27 @@ class _DayCell extends StatelessWidget {
                 : null,
           ),
           alignment: Alignment.center,
-          child: Text('${day.dayOfMonth}'),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text('${day.dayOfMonth}'),
+              ),
+              if (day.specials.isNotEmpty)
+                PositionedDirectional(
+                  end: 2,
+                  top: 1,
+                  child: ExcludeSemantics(
+                    child: Icon(
+                      day.hasFestival ? Icons.celebration : Icons.spa_outlined,
+                      size: 10,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

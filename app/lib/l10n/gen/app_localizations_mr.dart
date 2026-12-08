@@ -357,6 +357,34 @@ class AppLocalizationsMr extends AppLocalizations {
   String get allowExactAlarms => 'अचूक वेळेची परवानगी द्या';
 
   @override
+  String get sectionPersonal => 'तुमच्याबद्दल';
+
+  @override
+  String get sectionReminders => 'आठवणी';
+
+  @override
+  String get sectionPrivacy => 'गोपनीयता आणि माहिती';
+
+  @override
+  String get sendTestNotification => 'चाचणी सूचना पाठवा';
+
+  @override
+  String get testNotificationTitle => 'चाचणी सूचना';
+
+  @override
+  String get testNotificationBody =>
+      'तुमची सकाळची सूचना अशी दिसेल. ऐकण्यासाठी टॅप करा.';
+
+  @override
+  String get legendFestival => 'सण';
+
+  @override
+  String get legendVrat => 'व्रत';
+
+  @override
+  String get loadErrorHint => 'इंटरनेट मिळताच दिवसाची माहिती दिसेल.';
+
+  @override
   String get openSystemSettings => 'फोनच्या सेटिंग्ज उघडा';
 
   @override

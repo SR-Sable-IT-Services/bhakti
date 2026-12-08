@@ -191,10 +191,24 @@ class _DayViewState extends ConsumerState<DayView> {
         children: [
           picker,
           const SizedBox(height: 32),
+          ExcludeSemantics(
+            child: Icon(
+              Icons.cloud_off_outlined,
+              size: 48,
+              color: Theme.of(context).colorScheme.outline,
+            ),
+          ),
+          const SizedBox(height: 12),
           Text(
             l10n.loadError,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.loadErrorHint,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
           Center(

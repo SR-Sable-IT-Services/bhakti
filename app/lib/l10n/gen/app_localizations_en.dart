@@ -358,6 +358,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allowExactAlarms => 'Allow exact time';
 
   @override
+  String get sectionPersonal => 'You';
+
+  @override
+  String get sectionReminders => 'Reminders';
+
+  @override
+  String get sectionPrivacy => 'Privacy and data';
+
+  @override
+  String get sendTestNotification => 'Send a test notification';
+
+  @override
+  String get testNotificationTitle => 'Test notification';
+
+  @override
+  String get testNotificationBody =>
+      'This is how your morning update will look. Tap to hear it.';
+
+  @override
+  String get legendFestival => 'Festival';
+
+  @override
+  String get legendVrat => 'Observance';
+
+  @override
+  String get loadErrorHint =>
+      'The day will appear as soon as you are online again.';
+
+  @override
   String get openSystemSettings => 'Open phone settings';
 
   @override

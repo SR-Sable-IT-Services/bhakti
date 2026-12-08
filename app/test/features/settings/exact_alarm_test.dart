@@ -11,6 +11,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../support/fakes.dart';
 
 Future<FakeScheduler> _open(WidgetTester tester, {required bool exact}) async {
+  tester.view
+    ..physicalSize = const Size(800, 4000)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
     'profile': '{"lang":"en","rashi":"mesha"}',
   });
@@ -41,11 +45,6 @@ Future<FakeScheduler> _open(WidgetTester tester, {required bool exact}) async {
 void main() {
   testWidgets('asks for exact alarms when not allowed', (tester) async {
     final s = await _open(tester, exact: false);
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('exact-allow')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
     await tester.tap(find.byKey(const ValueKey('exact-allow')));
     expect(s.exactRequested, isTrue);
   });
@@ -53,5 +52,14 @@ void main() {
   testWidgets('shows nothing when exact alarms are allowed', (tester) async {
     await _open(tester, exact: true);
     expect(find.byKey(const ValueKey('exact-needed')), findsNothing);
+  });
+
+  testWidgets('test notification button sends one with autoplay route', (
+    tester,
+  ) async {
+    final s = await _open(tester, exact: true);
+    await tester.tap(find.byKey(const ValueKey('send-test')));
+    expect(s.tests, hasLength(1));
+    expect(s.tests.single, contains('autoplay=1'));
   });
 }

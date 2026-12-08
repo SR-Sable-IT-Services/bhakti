@@ -7,6 +7,7 @@ import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
 import 'package:bhakti/features/notifications/background/background_refresh.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
+import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
@@ -32,6 +33,7 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _SectionTitle(l10n.sectionPersonal),
           Text(l10n.settingsLanguage),
           const SizedBox(height: 8),
           ChoiceRow<String>(
@@ -57,6 +59,7 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (r) => controller.save(profile.copyWith(rashi: r)),
           ),
           const SizedBox(height: 16),
+          _SectionTitle(l10n.sectionReminders),
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.notifyTime),
@@ -92,6 +95,9 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 controller.save(profile.copyWith(festivalReminders: v)),
           ),
+          const _NotificationHelp(),
+          const SizedBox(height: 8),
+          _SectionTitle(l10n.sectionPrivacy),
           SwitchListTile(
             key: const ValueKey('telemetry-consent'),
             contentPadding: EdgeInsets.zero,
@@ -101,7 +107,6 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 ref.read(telemetryConsentProvider.notifier).set(enabled: v),
           ),
-          const _NotificationHelp(),
           if (ref.watch(appConfigProvider).flavor == Flavor.dev)
             const _DevServerField(),
           ListTile(
@@ -153,6 +158,26 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 /// Shows whether notifications are allowed and how to fix delivery problems.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 8),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    ),
+  );
+}
+
 class _NotificationHelp extends ConsumerStatefulWidget {
   const _NotificationHelp();
 
@@ -175,10 +200,29 @@ class _NotificationHelpState extends ConsumerState<_NotificationHelp> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         Text(
           l10n.notificationsSection,
           style: Theme.of(context).textTheme.titleSmall,
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            key: const ValueKey('send-test'),
+            onPressed: () => ref
+                .read(notificationSchedulerProvider)
+                .showTest(
+                  title: l10n.testNotificationTitle,
+                  body: l10n.testNotificationBody,
+                  route: todayRoute(
+                    formatDate(ref.read(clockProvider)()),
+                    autoplay: true,
+                  ),
+                  channelName: l10n.notifChannelName,
+                  channelDescription: l10n.notifChannelDesc,
+                ),
+            child: Text(l10n.sendTestNotification),
+          ),
         ),
         FutureBuilder<bool>(
           future: _exact,
