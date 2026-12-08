@@ -36,8 +36,8 @@ Legend: **You** = needs a decision, account or device from you. **Me** = I can d
 ## D. Product and engineering backlog (my side)
 | # | Item | Notes |
 |---|---|---|
-| D1 | Keep notification text fresh when a forecast is approved after scheduling | Today it updates on next background refresh |
-| D2 | Auto-refresh an open day when the app resumes | Pull-to-refresh exists |
+| D1 | (done in M51 partly: returning to the app re-plans notifications from fresh data) | |
+| D2 | (done in M51) | |
 | D3 | Fallback if Android blocks the full-screen launch | Currently heads-up + tap to play |
 | D4 | Onboarding polish beyond the step counter | Optional |
 | D5 | Home-screen widget polish | Optional |

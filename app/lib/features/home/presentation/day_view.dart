@@ -142,6 +142,7 @@ class _DayViewState extends ConsumerState<DayView> {
       onRashi: _setRashi,
     );
     return bundle.when(
+      skipLoadingOnReload: true,
       data: (b) {
         if (widget.autoplay && !_autoplayed) {
           _autoplayed = true;

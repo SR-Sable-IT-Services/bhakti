@@ -4,6 +4,7 @@ import 'package:bhakti/app/router.dart';
 import 'package:bhakti/app/theme.dart';
 import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
+import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
@@ -38,9 +39,27 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
   // notifications are absolute instants, so re-plan when the zone changed.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed || !_notificationsReady) return;
-    unawaited(_replanIfZoneChanged());
+    final now = ref.read(clockProvider)();
+    if (state == AppLifecycleState.paused) _pausedAt = now;
+    if (state != AppLifecycleState.resumed) return;
+    // Back after a while: the content may have changed on the server (a
+    // forecast approved meanwhile). The repository only re-fetches what is
+    // stale, so this is cheap.
+    final away = _pausedAt == null ? Duration.zero : now.difference(_pausedAt!);
+    _pausedAt = null;
+    if (away >= resumeRefreshAfter) {
+      ref
+        ..invalidate(dayBundleProvider)
+        ..invalidate(morningSyncProvider);
+    }
+    if (_notificationsReady) unawaited(_replanIfZoneChanged());
   }
+
+  DateTime? _pausedAt;
+
+  /// How long the app must have been in the background before a return
+  /// re-checks the shown day.
+  static const resumeRefreshAfter = Duration(minutes: 10);
 
   Future<void> _replanIfZoneChanged() async {
     try {

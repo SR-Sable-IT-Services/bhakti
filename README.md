@@ -113,3 +113,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M48: pull down on the day view to fetch the latest from the server (works offline too: the cached day stays).
 - M49: 'Share this day' button on the day view (date, tithi, special days, Rahu Kaal, forecast headline as plain text).
 - M50: 'This week' screen (calendar-style icon on Home) with previous/next week and a note when the outlook isn't approved yet.
+- M51: coming back to the app after 10+ minutes re-checks the open day and re-plans the morning notifications, so newly approved forecasts show up (and reach the notification text) without a manual refresh.
