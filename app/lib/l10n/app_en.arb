@@ -520,5 +520,7 @@
   "appearanceLabel": "Appearance",
   "appearanceSystem": "Same as phone",
   "appearanceLight": "Light",
-  "appearanceDark": "Dark"
+  "appearanceDark": "Dark",
+  "offlineSavedData": "You are offline. Showing information saved on {when}.",
+  "@offlineSavedData": {"placeholders": {"when": {"type": "String"}}}
 }

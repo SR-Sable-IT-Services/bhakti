@@ -1258,6 +1258,12 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'गडद'**
   String get appearanceDark;
+
+  /// No description provided for @offlineSavedData.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुम्ही ऑफलाइन आहात. {when} रोजी साठवलेली माहिती दाखवली आहे.'**
+  String offlineSavedData(String when);
 }
 
 class _AppLocalizationsDelegate

@@ -520,5 +520,7 @@
   "appearanceLabel": "दिसण्याची पद्धत",
   "appearanceSystem": "फोनप्रमाणे",
   "appearanceLight": "उजळ",
-  "appearanceDark": "गडद"
+  "appearanceDark": "गडद",
+  "offlineSavedData": "तुम्ही ऑफलाइन आहात. {when} रोजी साठवलेली माहिती दाखवली आहे.",
+  "@offlineSavedData": {"placeholders": {"when": {"type": "String"}}}
 }

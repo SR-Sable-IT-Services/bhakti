@@ -16,7 +16,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/fakes.dart';
 
-DailyBundle _bundleFor(BundleQuery q, {bool forecast = true}) => DailyBundle(
+DailyBundle _bundleFor(
+  BundleQuery q, {
+  bool forecast = true,
+  DateTime? savedAt,
+}) => DailyBundle(
+  savedAt: savedAt,
   date: q.date,
   lang: q.lang,
   rashi: q.rashi,
@@ -58,17 +63,19 @@ class Harness {
   final queries = <BundleQuery>[];
   late FakeVoice voice;
   bool Function(BundleQuery) hasForecast = (_) => true;
+  DateTime? savedAt;
   final forced = <bool>[];
   final shared = <String>[];
 }
 
 Future<Harness> pumpDay(
   WidgetTester tester, {
+  DateTime? savedAt,
   String? date,
   String lang = 'en',
   String rashi = 'karka',
 }) async {
-  final h = Harness();
+  final h = Harness()..savedAt = savedAt;
   SharedPreferences.setMockInitialValues({
     'profile': '{"lang":"$lang","rashi":"$rashi","name":"Asha"}',
   });
@@ -86,7 +93,7 @@ Future<Harness> pumpDay(
         clockProvider.overrideWithValue(() => DateTime(2026, 12, 8, 7)),
         dayBundleProvider.overrideWith((ref, q) async {
           h.queries.add(q);
-          return _bundleFor(q, forecast: h.hasForecast(q));
+          return _bundleFor(q, forecast: h.hasForecast(q), savedAt: h.savedAt);
         }),
       ],
       child: MaterialApp(
@@ -115,6 +122,20 @@ void main() {
     expect(find.text('Headline 2026-12-08 karka'), findsOneWidget);
     expect(find.textContaining('Today'), findsWidgets);
     expect(find.byKey(const ValueKey('go-today')), findsNothing);
+  });
+
+  testWidgets('a saved copy shown while offline says when it was saved', (
+    tester,
+  ) async {
+    await pumpDay(tester, savedAt: DateTime(2026, 12, 7, 18, 30));
+    expect(find.byKey(const ValueKey('offline-saved')), findsOneWidget);
+    expect(find.textContaining('You are offline'), findsOneWidget);
+    expect(find.textContaining('Dec 7'), findsOneWidget);
+  });
+
+  testWidgets('fresh data shows no offline notice', (tester) async {
+    await pumpDay(tester);
+    expect(find.byKey(const ValueKey('offline-saved')), findsNothing);
   });
 
   testWidgets('next and previous day load that date from the backend', (

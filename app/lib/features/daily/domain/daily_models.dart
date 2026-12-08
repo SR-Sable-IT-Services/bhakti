@@ -260,12 +260,13 @@ class DailyBundle {
     required this.location,
     required this.cards,
     this.audioUrl,
+    this.savedAt,
   });
 
   /// Parses a bundle. Cards with an unknown `type`, or a `version` newer than
   /// this client understands, are skipped so older apps keep working when the
   /// backend adds features.
-  factory DailyBundle.fromJson(Map<String, dynamic> json) {
+  factory DailyBundle.fromJson(Map<String, dynamic> json, {DateTime? savedAt}) {
     final cards = <DailyCard>[];
     for (final raw in json['cards'] as List<dynamic>) {
       final c = raw as Map<String, dynamic>;
@@ -292,6 +293,7 @@ class DailyBundle {
       cards: cards,
       audioUrl:
           (json['voice'] as Map<String, dynamic>?)?['audioUrl'] as String?,
+      savedAt: savedAt,
     );
   }
 
@@ -303,6 +305,10 @@ class DailyBundle {
 
   /// Server-rendered spoken summary, when the server provides one.
   final String? audioUrl;
+
+  /// Set only when the server could not be reached and an older saved copy is
+  /// shown instead: when that copy was downloaded.
+  final DateTime? savedAt;
 
   T? card<T extends DailyCard>() {
     for (final c in cards) {

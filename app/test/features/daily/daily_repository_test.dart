@@ -119,7 +119,16 @@ void main() {
   test('forceRefresh falls back to cache when offline', () async {
     await repo.getBundle(today);
     api.fail = true;
-    expect(headline(await repo.getBundle(today, forceRefresh: true)), 'net-1');
+    final b = await repo.getBundle(today, forceRefresh: true);
+    expect(headline(b), 'net-1');
+    // The copy says when it was downloaded, so the screen can tell the user.
+    expect(b.savedAt, isNotNull);
+  });
+
+  test('a copy served while the network works has no saved-at note', () async {
+    await repo.getBundle(today);
+    expect((await repo.getBundle(today)).savedAt, isNull);
+    expect((await repo.getBundle(today, forceRefresh: true)).savedAt, isNull);
   });
 
   test('offline with empty cache throws', () async {

@@ -694,4 +694,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceDark => 'Dark';
+
+  @override
+  String offlineSavedData(String when) {
+    return 'You are offline. Showing information saved on $when.';
+  }
 }

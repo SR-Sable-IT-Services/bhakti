@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **59**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **60**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -66,3 +66,4 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `appearanceSystem` | Same as phone | फोनप्रमाणे |  |
 | `appearanceLight` | Light | उजळ |  |
 | `appearanceDark` | Dark | गडद |  |
+| `offlineSavedData` | You are offline. Showing information saved on {when}. | तुम्ही ऑफलाइन आहात. {when} रोजी साठवलेली माहिती दाखवली आहे. |  |

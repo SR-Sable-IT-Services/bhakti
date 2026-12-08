@@ -134,3 +134,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M69: Settings has a "Text size" choice (Normal / Large / Extra large) that enlarges all text on top of the phone setting, capped at 2x; Marathi labels added to the review sheet.
 - M70: fresh staging APK built and delivered (no code change).
 - M71: Settings has an "Appearance" choice (Same as phone / Light / Dark); Marathi labels added to the review sheet.
+- M72: when the server is unreachable and an older saved copy is shown, the day screen says "You are offline" and when that copy was saved.

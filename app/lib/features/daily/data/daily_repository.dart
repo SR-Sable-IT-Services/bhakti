@@ -54,7 +54,12 @@ class DailyRepository {
       await cache.write(q.cacheKey, _stamped(json));
       return DailyBundle.fromJson(json);
     } on Object {
-      if (cached != null) return DailyBundle.fromJson(cached);
+      if (cached != null) {
+        return DailyBundle.fromJson(
+          cached,
+          savedAt: DateTime.tryParse('${cached[_stampKey]}'),
+        );
+      }
       rethrow;
     }
   }

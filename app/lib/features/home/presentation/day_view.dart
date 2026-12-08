@@ -12,6 +12,7 @@ import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One day's details for the profile's rashi (or another one picked here):
@@ -177,6 +178,18 @@ class _DayViewState extends ConsumerState<DayView> {
                         icon: const Icon(Icons.share_outlined),
                         label: Text(l10n.shareDay),
                       ),
+                      if (b.savedAt != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            l10n.offlineSavedData(
+                              DateFormat.MMMd(l10n.localeName)
+                                  .add_jm()
+                                  .format(b.savedAt!),
+                            ),
+                            key: const ValueKey('offline-saved'),
+                          ),
+                        ),
                       if (_voiceMissing)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
