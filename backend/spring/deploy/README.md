@@ -92,3 +92,15 @@ wrong token and a dead port give FAILs and exit 1. It found a mistake in my own 
 request, and the backend only sets ETag/Cache-Control on GET, which is all the app uses; fixed).
 **Not run:** the HTTPS, redirect and closed-port checks (they need a real server with a certificate);
 the end-to-end run on a VPS itself.
+
+## Optional: HSTS in the proxy
+
+The app sends the other security headers itself (`SecurityHeaders`). HSTS ("always use HTTPS for this site")
+belongs in the proxy, which knows it terminates HTTPS. With Caddy, inside the site block of `/etc/caddy/Caddyfile`:
+
+```
+	header Strict-Transport-Security "max-age=31536000"
+```
+
+then `sudo systemctl reload caddy`. Do it only once HTTPS works for good, because browsers will refuse plain HTTP
+for a year afterwards. I have not run this against a real Caddy; `verify.sh` shows a WARN until the header is there.

@@ -56,6 +56,14 @@ else
   bad "admin page is missing security headers (CSP, X-Frame-Options, nosniff)"
 fi
 
+if [ "$scheme" = https ]; then
+  if curl -s -D - -o /dev/null -m 15 "$base/healthz" | grep -qi '^strict-transport-security:'; then
+    pass "HSTS header present"
+  else
+    echo "WARN  no Strict-Transport-Security header (optional: add it in the proxy, see deploy/README.md)"
+  fi
+fi
+
 [ "$(code "$base/admin/api/status")" = 401 ] && pass "admin API refuses requests without a token" \
   || bad "admin API does not answer 401 without a token (is it open?)"
 if [ -n "$token" ]; then
