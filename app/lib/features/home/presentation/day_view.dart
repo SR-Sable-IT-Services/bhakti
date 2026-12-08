@@ -113,6 +113,19 @@ class _DayViewState extends ConsumerState<DayView> {
     if (mounted) setState(() => _speaking = false);
   }
 
+  /// Pull to refresh: asks the server again, keeping what is shown when
+  /// offline.
+  Future<void> _refresh(BundleQuery query) async {
+    try {
+      await ref
+          .read(dailyRepositoryProvider)
+          .getBundle(query, forceRefresh: true);
+    } on Object {
+      // Offline: the cached copy stays on screen.
+    }
+    ref.invalidate(dayBundleProvider(query));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -137,43 +150,47 @@ class _DayViewState extends ConsumerState<DayView> {
           });
         }
         final hasForecast = b.card<RashiPredictionCard>() != null;
-        return ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            picker,
-            ...dayWidgets(
-              b,
-              afterHero: Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ListenButton(
-                      speaking: _speaking,
-                      onPressed: _speaking ? _stop : () => _speak(b),
-                    ),
-                    if (_voiceMissing)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(
-                          l10n.voiceUnavailable,
-                          key: const ValueKey('voice-missing'),
-                        ),
+        return RefreshIndicator(
+          onRefresh: () => _refresh(query),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(16),
+            children: [
+              picker,
+              ...dayWidgets(
+                b,
+                afterHero: Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ListenButton(
+                        speaking: _speaking,
+                        onPressed: _speaking ? _stop : () => _speak(b),
                       ),
-                    if (!hasForecast)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Text(
-                          l10n.noForecastYet,
-                          key: const ValueKey('no-forecast'),
-                          style: Theme.of(context).textTheme.bodyLarge,
+                      if (_voiceMissing)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            l10n.voiceUnavailable,
+                            key: const ValueKey('voice-missing'),
+                          ),
                         ),
-                      ),
-                  ],
+                      if (!hasForecast)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            l10n.noForecastYet,
+                            key: const ValueKey('no-forecast'),
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
       loading: () => ListView(

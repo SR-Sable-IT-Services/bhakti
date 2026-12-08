@@ -1,9 +1,13 @@
 import 'package:bhakti/app/theme.dart';
+import 'package:bhakti/features/daily/data/bundle_cache.dart';
+import 'package:bhakti/features/daily/data/daily_api.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
+import 'package:bhakti/features/daily/data/daily_repository.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/home/presentation/day_view.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -34,10 +38,27 @@ DailyBundle _bundleFor(BundleQuery q, {bool forecast = true}) => DailyBundle(
   ],
 );
 
+class _RecordingRepo extends DailyRepository {
+  _RecordingRepo(DailyApi api, BundleCache cache, this.forced)
+    : super(api: api, cache: cache);
+
+  final List<bool> forced;
+
+  @override
+  Future<DailyBundle> getBundle(
+    BundleQuery q, {
+    bool forceRefresh = false,
+  }) async {
+    forced.add(forceRefresh);
+    throw DioException(requestOptions: RequestOptions());
+  }
+}
+
 class Harness {
   final queries = <BundleQuery>[];
   late FakeVoice voice;
   bool Function(BundleQuery) hasForecast = (_) => true;
+  final forced = <bool>[];
 }
 
 Future<Harness> pumpDay(
@@ -57,6 +78,9 @@ Future<Harness> pumpDay(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         voiceServiceProvider.overrideWithValue(h.voice),
+        dailyRepositoryProvider.overrideWithValue(
+          _RecordingRepo(DailyApi(Dio()), PrefsBundleCache(prefs), h.forced),
+        ),
         clockProvider.overrideWithValue(() => DateTime(2026, 12, 8, 7)),
         dayBundleProvider.overrideWith((ref, q) async {
           h.queries.add(q);
@@ -202,5 +226,17 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('next-day')));
     await tester.pumpAndSettle();
     expect(h.voice.stops, greaterThan(before));
+  });
+
+  testWidgets('pull down asks the server again and keeps the day on screen', (
+    tester,
+  ) async {
+    final h = await pumpDay(tester);
+    final before = h.queries.length;
+    await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+    expect(h.forced, [true]);
+    expect(h.queries.length, greaterThan(before));
+    expect(find.textContaining('Headline'), findsWidgets);
   });
 }
