@@ -18,6 +18,7 @@ class AppConfig {
     this.firebase,
     this.privacyPolicyUrl = '',
     this.supportEmail = '',
+    this.fullScreenReminder = true,
   });
 
   factory AppConfig.fromEnvironment() => AppConfig(
@@ -31,6 +32,12 @@ class AppConfig {
     // default.
     // ignore: avoid_redundant_argument_values
     supportEmail: const String.fromEnvironment('SUPPORT_EMAIL'),
+    // Compile-time define; the lint mistakes the default for a redundant value.
+    // ignore: avoid_redundant_argument_values
+    fullScreenReminder: const bool.fromEnvironment(
+      'FULL_SCREEN_REMINDER',
+      defaultValue: true,
+    ),
     firebase: FirebaseSettings.fromValues(
       apiKey: const String.fromEnvironment('FIREBASE_API_KEY'),
       appId: const String.fromEnvironment('FIREBASE_APP_ID'),
@@ -46,6 +53,12 @@ class AppConfig {
   /// hidden while its value is empty.
   final String privacyPolicyUrl;
   final String supportEmail;
+
+  /// Whether the spoken morning reminder may open the app over the lock
+  /// screen. Play restricts the permission behind it; the prod build turns it
+  /// off (config/prod.json) and its manifest drops the permission, leaving a
+  /// normal notification whose tap starts the voice.
+  final bool fullScreenReminder;
 
   /// Null when Firebase is not configured for this flavor.
   final FirebaseSettings? firebase;

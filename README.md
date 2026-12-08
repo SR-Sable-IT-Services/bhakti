@@ -121,3 +121,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M56: admin UI History and Tools screens, accessibility scan (0 serious), old admin page removed; backend GET /admin/api/activity.
 - M57: the backend serves the privacy policy at /privacy (needs BHAKTI_PRIVACY_OPERATOR / _EMAIL / _LOG_DAYS; 404 until set); verify.sh checks it.
 - M58: docs/store/play-declarations.md: Play permission declarations, data-safety answers and the risk of the full-screen-intent permission.
+- M59: prod build drops the full-screen lock-screen permission (FULL_SCREEN_REMINDER=false + prod manifest) and the unused advertising-ID permissions; dev/staging keep full-screen. Verified in the built prod APK.

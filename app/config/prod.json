@@ -5,6 +5,7 @@
   "FIREBASE_APP_ID": "",
   "FIREBASE_PROJECT_ID": "",
   "FIREBASE_SENDER_ID": "",
+  "FULL_SCREEN_REMINDER": "false",
   "PRIVACY_POLICY_URL": "",
   "SUPPORT_EMAIL": ""
 }

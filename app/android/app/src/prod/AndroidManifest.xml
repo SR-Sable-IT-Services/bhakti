@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Production does not ask for the full-screen permission: Play restricts it to
+         calling and alarm apps, and config/prod.json sets FULL_SCREEN_REMINDER=false.
+         The spoken reminder is then a normal notification; tapping it starts the voice.
+         To bring it back, delete this line and set the config value to "true". -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove"/>
+</manifest>

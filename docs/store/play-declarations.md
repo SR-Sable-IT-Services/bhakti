@@ -11,7 +11,7 @@ changes, so re-read the live forms before answering. Package: `com.sablesit.bhak
 | `RECEIVE_BOOT_COMPLETED` | Re-plan the morning notification after a reboot (flutter_local_notifications) | No |
 | `WAKE_LOCK` | Let the notification wake the screen at the chosen time | No |
 | `SCHEDULE_EXACT_ALARM` | Fire the morning notification at the exact minute the user picked | **Yes, declaration** |
-| `USE_FULL_SCREEN_INTENT` | Open the app over the lock screen so the spoken summary starts without a tap | **Yes, declaration, and the highest rejection risk** |
+| `USE_FULL_SCREEN_INTENT` | Open the app over the lock screen so the spoken summary starts without a tap | **Dev/staging only.** Removed from prod (section 3) |
 
 ## 2. Exact alarms (`SCHEDULE_EXACT_ALARM`)
 - Since Android 14 it is **off by default** for new installs; the user grants "Alarms & reminders"
@@ -29,16 +29,17 @@ changes, so re-read the live forms before answering. Package: `com.sablesit.bhak
 
 ## 3. Full-screen intent (`USE_FULL_SCREEN_INTENT`)
 - Since Android 14 Google Play **revokes it by default for apps that are not calling or alarm
-  apps**, and the user may also turn it off. The app treats it as best-effort: without it the
-  notification is a normal heads-up and tapping it starts the voice.
-- Suggested wording (only if the form lets you declare it):
+  apps**, and the user may also turn it off. A morning-update app is not a calling or alarm app, so
+  expect a refusal.
+- **Decision implemented in M59:** the **prod** build does not request it. `config/prod.json` sets
+  `FULL_SCREEN_REMINDER=false` and `app/android/app/src/prod/AndroidManifest.xml` removes the
+  permission (checked in the built APK with `aapt2 dump permissions`). The reminder is then a
+  loud alarm-style notification; **tapping it starts the voice**. Dev and staging keep full-screen,
+  so you can still test the hands-free behaviour on your phone.
+- To bring it back for prod: delete the line in `src/prod/AndroidManifest.xml`, set
+  `"FULL_SCREEN_REMINDER": "true"` in `config/prod.json`, and answer the Play declaration with:
   > A user-scheduled daily reminder that reads the day's summary aloud at the chosen time, shown
   > full-screen over the lock screen like an alarm.
-- Risk: **high.** A morning-update app is not a calling or alarm app. Plan for refusal:
-  1. Keep the code as is (it already degrades to a heads-up notification), and
-  2. If Play rejects the declaration, delete the `USE_FULL_SCREEN_INTENT` line from the manifest and
-     set `fullScreenIntent: false` in `notification_scheduler.dart`, then release again.
-  Decide before the first production upload so the first review is not delayed.
 
 ## 4. Data safety (as of no analytics, no accounts)
 | Question | Answer |
@@ -63,10 +64,18 @@ changes, so re-read the live forms before answering. Package: `com.sablesit.bhak
   disclaimer (not advice). Do not add medical or investment promises.
 - AI-generated content: Play may ask. Answer honestly: forecast text can be drafted by an AI model
   and is reviewed and approved by a person before it is shown (the admin approval flow).
-- Foreground services, background location, SMS, call log, accessibility: none used.
+- Foreground services: the app never starts one, but libraries add `FOREGROUND_SERVICE` and
+  `FOREGROUND_SERVICE_SHORT_SERVICE` (WorkManager) to the merged manifest. If Play's foreground
+  service form appears, answer that the app has no foreground service of its own; if it insists,
+  tell me and I will remove the permissions and test background refresh again.
+- Advertising ID: the Firebase libraries add `AD_ID` and two ad-services permissions; M59 removes
+  them in the main manifest (no ads, no attribution), so the Advertising ID answer is **No**.
+- Other library permissions in the APK: `ACCESS_NETWORK_STATE`, `VIBRATE`, an install-referrer
+  permission and an internal receiver permission: none need a declaration.
+- Background location, SMS, call log, accessibility: none used.
 
 ## 6. What to do before the first upload
-- [ ] Decide whether to keep `USE_FULL_SCREEN_INTENT` (section 3).
+- [ ] Confirm the prod build asks for no full-screen permission (`aapt2 dump permissions app-prod-release.apk`).
 - [ ] Publish `/privacy` and test the link on a phone.
 - [ ] Test the exact-alarm flow on Android 13 and 14+ phones (nothing is verified on a device yet).
 - [ ] Fill the Data safety form from section 4 and re-read it against the live app.

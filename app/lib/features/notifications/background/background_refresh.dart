@@ -76,10 +76,13 @@ void backgroundDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     DartPluginRegistrant.ensureInitialized();
     final prefs = await SharedPreferences.getInstance();
+    final config = AppConfig.fromEnvironment();
     final ok = await runBackgroundRefresh(
       prefs: prefs,
-      config: AppConfig.fromEnvironment(),
-      scheduler: PluginNotificationScheduler(),
+      config: config,
+      scheduler: PluginNotificationScheduler(
+        fullScreen: config.fullScreenReminder,
+      ),
     );
     return ok;
   });

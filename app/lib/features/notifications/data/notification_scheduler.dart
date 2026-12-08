@@ -46,11 +46,16 @@ abstract class NotificationScheduler {
 }
 
 class PluginNotificationScheduler implements NotificationScheduler {
-  PluginNotificationScheduler([FlutterLocalNotificationsPlugin? plugin])
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  PluginNotificationScheduler({
+    FlutterLocalNotificationsPlugin? plugin,
+    this.fullScreen = true,
+  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+
+  /// Spoken reminders open over the lock screen (see AppConfig).
+  final bool fullScreen;
 
   final FlutterLocalNotificationsPlugin _plugin;
-  static const _channelId = 'morning_update';
+  static const channelId = 'morning_update';
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
       .resolvePlatformSpecificImplementation<
@@ -130,7 +135,7 @@ class PluginNotificationScheduler implements NotificationScheduler {
   @override
   Future<void> requestExactAlarms() async {
     await _android?.requestExactAlarmsPermission();
-    await _android?.requestFullScreenIntentPermission();
+    if (fullScreen) await _android?.requestFullScreenIntentPermission();
   }
 
   @override
@@ -145,16 +150,12 @@ class PluginNotificationScheduler implements NotificationScheduler {
       // A spoken morning update opens the app over the lock screen at the
       // chosen time, so the voice starts without a tap (Android decides
       // whether to show it full-screen or as a heads-up).
-      final spoken = n.payload.contains('autoplay=1');
       final details = NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channelId,
-          channelName,
+        android: reminderAndroidDetails(
+          spoken: n.payload.contains('autoplay=1'),
+          fullScreen: fullScreen,
+          channelName: channelName,
           channelDescription: channelDescription,
-          importance: Importance.max,
-          priority: Priority.max,
-          category: spoken ? AndroidNotificationCategory.alarm : null,
-          fullScreenIntent: spoken,
         ),
         iOS: const DarwinNotificationDetails(),
       );
@@ -191,7 +192,7 @@ class PluginNotificationScheduler implements NotificationScheduler {
     payload: route,
     notificationDetails: NotificationDetails(
       android: AndroidNotificationDetails(
-        _channelId,
+        channelId,
         channelName,
         channelDescription: channelDescription,
         importance: Importance.max,
@@ -207,3 +208,20 @@ class PluginNotificationScheduler implements NotificationScheduler {
 /// takes the first occurrence, so the notification never fires twice.
 tz.TZDateTime zonedInstant(DateTime at, tz.Location zone) =>
     tz.TZDateTime(zone, at.year, at.month, at.day, at.hour, at.minute);
+
+/// How a morning notification looks on Android. A spoken one is an alarm-style
+/// notification, and opens full-screen only when [fullScreen] is allowed.
+AndroidNotificationDetails reminderAndroidDetails({
+  required bool spoken,
+  required bool fullScreen,
+  required String channelName,
+  required String channelDescription,
+}) => AndroidNotificationDetails(
+  PluginNotificationScheduler.channelId,
+  channelName,
+  channelDescription: channelDescription,
+  importance: Importance.max,
+  priority: Priority.max,
+  category: spoken ? AndroidNotificationCategory.alarm : null,
+  fullScreenIntent: spoken && fullScreen,
+);

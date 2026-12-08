@@ -13,7 +13,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 final notificationSchedulerProvider = Provider<NotificationScheduler>(
-  (_) => PluginNotificationScheduler(),
+  (ref) => PluginNotificationScheduler(
+    fullScreen: ref.watch(appConfigProvider).fullScreenReminder,
+  ),
 );
 
 final voiceServiceProvider = Provider<VoiceService>(
