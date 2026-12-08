@@ -126,3 +126,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M61: scripts/marathi-review.py generates docs/MARATHI_REVIEW.md, a table of the 51 Marathi strings written since M41 for a native speaker to check.
 - M62: onboarding polish: the system back button steps back instead of exiting, and a double tap on Finish saves only once.
 - M63: home-screen widget hides empty lines and reads as one sentence to TalkBack (compiles in a debug build; not seen on a launcher).
+- M64: deploy/verify.sh (with a reviewer token) warns which upcoming days lack fully approved rashi forecasts.

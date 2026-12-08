@@ -53,6 +53,23 @@ if [ -n "$token" ]; then
     && pass "admin API accepts the reviewer token" || bad "admin API rejects the reviewer token"
   [ "$(code -H "Authorization: Bearer wrong-token-000000" "$base/admin/api/status")" = 401 ] \
     && pass "admin API rejects a wrong token" || bad "admin API accepts a wrong token"
+  # Content readiness: users only see approved forecasts, so warn when days ahead are not fully approved.
+  if command -v python3 >/dev/null; then
+    cov="$(curl -s -m 15 -H "Authorization: Bearer $token" "$base/admin/api/status" | python3 -c '
+import json, sys
+try:
+    s = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+gaps = [c["key"] for c in s.get("coverage", []) if c["period"] == "day" and c["approved"] < c["of"]]
+print("ok" if not gaps else "gaps " + ", ".join(gaps))
+' 2>/dev/null || true)"
+    case "$cov" in
+      ok) pass "all upcoming days have approved forecasts for every rashi" ;;
+      gaps*) echo "WARN  days without full approved forecasts: ${cov#gaps }  (users see the Panchang but no rashi text; approve in /admin)" ;;
+      *) skip "coverage check (status response not readable)" ;;
+    esac
+  fi
 else
   skip "admin token checks (no token given)"
 fi
