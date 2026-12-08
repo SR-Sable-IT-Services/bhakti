@@ -156,3 +156,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M91: PRIVACY_POLICY_URL set to https://products.quantum-stack.com/privacy in prod and staging config (the page answers 404 until BHAKTI_PRIVACY_* are set on the server). Preflight now has one blocker left in the config: SUPPORT_EMAIL.
 - M92: store listing text (Marathi and English) now mentions the week outlook, calendar, widget, sharing, large text, dark mode and offline use; notes updated (privacy URL set, screenshots predate the newer settings).
 - M93: removed a database file that `scripts/full-check.sh` had committed by accident in M65 (dev-profile forecasts only); the script now uses an in-memory database, and data/ and *.mv.db are git-ignored. Full check re-run: passes and leaves the tree clean.
+- M94: untracked a generated Gradle problems report (app/android/build/...) that had been committed by accident, and git-ignored that folder. Nothing else generated is tracked.
