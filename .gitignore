@@ -3,3 +3,7 @@
 .vscode/
 .fvm/
 *.iml
+
+# Built APKs are not committed (see dist/README.md)
+dist/*.apk
+dist/*.sha256
