@@ -153,3 +153,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M88: the public API now rejects dates and months outside 1950–2100 with a 400 (before, any year up to 9999 was computed); documented in openapi.yaml, covered by tests.
 - M89: deploy/dev-run.sh rotates its log at each start (over 20 MB moves aside; moved-aside logs older than BHAKTI_PRIVACY_LOG_DAYS are deleted), so the nohup log cannot grow forever or outlive the retention the privacy page states.
 - M90: `dev-run.sh rotate` rotates the log while the server runs (copy and empty in place), for a daily cron entry; documented in deploy/README.md. Tested with a live writer.
+- M91: PRIVACY_POLICY_URL set to https://products.quantum-stack.com/privacy in prod and staging config (the page answers 404 until BHAKTI_PRIVACY_* are set on the server). Preflight now has one blocker left in the config: SUPPORT_EMAIL.
