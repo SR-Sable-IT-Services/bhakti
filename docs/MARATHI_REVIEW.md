@@ -1,0 +1,60 @@
+# Marathi wording review
+
+Strings added or changed since commit `5623626`: **51**. They were written by an AI assistant,
+not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
+placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
+the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
+
+| Key | English | Marathi | Correction / OK? |
+|---|---|---|---|
+| `pickDate` | Choose a date | तारीख निवडा |  |
+| `exactAlarmsNeeded` | To read your day aloud at exactly the chosen time, allow "Alarms & reminders" for this app. | निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला "अलार्म आणि रिमाइंडर" परवानगी द्या. |  |
+| `allowExactAlarms` | Allow exact time | अचूक वेळेची परवानगी द्या |  |
+| `sectionPersonal` | You | तुमच्याबद्दल |  |
+| `sectionReminders` | Reminders | आठवणी |  |
+| `sectionPrivacy` | Privacy and data | गोपनीयता आणि माहिती |  |
+| `sendTestNotification` | Send a test notification | चाचणी सूचना पाठवा |  |
+| `testNotificationTitle` | Test notification | चाचणी सूचना |  |
+| `testNotificationBody` | This is how your morning update will look. Tap to hear it. | तुमची सकाळची सूचना अशी दिसेल. ऐकण्यासाठी टॅप करा. |  |
+| `legendFestival` | Festival | सण |  |
+| `legendVrat` | Observance | व्रत |  |
+| `loadErrorHint` | The day will appear as soon as you are online again. | इंटरनेट मिळताच दिवसाची माहिती दिसेल. |  |
+| `onboardingStep` | Step {n} of {total} | पायरी {n} / {total} |  |
+| `shareDay` | Share this day | हा दिवस शेअर करा |  |
+| `weekScreenTitle` | This week | हा आठवडा |  |
+| `prevWeek` | Previous week | मागील आठवडा |  |
+| `nextWeek` | Next week | पुढील आठवडा |  |
+| `noWeeklyYet` | This week's outlook is not ready yet. Check again soon. | या आठवड्याचे भविष्य अजून तयार नाही. थोड्या वेळाने पुन्हा पाहा. |  |
+| `labelNakshatra` | Nakshatra | नक्षत्र |  |
+| `labelYoga` | Yoga | योग |  |
+| `labelKarana` | Karana | करण |  |
+| `labelMonth` | Month | मास |  |
+| `labelMoonSign` | Moon sign | चंद्र रास |  |
+| `labelSunrise` | Sunrise | सूर्योदय |  |
+| `labelSunset` | Sunset | सूर्यास्त |  |
+| `labelBrahma` | Brahma muhurta | ब्रह्म मुहूर्त |  |
+| `labelAbhijit` | Abhijit muhurta | अभिजित मुहूर्त |  |
+| `labelRahu` | Rahu Kaal | राहूकाळ |  |
+| `labelYamaganda` | Yamaganda | यमगंड |  |
+| `labelGulika` | Gulika kaal | गुलिक काळ |  |
+| `groupGoodTimes` | Good times | शुभ वेळा |  |
+| `groupAvoidTimes` | Times to avoid | टाळण्याच्या वेळा |  |
+| `labelCareer` | Work | कामकाज |  |
+| `labelMoney` | Money | आर्थिक |  |
+| `labelHealth` | Wellbeing | आरोग्य |  |
+| `labelRelations` | Relationships | नातेसंबंध |  |
+| `labelLuckyColour` | Lucky colour | शुभ रंग |  |
+| `labelLuckyNumber` | Lucky number | शुभ अंक |  |
+| `labelCaution` | Caution | सावधानता |  |
+| `todayListenLong` | Listen to today's guidance | आजचे मार्गदर्शन ऐका |  |
+| `todayStopLong` | Stop listening | ऐकणे थांबवा |  |
+| `todayPlaying` | Playing… | ऐकवत आहे… |  |
+| `dayToday` | Today | आज |  |
+| `dayTomorrow` | Tomorrow | उद्या |  |
+| `dayYesterday` | Yesterday | काल |  |
+| `prevDay` | Previous day | मागील दिवस |  |
+| `nextDay` | Next day | पुढील दिवस |  |
+| `rashiPicker` | Choose a rashi | राशी निवडा |  |
+| `noForecastYet` | The forecast for this date is not ready yet. The Panchang for the day is shown below. | या दिवसाचे राशीभविष्य अजून तयार नाही. दिवसाचे पंचांग खाली दिले आहे. |  |
+| `voiceTithiOnDay` | On this day it is {paksha}, {tithi}, nakshatra {nakshatra}. | या दिवशी {paksha}, {tithi}, नक्षत्र {nakshatra} आहे. |  |
+| `voiceSpecialsOnDay` | Special: {names}. | विशेष: {names}. |  |
