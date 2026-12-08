@@ -393,6 +393,19 @@ class AppLocalizationsMr extends AppLocalizations {
   String get shareDay => 'हा दिवस शेअर करा';
 
   @override
+  String get weekScreenTitle => 'हा आठवडा';
+
+  @override
+  String get prevWeek => 'मागील आठवडा';
+
+  @override
+  String get nextWeek => 'पुढील आठवडा';
+
+  @override
+  String get noWeeklyYet =>
+      'या आठवड्याचे भविष्य अजून तयार नाही. थोड्या वेळाने पुन्हा पाहा.';
+
+  @override
   String get openSystemSettings => 'फोनच्या सेटिंग्ज उघडा';
 
   @override

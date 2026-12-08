@@ -737,6 +737,30 @@ abstract class AppLocalizations {
   /// **'हा दिवस शेअर करा'**
   String get shareDay;
 
+  /// No description provided for @weekScreenTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'हा आठवडा'**
+  String get weekScreenTitle;
+
+  /// No description provided for @prevWeek.
+  ///
+  /// In mr, this message translates to:
+  /// **'मागील आठवडा'**
+  String get prevWeek;
+
+  /// No description provided for @nextWeek.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढील आठवडा'**
+  String get nextWeek;
+
+  /// No description provided for @noWeeklyYet.
+  ///
+  /// In mr, this message translates to:
+  /// **'या आठवड्याचे भविष्य अजून तयार नाही. थोड्या वेळाने पुन्हा पाहा.'**
+  String get noWeeklyYet;
+
   /// No description provided for @openSystemSettings.
   ///
   /// In mr, this message translates to:

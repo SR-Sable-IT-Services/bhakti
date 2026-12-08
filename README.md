@@ -112,3 +112,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M47: cached days are re-checked (15 min when the day had no forecast yet, 6 h otherwise), so a forecast you approve later shows up without reinstalling; offline still falls back to the cache.
 - M48: pull down on the day view to fetch the latest from the server (works offline too: the cached day stays).
 - M49: 'Share this day' button on the day view (date, tithi, special days, Rahu Kaal, forecast headline as plain text).
+- M50: 'This week' screen (calendar-style icon on Home) with previous/next week and a note when the outlook isn't approved yet.

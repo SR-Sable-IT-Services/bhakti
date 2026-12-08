@@ -395,6 +395,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareDay => 'Share this day';
 
   @override
+  String get weekScreenTitle => 'This week';
+
+  @override
+  String get prevWeek => 'Previous week';
+
+  @override
+  String get nextWeek => 'Next week';
+
+  @override
+  String get noWeeklyYet =>
+      'This week\'s outlook is not ready yet. Check again soon.';
+
+  @override
   String get openSystemSettings => 'Open phone settings';
 
   @override
