@@ -149,3 +149,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M84: browser security headers on every response (nosniff, no framing, no referrer) and a content security policy on /admin; admin UI re-tested in a real browser against the jar. Also fixed two timing/name problems in the admin e2e test itself (it did not wait for the Browse page before typing a date, and assumed the reviewer was called Asha).
 - M85: deploy/verify.sh checks that the admin page carries the security headers and CSP (it fails on the older jar and passes on the new one), so a proxy that strips them is noticed.
 - M86: deploy/README.md explains adding HSTS in the proxy (optional, untested against a real Caddy); verify.sh WARNs on HTTPS targets until it is there.
+- M87: tried malformed requests against the running jar (bad dates, rashis, cities, huge ranges, path tricks): all clean 4xx, no 500s or logged errors; locked in as BadInputTest.
