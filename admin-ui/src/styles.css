@@ -1,5 +1,5 @@
 :root {
-  --saffron: #e65100;
+  --saffron: #bf360c; /* white text on it: 6.2:1 */
   --ink: #222;
   --muted: #666;
   --line: #ddd;
@@ -32,6 +32,7 @@ kbd { font: 0.75rem monospace; border: 1px solid currentColor; border-radius: 4p
 .top { display: flex; align-items: center; gap: 1rem; padding: 0.4rem 1rem; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; min-width: 0; }
 .top nav a { padding: 0.7rem 0.9rem; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.page-title { font-size: 1.3rem; margin: 0 0 0.8rem; }
 .top nav a.active { background: #ffe0b2; font-weight: 600; }
 
 .login { max-width: 24rem; margin: 3rem auto; padding: 1rem; }
@@ -54,7 +55,7 @@ kbd { font: 0.75rem monospace; border: 1px solid currentColor; border-radius: 4p
 
 .review { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem; align-items: start; }
 .queue { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem; position: sticky; top: 0.5rem; max-height: calc(100vh - 1rem); overflow: auto; }
-.queue h3 { font-size: 0.95rem; margin: 1rem 0 0.3rem; }
+.queue h2 { font-size: 0.95rem; margin: 1rem 0 0.3rem; }
 .queue ul { list-style: none; margin: 0; padding: 0; }
 .queue li a { display: block; padding: 0.7rem 0.6rem; border-radius: 8px; color: var(--ink); text-decoration: none; min-height: 44px; }
 .queue li a[aria-current='true'] { background: #ffe0b2; font-weight: 600; }
@@ -99,3 +100,18 @@ fieldset input, fieldset textarea { color: var(--ink); font-size: 1rem; }
 .item .actions { position: static; border: 0; padding: 0; margin-top: 0.4rem; }
 .empty { color: var(--muted); }
 details { margin-bottom: 0.8rem; }
+
+.tools section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
+.check { display: flex; gap: 0.5rem; align-items: center; }
+.check input { min-height: auto; width: 1.2rem; height: 1.2rem; }
+.history-table { width: 100%; border-collapse: collapse; background: #fff; }
+.history-table caption { text-align: left; padding: 0.4rem 0; }
+.history-table th, .history-table td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.history-table tr.reject td:nth-child(3) { color: var(--bad); }
+.history-table tr.approve td:nth-child(3) { color: var(--ok); }
+.history ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+@media (max-width: 900px) {
+  .history-table thead { position: absolute; left: -9999px; }
+  .history-table tr { display: block; border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+  .history-table td { display: block; border: 0; padding: 0.1rem 0.6rem; }
+}

@@ -114,6 +114,25 @@ public class AdminController {
         return statusService.status(days);
     }
 
+    /** Recent review activity (who edited, approved or rejected what), newest first. */
+    @GetMapping("/activity")
+    public Map<String, Object> activity(@RequestParam(defaultValue = "50") int limit) {
+        if (limit < 1 || limit > 200) throw new IllegalArgumentException("limit must be 1..200");
+        List<ObjectNode> events = new java.util.ArrayList<>(forecasts.activity(200));
+        for (DinviseshItem i : dinvishesh.recentlyReviewed()) {
+            ObjectNode n = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode();
+            n.put("type", "dinvishesh");
+            n.put("at", i.getReviewedAt().toString());
+            n.put("by", i.getReviewedBy());
+            n.put("action", DinviseshItem.APPROVED.equals(i.getStatus()) ? "approve" : "reject");
+            n.put("id", i.getId());
+            n.put("monthDay", i.getMonthDay());
+            events.add(n);
+        }
+        events.sort((x, y) -> y.get("at").asText().compareTo(x.get("at").asText()));
+        return Map.of("events", events.size() > limit ? events.subList(0, limit) : events);
+    }
+
     // ---- voice -------------------------------------------------------------------
 
     /** Renders audio for approved days. Body: {from?, days?, locations?, maxNew?}. */

@@ -79,6 +79,11 @@ public class DinviseshService {
         return repo.findByStatusOrderByMonthDayAscKindAsc(status);
     }
 
+    @Transactional(readOnly = true)
+    public List<DinviseshItem> recentlyReviewed() {
+        return repo.findTop200ByReviewedAtIsNotNullOrderByReviewedAtDesc();
+    }
+
     @Transactional
     public DinviseshItem approve(String id, String reviewer) {
         return decide(id, reviewer, DinviseshItem.APPROVED);

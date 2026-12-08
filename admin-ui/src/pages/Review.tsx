@@ -124,13 +124,13 @@ export function Review() {
         )}
         {[...byDate.entries()].map(([group, entries]) => (
           <section key={group}>
-            <h3>
+            <h2>
               {entries[0].period === 'week' ? 'Week of ' : ''}
               {entries[0].key}
               <button className="small" onClick={() => void approveDate(entries[0].key)}>
                 Approve all ({entries.filter((e) => !e.errors?.length).length})
               </button>
-            </h3>
+            </h2>
             <ul>
               {entries.map((e) => (
                 <li key={idOf(e)}>

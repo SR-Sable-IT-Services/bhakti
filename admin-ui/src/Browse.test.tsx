@@ -78,15 +78,15 @@ describe('browse', () => {
   it('shows every rashi with its status, and "none yet" for missing ones', async () => {
     render(<App client={createClient()} />)
     const grid = await screen.findByRole('list', { name: 'Rashis' })
-    expect(within(grid).getByRole('button', { name: /mesha, approved/ })).toBeEnabled()
-    expect(within(grid).getByRole('button', { name: /vrishabha, draft/ })).toBeEnabled()
-    expect(within(grid).getByRole('button', { name: /tula, none yet/ })).toBeDisabled()
+    expect(within(grid).getByRole('button', { name: /mesha approved/ })).toBeEnabled()
+    expect(within(grid).getByRole('button', { name: /vrishabha draft/ })).toBeEnabled()
+    expect(within(grid).getByRole('button', { name: /tula none yet/ })).toBeDisabled()
     expect(screen.getByText(/10 rashis have no entry/)).toBeInTheDocument()
   })
 
   it('warns that a live entry goes off the app when edited, and saves it back as draft', async () => {
     render(<App client={createClient()} />)
-    await userEvent.click(await screen.findByRole('button', { name: /mesha, approved/ }))
+    await userEvent.click(await screen.findByRole('button', { name: /mesha approved/ }))
     expect(await screen.findByText(/live in the app/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^live/i })).toBeDisabled()
     const field = screen.getByDisplayValue('mesha en')
@@ -99,7 +99,7 @@ describe('browse', () => {
 
   it('can take a live entry down', async () => {
     render(<App client={createClient()} />)
-    await userEvent.click(await screen.findByRole('button', { name: /mesha, approved/ }))
+    await userEvent.click(await screen.findByRole('button', { name: /mesha approved/ }))
     await userEvent.type(await screen.findByLabelText(/reason for rejecting/i), 'Wrong tithi')
     await userEvent.click(screen.getByRole('button', { name: /take down/i }))
     await waitFor(() => expect(calls.find((c) => c.url.endsWith('/mesha/reject'))?.body.reason).toBe('Wrong tithi'))

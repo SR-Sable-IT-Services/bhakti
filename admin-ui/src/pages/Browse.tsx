@@ -94,12 +94,11 @@ export function Browse() {
                 <li key={r}>
                   <button
                     className={`chip ${e ? e.status : 'none'}`}
-                    aria-label={`${r}, ${e ? e.status : 'none yet'}`}
                     aria-pressed={r === rashi}
                     disabled={!e}
                     onClick={() => go({ rashi: r })}
                   >
-                    {r}
+                    {r}{' '}
                     <small>{e ? e.status : 'none yet'}</small>
                   </button>
                 </li>

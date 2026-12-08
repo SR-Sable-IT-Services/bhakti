@@ -25,6 +25,15 @@ export interface Entry {
   errors?: string[]
   warnings?: string[]
   reviewedBy?: string
+  reviewedAt?: string | null
+  history?: HistoryEvent[]
+}
+
+export interface HistoryEvent {
+  at: string
+  by: string
+  action: string
+  reason?: string
 }
 
 export interface Coverage {
@@ -77,4 +86,32 @@ export interface ImportResult {
   added: number
   candidates: number
   found: boolean
+}
+
+export interface ActivityEvent {
+  type: 'forecast' | 'dinvishesh'
+  at: string
+  by: string
+  action: string
+  reason?: string
+  period?: Period
+  key?: string
+  rashi?: string
+  id?: string
+  monthDay?: string
+}
+
+export interface VoiceResult {
+  rendered: number
+  existing: number
+  noForecast: number
+  failed: number
+  capped: boolean
+}
+
+export interface ImportSummary {
+  added: number
+  replaced: number
+  kept: number
+  rejected: string[]
 }

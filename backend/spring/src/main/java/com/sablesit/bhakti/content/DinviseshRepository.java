@@ -8,4 +8,6 @@ public interface DinviseshRepository extends JpaRepository<DinviseshItem, String
 
     List<DinviseshItem> findByStatusOrderByMonthDayAscKindAsc(String status);
     long countByStatus(String status);
+
+    List<DinviseshItem> findTop200ByReviewedAtIsNotNullOrderByReviewedAtDesc();
 }

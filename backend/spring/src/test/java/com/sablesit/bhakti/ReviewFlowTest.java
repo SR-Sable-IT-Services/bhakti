@@ -92,6 +92,26 @@ class ReviewFlowTest {
     }
 
     @Test
+    void activityListsReviewEventsNewestFirst() throws Exception {
+        mvc.perform(auth(post("/admin/api/draft")).content("{\"period\":\"day\",\"key\":\"2026-12-12\"}"));
+        String url = "/admin/api/entries/day/2026-12-12/simha";
+        mvc.perform(auth(post(url + "/approve")).content("{\"reviewer\":\"asha\"}")).andExpect(status().isOk());
+        mvc.perform(auth(post(url + "/reject")).content("{\"reviewer\":\"ravi\",\"reason\":\"tone\"}")).andExpect(status().isOk());
+        JsonNode events = json2("/admin/api/activity?limit=5").get("events");
+        assertEquals("reject", events.get(0).get("action").asText());
+        assertEquals("ravi", events.get(0).get("by").asText());
+        assertEquals("tone", events.get(0).get("reason").asText());
+        assertEquals("simha", events.get(0).get("rashi").asText());
+        assertEquals("approve", events.get(1).get("action").asText());
+        mvc.perform(auth(get("/admin/api/activity?limit=0"))).andExpect(status().isBadRequest());
+        mvc.perform(get("/admin/api/activity")).andExpect(status().isUnauthorized());
+    }
+
+    private JsonNode json2(String url) throws Exception {
+        return mapper.readTree(mvc.perform(auth(get(url))).andReturn().getResponse().getContentAsString());
+    }
+
+    @Test
     void validationErrorsBlockApproval() throws Exception {
         mvc.perform(auth(post("/admin/api/draft")).content("{\"period\":\"day\",\"key\":\"2026-12-09\"}"));
         String url = "/admin/api/entries/day/2026-12-09/mesha";
@@ -127,7 +147,6 @@ class ReviewFlowTest {
         mvc.perform(get("/admin/index.html")).andExpect(status().isOk())
             .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
                 .content().string(org.hamcrest.Matchers.containsString("<title>Bhakti review</title>")));
-        mvc.perform(get("/admin/legacy.html")).andExpect(status().isOk());
     }
 
     @Test

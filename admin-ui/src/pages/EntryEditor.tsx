@@ -94,6 +94,20 @@ export function EntryEditor({ entry, busy, onApprove, onSave, onReject }: { entr
         ))}
       </div>
 
+      {entry.history && entry.history.length > 0 && (
+        <details className="history">
+          <summary>History ({entry.history.length})</summary>
+          <ul>
+            {[...entry.history].reverse().map((h, i) => (
+              <li key={i}>
+                <time dateTime={h.at}>{new Date(h.at).toLocaleString()}</time> · {h.by} · {h.action}
+                {h.reason ? ` · “${h.reason}”` : ''}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       <div className="actions">
         <button
           className="primary"

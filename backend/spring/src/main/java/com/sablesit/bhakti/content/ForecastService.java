@@ -55,7 +55,7 @@ public class ForecastService {
     }
 
     private Instant now() {
-        return Instant.now().truncatedTo(ChronoUnit.SECONDS);
+        return Instant.now().truncatedTo(ChronoUnit.MILLIS);
     }
 
     // ---- public read path -------------------------------------------------
@@ -168,6 +168,28 @@ public class ForecastService {
     @Transactional(readOnly = true)
     public List<ObjectNode> listByStatus(String status) {
         return repo.findByStatusOrderByPeriodKeyAscRashiAsc(status).stream().map(this::view).toList();
+    }
+
+    /** The latest review events (edit/approve/reject) across recently touched entries, newest first. */
+    @Transactional(readOnly = true)
+    public List<ObjectNode> activity(int limit) {
+        List<ObjectNode> events = new java.util.ArrayList<>();
+        for (ForecastEntry e : repo.findTop300ByOrderByUpdatedAtDesc()) {
+            for (JsonNode h : read(e.historyJson)) {
+                ObjectNode n = mapper.createObjectNode();
+                n.put("type", "forecast");
+                n.put("at", h.path("at").asText());
+                n.put("by", h.path("by").asText());
+                n.put("action", h.path("action").asText());
+                if (h.hasNonNull("reason")) n.put("reason", h.get("reason").asText());
+                n.put("period", e.period);
+                n.put("key", e.periodKey);
+                n.put("rashi", e.rashi);
+                events.add(n);
+            }
+        }
+        events.sort((a, b) -> b.get("at").asText().compareTo(a.get("at").asText()));
+        return events.size() > limit ? events.subList(0, limit) : events;
     }
 
     /** Reviewer edits the text; any edit returns the entry to DRAFT. */

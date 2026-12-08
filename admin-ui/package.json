@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "node e2e/review.e2e.mjs"
+    "e2e": "node e2e/review.e2e.mjs",
+    "a11y": "node e2e/a11y.e2e.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
@@ -25,6 +26,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.14.1",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",

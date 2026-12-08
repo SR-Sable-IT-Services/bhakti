@@ -7,7 +7,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=backend/spring/src/main/resources/static/admin
 (cd admin-ui && npm ci && npm test && npm run build)
-# Keep the old page (legacy.html); replace only what the new UI produces.
 rm -rf "$OUT/assets" "$OUT/index.html" "$OUT/favicon.svg"
 cp -r admin-ui/dist/. "$OUT/"
 echo "copied admin-ui/dist -> $OUT"

@@ -1,12 +1,15 @@
 import type {
+  ActivityEvent,
   Content,
   DinviseshItem,
   DinviseshStatus,
   DraftResult,
   Entry,
   ImportResult,
+  ImportSummary,
   Period,
   StatusResponse,
+  VoiceResult,
 } from './types'
 
 export class ApiError extends Error {
@@ -66,6 +69,13 @@ export const api = {
     call<DinviseshItem>(`/dinvishesh/${encodeURIComponent(id)}/${verb}`, 'POST', { reviewer }),
   importDinvishesh: (monthDay: string, source: 'mr' | 'en' | 'both') =>
     call<{ results: ImportResult[] }>('/dinvishesh/import', 'POST', { monthDay, source }).then((r) => r.results),
+  activity: (limit = 100) =>
+    call<{ events: ActivityEvent[] }>(`/activity?limit=${limit}`).then((r) => r.events),
+  renderVoice: (from: string, days: number, locations: string[]) =>
+    call<VoiceResult>('/voice/render', 'POST', { from, days, locations }),
+  exportAll: () => call<unknown>('/export'),
+  importAll: (doc: unknown, overwrite: boolean) =>
+    call<ImportSummary>(`/import?overwrite=${overwrite}`, 'POST', doc),
   approve: (e: Entry, reviewer: string) =>
     call<Entry>(entryPath(e) + '/approve', 'POST', { reviewer }),
   reject: (e: Entry, reason: string, reviewer: string) =>

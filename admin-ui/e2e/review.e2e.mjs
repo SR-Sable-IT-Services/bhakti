@@ -37,7 +37,7 @@ try {
   await desk.getByRole('status').filter({ hasText: /new/ }).waitFor()
   await desk.screenshot({ path: `${SHOTS}/dashboard-desktop.png` })
   await desk.getByRole('link', { name: 'Review' }).click()
-  await desk.getByRole('link', { name: /^mesha/ }).click()
+  await desk.locator(`a[href$="/review/day/${date}/mesha"]`).click()
   await desk.getByLabel('Headline').first().waitFor()
   await desk.screenshot({ path: `${SHOTS}/review-desktop.png` })
   await desk.keyboard.press('a')
@@ -52,7 +52,7 @@ try {
   await phone.getByRole('button', { name: 'Sign in' }).click()
   await phone.getByRole('link', { name: 'Review' }).click()
   await phone.screenshot({ path: `${SHOTS}/queue-phone.png` })
-  await phone.getByRole('link', { name: /^vrishabha/ }).click()
+  await phone.locator(`a[href$="/review/day/${date}/vrishabha"]`).click()
   await phone.getByRole('link', { name: /back to list/i }).waitFor()
   await phone.screenshot({ path: `${SHOTS}/review-phone.png` })
   check(!(await phone.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'phone: no sideways scrolling')
@@ -67,7 +67,7 @@ try {
   await br.getByRole('button', { name: 'Sign in' }).click()
   await br.getByRole('link', { name: 'Browse' }).click()
   await br.getByLabel('Date').fill(date)
-  await br.getByRole('button', { name: 'mesha, approved' }).click()
+  await br.getByRole('button', { name: 'mesha approved' }).click()
   await br.getByText(/live in the app/i).waitFor()
   await br.screenshot({ path: `${SHOTS}/browse-desktop.png` })
   await br.getByLabel('Reason for rejecting').fill('e2e take down')
@@ -85,6 +85,18 @@ try {
   await br.getByText(/^Approved \d\d-\d\d$/).waitFor()
   await br.screenshot({ path: `${SHOTS}/dinvishesh-desktop.png` })
   check(true, 'dinvishesh: an item can be taken down and approved again')
+
+  // ---- history shows the approvals and takedown just made
+  await br.getByRole('link', { name: 'History' }).click()
+  await br.getByRole('table').waitFor()
+  const rows = await br.getByRole('row').allTextContents()
+  check(rows.some((r) => /Asha/.test(r) && /rejected/.test(r) && /e2e take down/.test(r)), 'history: shows the take-down with its reason')
+  await br.screenshot({ path: `${SHOTS}/history-desktop.png` })
+
+  // ---- tools: download a backup
+  await br.getByRole('link', { name: 'Tools' }).click()
+  const [dl] = await Promise.all([br.waitForEvent('download'), br.getByRole('button', { name: /download backup/i }).click()])
+  check(/^bhakti-review-.*\.json$/.test(dl.suggestedFilename()), 'tools: backup downloads as a JSON file')
 
   // ---- wrong token
   const bad = await (await browser.newContext()).newPage()
