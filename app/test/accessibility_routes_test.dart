@@ -75,7 +75,14 @@ const List<DailyCard> _cards = [
 void main() {
   for (final dark in [false, true]) {
     for (final lang in ['mr', 'en']) {
-      for (final route in ['/', '/today', '/calendar', '/about', '/settings']) {
+      for (final route in [
+        '/',
+        '/today',
+        '/week',
+        '/calendar',
+        '/about',
+        '/settings',
+      ]) {
         testWidgets(
           '$route ($lang${dark ? ', dark' : ''}) fits at 200% text on a 320px-wide phone, full height',
           (tester) async {
