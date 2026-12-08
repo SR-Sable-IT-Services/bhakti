@@ -11,6 +11,7 @@ class FakeApi extends DailyApi {
 
   int bundleCalls = 0;
   bool fail = false;
+  bool noForecast = false;
 
   Map<String, dynamic> make(String date, String headline) => {
     'date': date,
@@ -30,7 +31,9 @@ class FakeApi extends DailyApi {
   Future<Map<String, dynamic>> fetchBundle(BundleQuery q) async {
     bundleCalls++;
     if (fail) throw DioException(requestOptions: RequestOptions());
-    return make(q.date, 'net-$bundleCalls');
+    final m = make(q.date, 'net-$bundleCalls');
+    if (noForecast) m['cards'] = <dynamic>[];
+    return m;
   }
 
   @override
@@ -59,12 +62,14 @@ void main() {
   late FakeApi api;
   late PrefsBundleCache cache;
   late DailyRepository repo;
+  var clock = DateTime(2026, 12, 7, 8);
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     api = FakeApi();
     cache = PrefsBundleCache(await SharedPreferences.getInstance());
-    repo = DailyRepository(api: api, cache: cache);
+    clock = DateTime(2026, 12, 7, 8);
+    repo = DailyRepository(api: api, cache: cache, now: () => clock);
   });
 
   test('fetches once, then serves from cache', () async {
@@ -72,6 +77,38 @@ void main() {
     expect(headline(await repo.getBundle(today)), 'net-1');
     expect(api.bundleCalls, 1);
   });
+
+  test('a forecast is trusted for hours, then rechecked', () async {
+    await repo.getBundle(today);
+    clock = clock.add(const Duration(hours: 5));
+    expect(headline(await repo.getBundle(today)), 'net-1');
+    clock = clock.add(const Duration(hours: 2));
+    expect(headline(await repo.getBundle(today)), 'net-2');
+  });
+
+  test(
+    'a day with no forecast is rechecked soon, offline keeps the cache',
+    () async {
+      api.noForecast = true;
+      await repo.getBundle(today);
+      api.noForecast = false;
+      clock = clock.add(const Duration(minutes: 5));
+      await repo.getBundle(today);
+      expect(api.bundleCalls, 1);
+      clock = clock.add(const Duration(minutes: 20));
+      expect(
+        (await repo.getBundle(today)).card<RashiPredictionCard>(),
+        isNotNull,
+      );
+      expect(api.bundleCalls, 2);
+      api.fail = true;
+      clock = clock.add(const Duration(hours: 9));
+      expect(
+        (await repo.getBundle(today)).card<RashiPredictionCard>(),
+        isNotNull,
+      );
+    },
+  );
 
   test('forceRefresh hits the network and updates the cache', () async {
     await repo.getBundle(today);
