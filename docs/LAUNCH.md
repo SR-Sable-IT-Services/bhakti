@@ -5,10 +5,15 @@ The code side is done; tick these off in order.
 
 ## 1. Identity and legal
 - [ ] Decide the operator name and a support email.
-- [ ] Publish the privacy page: from `backend/firebase`, run
+- [ ] Publish the privacy page. **On your VPS backend (the setup you chose):** set
+      `BHAKTI_PRIVACY_OPERATOR`, `BHAKTI_PRIVACY_EMAIL`, `BHAKTI_PRIVACY_LOG_DAYS` (and optionally
+      `BHAKTI_PRIVACY_DATE`) in `bhakti.env`, restart, and open
+      `https://products.quantum-stack.com/privacy`. Until all three are set it answers 404, so a
+      draft never goes out. Set `PRIVACY_POLICY_URL` in `app/config/*.json` only after it opens.
+      (Firebase Hosting alternative: from `backend/firebase`, run
       `PRIVACY_OPERATOR="…" PRIVACY_EMAIL=… PRIVACY_LOG_DAYS=30 node scripts/build-privacy.mjs`
       then deploy Hosting. The script refuses to build with a blank value.
-      URL will be `https://<project>.web.app/privacy/`.
+      URL will be `https://<project>.web.app/privacy/`.)
 - [ ] Put that URL and the email in `app/config/prod.json` as
       `PRIVACY_POLICY_URL` and `SUPPORT_EMAIL` (About screen shows the rows
       only when set). Same for staging if you want to test.

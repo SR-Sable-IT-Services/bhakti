@@ -57,6 +57,10 @@ else
   skip "admin token checks (no token given)"
 fi
 
+c="$(code "$base/privacy")"
+if [ "$c" = 200 ]; then pass "privacy policy is published at /privacy"
+else echo "WARN  /privacy answered $c: set BHAKTI_PRIVACY_OPERATOR, BHAKTI_PRIVACY_EMAIL and BHAKTI_PRIVACY_LOG_DAYS before the store listing"; fi
+
 # Only 80/443 (and 22) should be reachable from outside; the app and database must not be.
 for port in 8787 5432; do
   if [ "$host" = localhost ] || [ "$host" = 127.0.0.1 ]; then skip "port $port closed (local target)"; continue; fi
