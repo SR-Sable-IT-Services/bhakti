@@ -29,6 +29,9 @@ class BadInputTest {
             "/v1/bundle?date=garbage" + OK,
             "/v1/bundle?date=2026-13-45" + OK,
             "/v1/bundle?date=99999-01-01" + OK,
+            "/v1/bundle?date=0000-01-01" + OK,
+            "/v1/bundle?date=1949-12-31" + OK,
+            "/v1/bundle?date=2101-01-01" + OK,
             "/v1/bundle?date=2026-12-08&lang=xx&rashi=mesha&location=pune",
             "/v1/bundle?date=2026-12-08&lang=mr&rashi=zzz&location=pune",
             "/v1/bundle?date=2026-12-08&lang=mr&rashi=mesha&location=nowhere",
@@ -41,8 +44,15 @@ class BadInputTest {
     }
 
     @Test
+    void theSupportedYearsAreStillServed() throws Exception {
+        assertEquals(200, status("/v1/bundle?date=1950-01-01" + OK));
+        assertEquals(200, status("/v1/bundle?date=2100-12-31" + OK));
+        assertEquals(200, status("/v1/calendar?month=2100-12&lang=mr&location=pune"));
+    }
+
+    @Test
     void badCalendarRequestsAreRejectedWith400() throws Exception {
-        for (String month : new String[] {"2026-99", "abcd", "2026-1", ""}) {
+        for (String month : new String[] {"2026-99", "abcd", "2026-1", "", "1949-12", "2101-01", "9999-12", "0000-01"}) {
             assertEquals(400, status("/v1/calendar?month=" + month + "&lang=mr&location=pune"), month);
         }
     }

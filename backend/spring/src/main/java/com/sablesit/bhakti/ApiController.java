@@ -38,10 +38,20 @@ public class ApiController {
         }
     }
 
+    /** The Panchang is only meaningful (and tested) for this span of years. */
+    static final int MIN_YEAR = 1950;
+    static final int MAX_YEAR = 2100;
+
+    private static void checkYear(int year) {
+        if (year < MIN_YEAR || year > MAX_YEAR) {
+            throw new BadRequest("year must be between " + MIN_YEAR + " and " + MAX_YEAR);
+        }
+    }
+
     private static String date(String s) {
         if (s == null || !DATE.matcher(s).matches()) throw new BadRequest("date must be YYYY-MM-DD");
         try {
-            LocalDate.parse(s);
+            checkYear(LocalDate.parse(s).getYear());
         } catch (DateTimeParseException e) {
             throw new BadRequest("date must be YYYY-MM-DD");
         }
@@ -116,6 +126,7 @@ public class ApiController {
                                         @RequestParam(defaultValue = "mr") String lang,
                                         @RequestParam(defaultValue = "pune") String location) {
         if (month == null || !MONTH.matcher(month).matches()) throw new BadRequest("month must be YYYY-MM");
+        checkYear(Integer.parseInt(month.substring(0, 4)));
         return Bundles.calendar(month, lang(lang), location(location));
     }
 

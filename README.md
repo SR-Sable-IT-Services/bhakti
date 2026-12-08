@@ -150,3 +150,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M85: deploy/verify.sh checks that the admin page carries the security headers and CSP (it fails on the older jar and passes on the new one), so a proxy that strips them is noticed.
 - M86: deploy/README.md explains adding HSTS in the proxy (optional, untested against a real Caddy); verify.sh WARNs on HTTPS targets until it is there.
 - M87: tried malformed requests against the running jar (bad dates, rashis, cities, huge ranges, path tricks): all clean 4xx, no 500s or logged errors; locked in as BadInputTest.
+- M88: the public API now rejects dates and months outside 1950–2100 with a 400 (before, any year up to 9999 was computed); documented in openapi.yaml, covered by tests.

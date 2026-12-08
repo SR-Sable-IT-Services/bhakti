@@ -31,7 +31,7 @@ paths:
       summary: Tithi and special days for every day of a month (computed, no content store)
       operationId: getCalendar
       parameters:
-        - { name: month, in: query, required: true, schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' } }
+        - { name: month, in: query, required: true, description: 'YYYY-MM, years 1950 to 2100', schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' } }
         - name: lang
           in: query
           schema: { type: string, enum: [mr, en], default: mr }
@@ -117,7 +117,7 @@ components:
       name: date
       in: query
       required: true
-      description: Local calendar date, YYYY-MM-DD
+      description: Local calendar date, YYYY-MM-DD, years 1950 to 2100 (others are a 400)
       schema: { type: string, format: date }
     lang:
       name: lang
