@@ -30,7 +30,7 @@ jobs:
           if [ "$HAS_SECRETS" != "true" ]; then
             echo "::warning::Staging distribution skipped: Firebase/keystore secrets are not configured (docs/RELEASE.md)."
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_SECRETS == 'true'
       - uses: actions/setup-java@v4
         if: env.HAS_SECRETS == 'true'

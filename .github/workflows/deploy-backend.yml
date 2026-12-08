@@ -26,7 +26,7 @@ jobs:
       - name: Check configuration
         run: |
           [ "$HAS_SECRETS" = "true" ] || echo "::warning::Backend deploy skipped: FIREBASE_SERVICE_ACCOUNT_JSON secret / FIREBASE_STAGING_PROJECT variable not set."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_SECRETS == 'true'
       - uses: actions/setup-node@v4
         if: env.HAS_SECRETS == 'true'
