@@ -46,6 +46,16 @@ else
   bad "ETag / Cache-Control missing"
 fi
 
+# Browser hardening headers (the app sends them; a proxy in front must not strip them).
+hdr="$(curl -s -D - -o /dev/null -m 15 "$base/admin/" || true)"
+if echo "$hdr" | grep -qi '^content-security-policy:.*frame-ancestors' \
+   && echo "$hdr" | grep -qi '^x-frame-options: *deny' \
+   && echo "$hdr" | grep -qi '^x-content-type-options: *nosniff'; then
+  pass "admin page carries the security headers and content security policy"
+else
+  bad "admin page is missing security headers (CSP, X-Frame-Options, nosniff)"
+fi
+
 [ "$(code "$base/admin/api/status")" = 401 ] && pass "admin API refuses requests without a token" \
   || bad "admin API does not answer 401 without a token (is it open?)"
 if [ -n "$token" ]; then
