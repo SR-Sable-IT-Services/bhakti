@@ -198,6 +198,8 @@ public class AdminController {
         m.put("en", i.getTextEn());
         m.put("origin", i.getOrigin());
         m.put("source", i.getSourceName());
+        m.put("sourceUrl", i.getSourceUrl());
+        m.put("license", i.getLicense());
         m.put("status", i.getStatus().toLowerCase());
         m.put("reviewedBy", i.getReviewedBy());
         return m;

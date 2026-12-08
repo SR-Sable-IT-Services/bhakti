@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth'
+import { Browse } from './pages/Browse'
 import { Dashboard } from './pages/Dashboard'
+import { Dinvishesh } from './pages/Dinvishesh'
 import { Login } from './pages/Login'
 import { Review } from './pages/Review'
 
@@ -17,7 +19,9 @@ function Shell() {
             Dashboard
           </NavLink>
           <NavLink to="/review">Review</NavLink>
-          <a href="/admin/legacy.html" title="Dinvishesh, voice, export and import, until they move here">
+          <NavLink to="/browse">Browse</NavLink>
+          <NavLink to="/dinvishesh">Dinvishesh</NavLink>
+          <a href="/admin/legacy.html" title="Voice, export and import, until they move here">
             More tools
           </a>
         </nav>
@@ -30,6 +34,8 @@ function Shell() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/review" element={<Review />} />
           <Route path="/review/:period/:key/:rashi" element={<Review />} />
+          <Route path="/browse" element={<Browse />} />
+          <Route path="/dinvishesh" element={<Dinvishesh />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>

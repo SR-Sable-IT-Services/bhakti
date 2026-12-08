@@ -54,3 +54,27 @@ export interface DraftResult {
   skipped: number
   failed: string[]
 }
+
+export type DinviseshStatus = 'pending' | 'approved' | 'rejected'
+
+export interface DinviseshItem {
+  id: string
+  monthDay: string // MM-DD
+  kind: string
+  year?: number | null
+  mr?: string | null
+  en?: string | null
+  origin?: string | null
+  source?: string | null
+  sourceUrl?: string | null
+  license?: string | null
+  status: DinviseshStatus
+  reviewedBy?: string | null
+}
+
+export interface ImportResult {
+  source: string
+  added: number
+  candidates: number
+  found: boolean
+}

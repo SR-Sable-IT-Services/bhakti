@@ -51,6 +51,11 @@ export function EntryEditor({ entry, busy, onApprove, onSave, onReject }: { entr
         </p>
       </header>
 
+      {entry.status === 'approved' && (
+        <p className="warn" role="note">
+          This one is live in the app. Saving an edit takes it off the app until you approve it again.
+        </p>
+      )}
       {entry.errors?.map((m) => (
         <p key={m} role="alert" className="err">
           Cannot approve: {m}
@@ -90,8 +95,12 @@ export function EntryEditor({ entry, busy, onApprove, onSave, onReject }: { entr
       </div>
 
       <div className="actions">
-        <button className="primary" disabled={busy || blocked && !dirty} onClick={() => onApprove(draft, dirty)}>
-          {dirty ? 'Save and approve' : 'Approve'} <kbd>A</kbd>
+        <button
+          className="primary"
+          disabled={busy || (blocked && !dirty) || (entry.status === 'approved' && !dirty)}
+          onClick={() => onApprove(draft, dirty)}
+        >
+          {dirty ? 'Save and approve' : entry.status === 'approved' ? 'Live' : 'Approve'} <kbd>A</kbd>
         </button>
         <button disabled={busy || !dirty} onClick={() => onSave(draft)}>
           Save as draft
@@ -104,7 +113,7 @@ export function EntryEditor({ entry, busy, onApprove, onSave, onReject }: { entr
           onChange={(e) => setReason(e.target.value)}
         />
         <button className="danger" disabled={busy} onClick={() => onReject(reason)}>
-          Reject <kbd>R</kbd>
+          {entry.status === 'approved' ? 'Take down' : 'Reject'} <kbd>R</kbd>
         </button>
       </div>
     </article>

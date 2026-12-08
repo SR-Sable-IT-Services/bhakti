@@ -60,6 +60,32 @@ try {
   await phone.getByText(/Approved vrishabha/).waitFor()
   check(await forecastFor('vrishabha'), 'phone: tapping Approve serves vrishabha')
 
+  // ---- browse: take a live entry down, then it disappears from the app
+  const br = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage()
+  await br.goto(`${BASE}/admin/`)
+  await br.getByLabel('Review token').fill(TOKEN)
+  await br.getByRole('button', { name: 'Sign in' }).click()
+  await br.getByRole('link', { name: 'Browse' }).click()
+  await br.getByLabel('Date').fill(date)
+  await br.getByRole('button', { name: 'mesha, approved' }).click()
+  await br.getByText(/live in the app/i).waitFor()
+  await br.screenshot({ path: `${SHOTS}/browse-desktop.png` })
+  await br.getByLabel('Reason for rejecting').fill('e2e take down')
+  await br.getByRole('button', { name: /take down/i }).click()
+  await br.getByText(/Took down mesha/).waitFor()
+  check(!(await forecastFor('mesha')), 'browse: taking a live entry down removes it from the app endpoint')
+
+  // ---- dinvishesh: take a curated item down, then approve it again (no internet needed)
+  await br.getByRole('link', { name: 'Dinvishesh' }).click()
+  await br.getByRole('tab', { name: 'approved' }).click()
+  await br.getByRole('button', { name: 'Take down' }).first().click()
+  await br.getByText(/^Rejected \d\d-\d\d$/).waitFor()
+  await br.getByRole('tab', { name: 'rejected' }).click()
+  await br.getByRole('button', { name: 'Approve' }).first().click()
+  await br.getByText(/^Approved \d\d-\d\d$/).waitFor()
+  await br.screenshot({ path: `${SHOTS}/dinvishesh-desktop.png` })
+  check(true, 'dinvishesh: an item can be taken down and approved again')
+
   // ---- wrong token
   const bad = await (await browser.newContext()).newPage()
   await bad.goto(`${BASE}/admin/`)

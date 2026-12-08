@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api/client'
 import type { Entry } from '../api/types'
 import { useAuth } from '../auth'
+import { zodiacIndex } from '../rashis'
 import { EntryEditor } from './EntryEditor'
 
 const idOf = (e: Pick<Entry, 'period' | 'key' | 'rashi'>) => `${e.period}/${e.key}/${e.rashi}`
@@ -18,7 +19,10 @@ export function Review() {
   const [message, setMessage] = useState('')
 
   const pending = useQuery({ queryKey: ['pending'], queryFn: api.pending })
-  const all = useMemo(() => pending.data ?? [], [pending.data])
+  const all = useMemo(
+    () => [...(pending.data ?? [])].sort((a, b) => a.key.localeCompare(b.key) || zodiacIndex(a.rashi) - zodiacIndex(b.rashi)),
+    [pending.data],
+  )
   const rashis = useMemo(() => [...new Set(all.map((e) => e.rashi))].sort(), [all])
   const list = useMemo(() => all.filter((e) => !rashiFilter || e.rashi === rashiFilter), [all, rashiFilter])
   const selected = list.find((e) => idOf(e) === selectedId)

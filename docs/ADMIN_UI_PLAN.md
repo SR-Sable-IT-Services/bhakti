@@ -42,7 +42,7 @@ server). Dev uses the Vite proxy to the jar.
 - Rate limiting and 429 already exist on the server.
 
 ## Status
-U1 and U2 built in `admin-ui/` (M53): sign-in, dashboard, review queue with editor, approve/reject, approve-all, keyboard shortcuts, desktop and phone layouts. U5 done (M54): the built app is part of the jar at `/admin`, the old page stays at `/admin/legacy.html`, and `/admin/` no longer 404s. Not yet run on your VPS. Decisions taken: both devices, approved entries go back to draft when edited, both languages shown.
+U1 and U2 built in `admin-ui/` (M53): sign-in, dashboard, review queue with editor, approve/reject, approve-all, keyboard shortcuts, desktop and phone layouts. U3 done (M55): Browse (any day or week, all 12 rashis with status, edit a live entry with a warning, take it down, draft missing ones) and Dinvishesh (pending/approved/rejected tabs, month filter, approve/reject, approve all shown, Wikipedia fetch). The admin API now also returns each Dinvishesh item's source URL and license. Left for U4: voice, export/import, history, accessibility checks. U5 done (M54): the built app is part of the jar at `/admin`, the old page stays at `/admin/legacy.html`, and `/admin/` no longer 404s. Not yet run on your VPS. Decisions taken: both devices, approved entries go back to draft when edited, both languages shown.
 
 ## Milestones
 | # | Scope | Verify by |

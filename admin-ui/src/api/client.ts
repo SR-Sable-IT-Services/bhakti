@@ -1,4 +1,13 @@
-import type { Content, DraftResult, Entry, Period, StatusResponse } from './types'
+import type {
+  Content,
+  DinviseshItem,
+  DinviseshStatus,
+  DraftResult,
+  Entry,
+  ImportResult,
+  Period,
+  StatusResponse,
+} from './types'
 
 export class ApiError extends Error {
   readonly status: number
@@ -51,6 +60,12 @@ export const api = {
     call<DraftResult>('/draft', 'POST', { period, key, force }),
   save: (e: Entry, content: Record<'mr' | 'en', Content>, reviewer: string) =>
     call<Entry>(entryPath(e), 'PUT', { content, reviewer }),
+  dinvishesh: (status: DinviseshStatus) =>
+    call<{ items: DinviseshItem[] }>(`/dinvishesh?status=${status}`).then((r) => r.items),
+  decideDinvishesh: (id: string, verb: 'approve' | 'reject', reviewer: string) =>
+    call<DinviseshItem>(`/dinvishesh/${encodeURIComponent(id)}/${verb}`, 'POST', { reviewer }),
+  importDinvishesh: (monthDay: string, source: 'mr' | 'en' | 'both') =>
+    call<{ results: ImportResult[] }>('/dinvishesh/import', 'POST', { monthDay, source }).then((r) => r.results),
   approve: (e: Entry, reviewer: string) =>
     call<Entry>(entryPath(e) + '/approve', 'POST', { reviewer }),
   reject: (e: Entry, reason: string, reviewer: string) =>
