@@ -1,5 +1,7 @@
 # Launch checklist
 
+**Run `scripts/preflight.sh https://products.quantum-stack.com path/to/app-prod-release.apk` first and after every change below.** It checks the app config, the prod manifest and APK permissions, the version, signing and the live server, and prints what still blocks launch (FAIL) or needs a decision (WARN).
+
 Everything here is something only you can do (accounts, legal, real devices).
 The code side is done; tick these off in order.
 
