@@ -43,6 +43,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool _telemetry = false;
   String _city = defaultCityKey;
   bool _showRashiError = false;
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -95,6 +96,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _finish() async {
+    // A second tap while saving must not run the whole thing twice.
+    if (_saving) return;
+    setState(() => _saving = true);
     final name = _name.text.trim();
     final date = _birthDate;
     // Asked here, right after the user chose a time, so the reason is clear.
@@ -147,52 +151,59 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget _buildContent(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isLast = _step == 2;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.welcomeTitle)),
-      body: SafeArea(
-        child: Column(
-          children: [
-            LinearProgressIndicator(value: (_step + 1) / 3),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  l10n.onboardingStep(_step + 1, 3),
-                  key: const ValueKey('onboarding-step'),
-                  style: Theme.of(context).textTheme.labelLarge,
+    return PopScope(
+      // The system back button goes to the previous step, not out of the app.
+      canPop: _step == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _step--);
+      },
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.welcomeTitle)),
+        body: SafeArea(
+          child: Column(
+            children: [
+              LinearProgressIndicator(value: (_step + 1) / 3),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.onboardingStep(_step + 1, 3),
+                    key: const ValueKey('onboarding-step'),
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                 ),
               ),
-            ),
-            Expanded(
-              child: SingleChildScrollView(
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: switch (_step) {
+                    0 => _languageStep(l10n),
+                    1 => _rashiStep(l10n),
+                    _ => _notifyStep(l10n),
+                  },
+                ),
+              ),
+              Padding(
                 padding: const EdgeInsets.all(16),
-                child: switch (_step) {
-                  0 => _languageStep(l10n),
-                  1 => _rashiStep(l10n),
-                  _ => _notifyStep(l10n),
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  if (_step > 0)
-                    TextButton(
-                      onPressed: () => setState(() => _step--),
-                      child: Text(l10n.back),
+                child: Row(
+                  children: [
+                    if (_step > 0)
+                      TextButton(
+                        onPressed: () => setState(() => _step--),
+                        child: Text(l10n.back),
+                      ),
+                    const Spacer(),
+                    FilledButton(
+                      key: const ValueKey('onboarding-next'),
+                      onPressed: _saving ? null : _next,
+                      child: Text(isLast ? l10n.finish : l10n.next),
                     ),
-                  const Spacer(),
-                  FilledButton(
-                    key: const ValueKey('onboarding-next'),
-                    onPressed: _next,
-                    child: Text(isLast ? l10n.finish : l10n.next),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

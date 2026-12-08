@@ -7,6 +7,7 @@ class FakeScheduler implements NotificationScheduler {
 
   bool enabled;
   bool permissionRequested = false;
+  int permissionRequests = 0;
   bool cancelled = false;
   List<PlannedNotification> scheduled = const [];
   void Function(String route)? onTap;
@@ -31,6 +32,7 @@ class FakeScheduler implements NotificationScheduler {
   @override
   Future<bool> requestPermission() async {
     permissionRequested = true;
+    permissionRequests++;
     return enabled;
   }
 

@@ -115,4 +115,55 @@ void main() {
       expect(find.text('स्वागत आहे'), findsOneWidget);
     },
   );
+
+  testWidgets('system back goes to the previous step, not out of the app', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('rashi-karka')), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    // Back on step 1: the language choice is shown again.
+    expect(find.text('English'), findsOneWidget);
+    expect(find.byKey(const ValueKey('rashi-karka')), findsNothing);
+  });
+
+  testWidgets('finishing twice quickly saves the profile once', (tester) async {
+    final scheduler = FakeScheduler();
+    SharedPreferences.setMockInitialValues({});
+    final sp = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sp),
+        dayBundleProvider.overrideWith((ref, q) async => _bundle),
+        notificationSchedulerProvider.overrideWithValue(scheduler),
+        appConfigProvider.overrideWithValue(
+          const AppConfig(flavor: Flavor.dev, apiBaseUrl: 'http://api.test'),
+        ),
+        morningSyncProvider.overrideWithValue(null),
+        backgroundSyncProvider.overrideWithValue(null),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(container: container, child: const BhaktiApp()),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('rashi-karka')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pumpAndSettle();
+
+    final next = find.byKey(const ValueKey('onboarding-next'));
+    await tester.tap(next);
+    await tester.tap(next, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(container.read(profileProvider)!.rashi, Rashi.karka);
+    expect(scheduler.permissionRequests, 1);
+  });
 }
