@@ -15,7 +15,7 @@ npm install
 BHAKTI_BACKEND=http://127.0.0.1:8787 npm run dev   # http://localhost:5173/admin/ (proxies the API)
 npm test                                             # unit/component tests (Vitest)
 npm run build                                        # dist/, served under /admin/
-BASE=... API=... TOKEN=... npm run e2e               # Playwright against a running jar (not the dev profile)
+BASE=... API=... TOKEN=... [REVIEWER=Name] npm run e2e   # Playwright against a running jar (not the dev profile); BASE is the server root, REVIEWER is the name the token belongs to (default Asha)
 BASE=... TOKEN=... npm run a11y                      # axe accessibility scan of every screen
 ```
 Uses `HashRouter`, so `/admin` and `/admin/` both work. To ship it: `scripts/build-admin-ui.sh` (builds, tests, copies into `backend/spring/src/main/resources/static/admin`), commit the result, rebuild the jar. CI fails if that committed copy is stale.

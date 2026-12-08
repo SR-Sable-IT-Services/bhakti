@@ -9,9 +9,11 @@ const { chromium } = require('playwright')
 const BASE = process.env.BASE ?? 'http://127.0.0.1:5199'
 const API = process.env.API ?? 'http://127.0.0.1:8787'
 const TOKEN = process.env.TOKEN ?? ''
+// The name the TOKEN belongs to (REVIEWERS=Name=token) as it appears in the history.
+const REVIEWER = process.env.REVIEWER ?? 'Asha'
 const SHOTS = process.env.SHOTS ?? '.'
 // A fresh future day each run, so a rerun does not find yesterday's approvals.
-const date = new Date(Date.now() + (20 + Math.floor(Math.random() * 300)) * 864e5).toISOString().slice(0, 10)
+const date = process.env.DATE ?? new Date(Date.now() + (20 + Math.floor(Math.random() * 300)) * 864e5).toISOString().slice(0, 10)
 
 const forecastFor = async (rashi) => {
   const r = await fetch(`${API}/v1/bundle?date=${date}&lang=en&rashi=${rashi}&location=pune`)
@@ -66,6 +68,8 @@ try {
   await br.getByLabel('Review token').fill(TOKEN)
   await br.getByRole('button', { name: 'Sign in' }).click()
   await br.getByRole('link', { name: 'Browse' }).click()
+  // Wait for the page itself: filling the date before it has mounted loses the value.
+  await br.getByRole('heading', { name: 'Browse and fix' }).waitFor()
   await br.getByLabel('Date').fill(date)
   await br.getByRole('button', { name: 'mesha approved' }).click()
   await br.getByText(/live in the app/i).waitFor()
@@ -88,9 +92,11 @@ try {
 
   // ---- history shows the approvals and takedown just made
   await br.getByRole('link', { name: 'History' }).click()
-  await br.getByRole('table').waitFor()
+  await br.getByRole('heading', { name: 'History' }).waitFor()
+  // The table fills in after the data arrives: wait for the row, then check it.
+  await br.getByRole('row', { name: /e2e take down/ }).first().waitFor().catch(() => {})
   const rows = await br.getByRole('row').allTextContents()
-  check(rows.some((r) => /Asha/.test(r) && /rejected/.test(r) && /e2e take down/.test(r)), 'history: shows the take-down with its reason')
+  check(rows.some((r) => r.includes(REVIEWER) && /rejected/.test(r) && /e2e take down/.test(r)), 'history: shows the take-down with its reason')
   await br.screenshot({ path: `${SHOTS}/history-desktop.png` })
 
   // ---- tools: download a backup
