@@ -129,7 +129,8 @@ public class AdminController {
             n.put("monthDay", i.getMonthDay());
             events.add(n);
         }
-        events.sort((x, y) -> y.get("at").asText().compareTo(x.get("at").asText()));
+        // Compare as instants: "…:15Z" must not sort after "…:15.960Z" as text would.
+        events.sort((x, y) -> java.time.Instant.parse(y.get("at").asText()).compareTo(java.time.Instant.parse(x.get("at").asText())));
         return Map.of("events", events.size() > limit ? events.subList(0, limit) : events);
     }
 

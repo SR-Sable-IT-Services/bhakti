@@ -175,7 +175,11 @@ public class ForecastService {
     public List<ObjectNode> activity(int limit) {
         List<ObjectNode> events = new java.util.ArrayList<>();
         for (ForecastEntry e : repo.findTop300ByOrderByUpdatedAtDesc()) {
-            for (JsonNode h : read(e.historyJson)) {
+            // Newest first within an entry, so events in the same millisecond keep their real order
+            // (the sort below is stable).
+            JsonNode history = read(e.historyJson);
+            for (int i = history.size() - 1; i >= 0; i--) {
+                JsonNode h = history.get(i);
                 ObjectNode n = mapper.createObjectNode();
                 n.put("type", "forecast");
                 n.put("at", h.path("at").asText());
@@ -188,7 +192,7 @@ public class ForecastService {
                 events.add(n);
             }
         }
-        events.sort((a, b) -> b.get("at").asText().compareTo(a.get("at").asText()));
+        events.sort((a, b) -> Instant.parse(b.get("at").asText()).compareTo(Instant.parse(a.get("at").asText())));
         return events.size() > limit ? events.subList(0, limit) : events;
     }
 
