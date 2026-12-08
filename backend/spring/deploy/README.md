@@ -4,6 +4,7 @@ Plan and rationale: `docs/DEPLOY_VPS.md`.
 
 | File | Goes to | Purpose |
 |---|---|---|
+| `setup-postgres.sh` | run as root, any time | PostgreSQL on localhost with user + database `bhakti` (safe to rerun); can write the datasource lines into an env file. For the `dev-run.sh` setup; `install.sh` does this itself |
 | `install.sh` | run once, as root | packages, `bhakti` user, PostgreSQL role+db, secrets, jar, systemd, Caddy, firewall, health check |
 | `bhakti.service` | `/etc/systemd/system/` | runs `/opt/bhakti/bhakti.jar` with `/etc/bhakti.env` |
 | `bhakti.env.example` | `/etc/bhakti.env` (600) | settings; `install.sh` fills in random passwords/tokens |

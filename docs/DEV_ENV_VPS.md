@@ -17,13 +17,16 @@ admin 401/200, draft, approve all worked); **not yet run on your VPS**.
 ```bash
 # on the VPS, as a normal user, Java 17+ installed
 mkdir -p ~/bhakti && cd ~/bhakti
-# copy these three files here: the jar, dev-run.sh, bhakti-dev.env.example
+# copy these files here: the jar, dev-run.sh, setup-postgres.sh, bhakti-dev.env.example
 cp bhakti-dev.env.example bhakti-dev.env && chmod 600 bhakti-dev.env
 nano bhakti-dev.env        # set REVIEWERS=YourName=<output of: openssl rand -base64 24>
-chmod +x dev-run.sh
+chmod +x dev-run.sh setup-postgres.sh
+sudo ./setup-postgres.sh --env bhakti-dev.env   # PostgreSQL user+database "bhakti" on localhost, writes the 3 datasource lines
 ```
 Build the jar on your machine: `cd backend/spring && ./gradlew bootJar` → `build/libs/bhakti-backend-*.jar`,
-then `scp` it, `dev-run.sh` and `bhakti-dev.env.example` to the VPS.
+then `scp` it, `dev-run.sh`, `setup-postgres.sh` and `bhakti-dev.env.example` to the VPS.
+`./gradlew bootJar` includes the admin UI (React) from `src/main/resources/static/admin` and fails if it is missing;
+to rebuild the UI from source in the same step (needs Node 22+): `./gradlew bootJar -PadminUi=build`.
 
 ## Run
 ```bash
@@ -59,15 +62,27 @@ The review app at `$B/admin` (also `/admin/`) does the same with buttons: sign i
 | `BHAKTI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY=...` | Claude writes the drafts (type the key into the file on the server, never in chat) |
 | `BHAKTI_DRAFTING=true` | Nightly 01:30 IST job drafts the next 7 days and 2 weeks |
 | `BHAKTI_INGEST=true` + `BHAKTI_CONTACT=you@example.org` | Nightly Wikipedia Dinvishesh candidates (pending until approved) |
-| `SPRING_DATASOURCE_URL=jdbc:postgresql://...` | PostgreSQL instead of the H2 file (add `_USERNAME`, `_PASSWORD`) |
+| `SPRING_DATASOURCE_URL=jdbc:h2:file:./data/bhakti;MODE=PostgreSQL` | H2 file instead of PostgreSQL (quick tests only) |
 
 Note: the nightly jobs run inside the process, so they only run while the jar is up. After a VPS
 reboot, `nohup` does not restart it; run `./dev-run.sh start` again (or later use `bhakti.service`).
 
+## Database: PostgreSQL on the same VPS
+`setup-postgres.sh` (run with `sudo`) installs PostgreSQL if it is missing, creates the user **bhakti** and the
+database **bhakti**, checks the password login over `localhost`, and writes `SPRING_DATASOURCE_URL`,
+`SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` into `bhakti-dev.env` (a `.bak` copy is kept).
+It never drops anything, so it is safe to run again; it warns if PostgreSQL listens on more than localhost.
+The tables are created by the app itself on first start (Flyway). Then `./dev-run.sh restart`.
+
+**Moving what you already approved from H2:** before switching, open `/admin` -> Tools -> *Download backup*.
+After the restart on PostgreSQL, Tools -> *Restore* (the same file). Existing rows are kept, so a repeat is harmless.
+Checked locally against PostgreSQL 16: schema created, a forecast approved on H2 was imported and then served.
+
 ## Backups
-H2 data lives in `./data` next to the jar. Copy it while the app is stopped, or use
-`GET /admin/api/export` (JSON of all forecasts and Dinvishesh) from the admin page.
+PostgreSQL: `pg_dump` as the `postgres` user (the nightly `deploy/backup.sh` does it for the systemd setup), or
+`GET /admin/api/export` (JSON of all forecasts and Dinvishesh) from the admin page. With H2 the data lives in
+`./data` next to the jar: copy it while the app is stopped.
 
 ## Before going to production
-Remove `SPRING_PROFILES_ACTIVE=dev`, switch to PostgreSQL, run under `deploy/bhakti.service`, and
+Remove `SPRING_PROFILES_ACTIVE=dev` (PostgreSQL is already the default here), run under `deploy/bhakti.service`, and
 approve content for real. Then the app shows "no forecast yet" for any day nobody approved.
