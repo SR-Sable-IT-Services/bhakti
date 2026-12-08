@@ -2,10 +2,10 @@ name: App CI
 
 on:
   pull_request:
-    paths: ["app/**", "backend/panchang/locations.json", "backend/spring/**", ".github/workflows/app-ci.yml"]
+    paths: ["app/**", "backend/panchang/locations.json", "backend/spring/**", "docs/api/**", ".github/workflows/app-ci.yml"]
   push:
     branches: [main]
-    paths: ["app/**", "backend/panchang/locations.json", "backend/spring/**", ".github/workflows/app-ci.yml"]
+    paths: ["app/**", "backend/panchang/locations.json", "backend/spring/**", "docs/api/**", ".github/workflows/app-ci.yml"]
 
 concurrency:
   group: app-ci-${{ github.ref }}
