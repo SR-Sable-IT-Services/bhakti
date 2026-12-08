@@ -9,6 +9,16 @@ JAR="${JAR:-$(ls -t bhakti-backend-*.jar bhakti.jar 2>/dev/null | head -1 || tru
 PIDFILE=bhakti-dev.pid
 LOG=bhakti-dev.log
 
+# Keeps the log from growing forever: at each start a log over LOG_MAX_MB moves aside, and moved-aside
+# logs older than BHAKTI_PRIVACY_LOG_DAYS (default 30; the number the privacy policy states) are deleted.
+rotate_logs() {
+  local max_mb="${LOG_MAX_MB:-20}" days="${BHAKTI_PRIVACY_LOG_DAYS:-30}"
+  if [ -f "$LOG" ] && [ "$(( $(wc -c <"$LOG") / 1048576 ))" -ge "$max_mb" ]; then
+    mv "$LOG" "$LOG.$(date +%Y%m%d-%H%M%S)"
+  fi
+  find . -maxdepth 1 -name "$LOG.*" -mtime +"$days" -delete
+}
+
 running() { [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; }
 port() { grep -E '^PORT=' "$ENVFILE" 2>/dev/null | cut -d= -f2 || echo 8787; }
 
@@ -18,6 +28,7 @@ case "${1:-status}" in
     [ -f "$ENVFILE" ] || { echo "Missing $ENVFILE (copy bhakti-dev.env.example)"; exit 1; }
     running && { echo "already running (pid $(cat "$PIDFILE"))"; exit 0; }
     set -a; . "./$ENVFILE"; set +a
+    rotate_logs
     nohup java -Xmx768m -jar "$JAR" >>"$LOG" 2>&1 &
     echo $! >"$PIDFILE"
     echo "starting $JAR (pid $!), waiting for /healthz ..."
