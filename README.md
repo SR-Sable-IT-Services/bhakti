@@ -157,3 +157,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M92: store listing text (Marathi and English) now mentions the week outlook, calendar, widget, sharing, large text, dark mode and offline use; notes updated (privacy URL set, screenshots predate the newer settings).
 - M93: removed a database file that `scripts/full-check.sh` had committed by accident in M65 (dev-profile forecasts only); the script now uses an in-memory database, and data/ and *.mv.db are git-ignored. Full check re-run: passes and leaves the tree clean.
 - M94: untracked a generated Gradle problems report (app/android/build/...) that had been committed by accident, and git-ignored that folder. Nothing else generated is tracked.
+- M95: a small CI workflow (hygiene.yml) runs scripts/secret-scan.sh on every pull request and push to main (not yet run in GitHub Actions).
