@@ -14,7 +14,10 @@ user can delete on device. Update this when analytics/crash reporting is on.
 • चतुर्थी, एकादशी आणि इतर विशेष दिवस
 • तुमच्या राशीचे आजचे भविष्य
 • दिनविशेष: इतिहासातील आजचा दिवस
+• या आठवड्याचे भविष्य आणि सण-व्रतांसह महिन्याचे कॅलेंडर
 • रोज सकाळी तुमच्या वेळेला सूचना आणि ऐकण्यासाठी आवाजातील सारांश
+• होम स्क्रीन विजेट; दिवस मित्रांना शेअर करा
+• मोठ्या अक्षरांचा पर्याय, उजळ व गडद रंगरूप; इंटरनेट नसताना साठवलेली माहिती
 • तुमची माहिती फक्त तुमच्या फोनवर; कधीही पुसून टाका
 टीप: भविष्य मनोरंजन व सांस्कृतिक माहितीसाठी आहे; ते व्यावसायिक सल्ला नाही.
 
@@ -27,7 +30,10 @@ Start your day in Marathi with Bhakti.
 • Chaturthi, Ekadashi and other special days
 • Your rashi's forecast for the day
 • Dinvishesh: this day in history
+• This week's outlook, and a month calendar with festivals and vrats
 • A morning notification at your chosen time, with a spoken summary
+• A home-screen widget, and sharing a day with friends
+• Larger text, light and dark looks, and saved information when you are offline
 • Your profile stays on your phone; delete it any time
 Forecasts are for culture and entertainment, not professional advice.
 
@@ -40,4 +46,7 @@ Forecasts are for culture and entertainment, not professional advice.
   want exact phone rendering. Command (the test is skipped unless these are set; `FONT_DIR` needs
   `Combined-Regular.ttf` and `Combined-Bold.ttf`, Noto Sans merged with Noto Sans Devanagari):
   `cd app && BHAKTI_API=http://localhost:8787 SCREENSHOT_DIR=../docs/store/screenshots FONT_DIR=<dir> flutter test test/screenshots`
-- Still needed: the hosted privacy policy URL. See `docs/LAUNCH.md`.
+- Privacy policy URL: `https://products.quantum-stack.com/privacy` is set in the app config; the page goes live once
+  `BHAKTI_PRIVACY_OPERATOR`, `BHAKTI_PRIVACY_EMAIL` and `BHAKTI_PRIVACY_LOG_DAYS` are set on the server. See `docs/LAUNCH.md`.
+- The screenshots predate text size, appearance and the offline notices; re-shoot on a device if you want them shown.
+- The new Marathi bullets above were written by an AI assistant: have a native speaker check them with `docs/MARATHI_REVIEW.md`.

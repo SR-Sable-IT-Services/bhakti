@@ -154,3 +154,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M89: deploy/dev-run.sh rotates its log at each start (over 20 MB moves aside; moved-aside logs older than BHAKTI_PRIVACY_LOG_DAYS are deleted), so the nohup log cannot grow forever or outlive the retention the privacy page states.
 - M90: `dev-run.sh rotate` rotates the log while the server runs (copy and empty in place), for a daily cron entry; documented in deploy/README.md. Tested with a live writer.
 - M91: PRIVACY_POLICY_URL set to https://products.quantum-stack.com/privacy in prod and staging config (the page answers 404 until BHAKTI_PRIVACY_* are set on the server). Preflight now has one blocker left in the config: SUPPORT_EMAIL.
+- M92: store listing text (Marathi and English) now mentions the week outlook, calendar, widget, sharing, large text, dark mode and offline use; notes updated (privacy URL set, screenshots predate the newer settings).
