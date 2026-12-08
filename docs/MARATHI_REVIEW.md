@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **55**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **59**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -62,3 +62,7 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `textSizeNormal` | Normal | सामान्य |  |
 | `textSizeLarge` | Large | मोठा |  |
 | `textSizeExtraLarge` | Extra large | अतिमोठा |  |
+| `appearanceLabel` | Appearance | दिसण्याची पद्धत |  |
+| `appearanceSystem` | Same as phone | फोनप्रमाणे |  |
+| `appearanceLight` | Light | उजळ |  |
+| `appearanceDark` | Dark | गडद |  |

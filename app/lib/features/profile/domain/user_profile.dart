@@ -13,6 +13,7 @@ class UserProfile {
     this.location = defaultCityKey,
     this.festivalReminders = false,
     this.textSize = TextSize.normal,
+    this.appearance = Appearance.system,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -26,6 +27,7 @@ class UserProfile {
     location: json['location'] as String? ?? defaultCityKey,
     festivalReminders: json['festivalReminders'] as bool? ?? false,
     textSize: TextSize.fromName(json['textSize'] as String?),
+    appearance: Appearance.fromName(json['appearance'] as String?),
   );
 
   /// 07:00.
@@ -55,6 +57,9 @@ class UserProfile {
   /// Extra text enlargement on top of the phone's own font setting.
   final TextSize textSize;
 
+  /// Light, dark, or follow the phone.
+  final Appearance appearance;
+
   UserProfile copyWith({
     String? lang,
     Rashi? rashi,
@@ -64,6 +69,7 @@ class UserProfile {
     String? location,
     bool? festivalReminders,
     TextSize? textSize,
+    Appearance? appearance,
   }) => UserProfile(
     lang: lang ?? this.lang,
     rashi: rashi ?? this.rashi,
@@ -75,6 +81,7 @@ class UserProfile {
     location: location ?? this.location,
     festivalReminders: festivalReminders ?? this.festivalReminders,
     textSize: textSize ?? this.textSize,
+    appearance: appearance ?? this.appearance,
   );
 
   Map<String, dynamic> toJson() => {
@@ -88,7 +95,19 @@ class UserProfile {
     'location': location,
     'festivalReminders': festivalReminders,
     'textSize': textSize.name,
+    'appearance': appearance.name,
   };
+}
+
+enum Appearance {
+  system,
+  light,
+  dark;
+
+  static Appearance fromName(String? name) => Appearance.values.firstWhere(
+    (a) => a.name == name,
+    orElse: () => Appearance.system,
+  );
 }
 
 enum TextSize {

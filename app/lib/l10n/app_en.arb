@@ -516,5 +516,9 @@
   "textSizeLabel": "Text size",
   "textSizeNormal": "Normal",
   "textSizeLarge": "Large",
-  "textSizeExtraLarge": "Extra large"
+  "textSizeExtraLarge": "Extra large",
+  "appearanceLabel": "Appearance",
+  "appearanceSystem": "Same as phone",
+  "appearanceLight": "Light",
+  "appearanceDark": "Dark"
 }

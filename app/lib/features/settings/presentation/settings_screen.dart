@@ -58,6 +58,18 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) => controller.save(profile.copyWith(textSize: v)),
           ),
           const SizedBox(height: 16),
+          Text(l10n.appearanceLabel),
+          const SizedBox(height: 8),
+          ChoiceRow<Appearance>(
+            options: [
+              (Appearance.system, l10n.appearanceSystem),
+              (Appearance.light, l10n.appearanceLight),
+              (Appearance.dark, l10n.appearanceDark),
+            ],
+            selected: profile.appearance,
+            onChanged: (v) => controller.save(profile.copyWith(appearance: v)),
+          ),
+          const SizedBox(height: 16),
           CityDropdown(
             value: profile.location,
             lang: profile.lang,

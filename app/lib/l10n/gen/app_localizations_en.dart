@@ -682,4 +682,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get textSizeExtraLarge => 'Extra large';
+
+  @override
+  String get appearanceLabel => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'Same as phone';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
 }

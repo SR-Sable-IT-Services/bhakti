@@ -10,7 +10,7 @@ import 'package:flutter/widgets.dart' show MediaQuery;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
-    show Icons, Scaffold, Size, TextScaler;
+    show Brightness, Icons, Scaffold, Size, TextScaler, Theme;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/fakes.dart';
@@ -104,5 +104,17 @@ void main() {
     expect(container.read(profileProvider)!.textSize, TextSize.extraLarge);
     expect(scale(), closeTo(1.4, 1e-9));
     expect(sp.getString('profile'), contains('"textSize":"extraLarge"'));
+
+    // Appearance: forcing dark mode overrides a light phone.
+    Brightness theme() =>
+        Theme.of(tester.element(find.byType(Scaffold).first)).brightness;
+    expect(theme(), Brightness.light);
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+    expect(container.read(profileProvider)!.appearance, Appearance.dark);
+    expect(theme(), Brightness.dark);
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+    expect(theme(), Brightness.light);
   });
 }

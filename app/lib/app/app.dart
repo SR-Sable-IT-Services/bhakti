@@ -99,6 +99,9 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
         ..watch(backgroundSyncProvider);
     }
     final lang = ref.watch(profileProvider.select((p) => p?.lang)) ?? 'mr';
+    final appearance =
+        ref.watch(profileProvider.select((p) => p?.appearance)) ??
+        Appearance.system;
     final textSize =
         ref.watch(profileProvider.select((p) => p?.textSize)) ??
         TextSize.normal;
@@ -107,6 +110,11 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
+      themeMode: switch (appearance) {
+        Appearance.system => ThemeMode.system,
+        Appearance.light => ThemeMode.light,
+        Appearance.dark => ThemeMode.dark,
+      },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(lang),

@@ -677,4 +677,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get textSizeExtraLarge => 'अतिमोठा';
+
+  @override
+  String get appearanceLabel => 'दिसण्याची पद्धत';
+
+  @override
+  String get appearanceSystem => 'फोनप्रमाणे';
+
+  @override
+  String get appearanceLight => 'उजळ';
+
+  @override
+  String get appearanceDark => 'गडद';
 }

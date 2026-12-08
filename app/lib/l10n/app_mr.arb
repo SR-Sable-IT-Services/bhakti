@@ -516,5 +516,9 @@
   "textSizeLabel": "अक्षरांचा आकार",
   "textSizeNormal": "सामान्य",
   "textSizeLarge": "मोठा",
-  "textSizeExtraLarge": "अतिमोठा"
+  "textSizeExtraLarge": "अतिमोठा",
+  "appearanceLabel": "दिसण्याची पद्धत",
+  "appearanceSystem": "फोनप्रमाणे",
+  "appearanceLight": "उजळ",
+  "appearanceDark": "गडद"
 }

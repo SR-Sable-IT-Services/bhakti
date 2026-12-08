@@ -1234,6 +1234,30 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'अतिमोठा'**
   String get textSizeExtraLarge;
+
+  /// No description provided for @appearanceLabel.
+  ///
+  /// In mr, this message translates to:
+  /// **'दिसण्याची पद्धत'**
+  String get appearanceLabel;
+
+  /// No description provided for @appearanceSystem.
+  ///
+  /// In mr, this message translates to:
+  /// **'फोनप्रमाणे'**
+  String get appearanceSystem;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In mr, this message translates to:
+  /// **'उजळ'**
+  String get appearanceLight;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In mr, this message translates to:
+  /// **'गडद'**
+  String get appearanceDark;
 }
 
 class _AppLocalizationsDelegate
