@@ -23,7 +23,7 @@ user can delete on device. Update this when analytics/crash reporting is on.
 
 ## English
 **Title:** Bhakti: Panchang & Rashi
-**Short:** Daily Marathi Panchang, rashi forecast and Dinvishesh, with a spoken morning summary.
+**Short:** Marathi Panchang, rashi forecast and Dinvishesh, with a spoken morning summary.
 **Full:**
 Start your day in Marathi with Bhakti.
 • Today's Panchang: tithi, nakshatra, yoga, karana, Rahukaal, sunrise/sunset
