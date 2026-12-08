@@ -104,3 +104,16 @@ belongs in the proxy, which knows it terminates HTTPS. With Caddy, inside the si
 
 then `sudo systemctl reload caddy`. Do it only once HTTPS works for good, because browsers will refuse plain HTTP
 for a year afterwards. I have not run this against a real Caddy; `verify.sh` shows a WARN until the header is there.
+
+## Log rotation when started with `dev-run.sh`
+
+`./dev-run.sh start` rotates the log (see the header of the script). To also rotate while the server keeps
+running for weeks, add a daily cron entry (`crontab -e`):
+
+```
+17 3 * * * cd /path/to/deploy && ./dev-run.sh rotate
+```
+
+A log of `LOG_MAX_MB` (default 20) or more is copied to `bhakti-dev.log.<timestamp>` and emptied in place, and
+copies older than `BHAKTI_PRIVACY_LOG_DAYS` (default 30) are deleted. Tested with a writer that kept appending
+during the rotation; not run from cron on a real server.
