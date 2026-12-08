@@ -135,3 +135,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M70: fresh staging APK built and delivered (no code change).
 - M71: Settings has an "Appearance" choice (Same as phone / Light / Dark); Marathi labels added to the review sheet.
 - M72: when the server is unreachable and an older saved copy is shown, the day screen says "You are offline" and when that copy was saved.
+- M73: fresh staging APK with M71 and M72 built and delivered (no code change).
