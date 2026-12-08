@@ -43,7 +43,7 @@ Legend: **You** = needs a decision, account or device from you. **Me** = I can d
 | D5 | Home-screen widget polish | Optional |
 | D6 | Firebase analytics wiring (`FIREBASE_*` values) | Only if you want telemetry |
 | D7 | Remove or document the unused Firebase backend | Decision for you |
-| D8 | CI: keep analyze/test green, release workflow dry run | Me |
+| D8 | CI steps re-run locally at M52: format, analyze, tests all pass (workflows themselves not run) | Me |
 
 ## Suggested order
 1. **This week:** A1–A5 (you test) while I fix whatever you find. Do B1–B3 on the server.
