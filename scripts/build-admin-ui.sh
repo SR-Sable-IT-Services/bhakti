@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=backend/spring/src/main/resources/static/admin
-(cd admin-ui && npm ci && npm test && npm run build)
+(cd admin-ui && npm ci && npm run lint && npm test && npm run build)
 rm -rf "$OUT/assets" "$OUT/index.html" "$OUT/favicon.svg"
 cp -r admin-ui/dist/. "$OUT/"
 echo "copied admin-ui/dist -> $OUT"

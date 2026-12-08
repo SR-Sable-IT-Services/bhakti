@@ -130,3 +130,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M65: scripts/full-check.sh runs every suite plus the app contract tests against the real backend jar (strict and dev mode); all pass.
 - M66: backend CI now also runs when admin-ui/ changes (before, an admin UI edit skipped the tests and the stale-build check).
 - M67: app CI also runs when the API contract (docs/api) changes, since its contract tests depend on it.
+- M68: the admin UI build script (and so CI) now runs the linter; it reports only three harmless dev-reload warnings.
