@@ -44,7 +44,7 @@ The `dev` flavor points at `http://10.0.2.2:8787` (Android emulator -> host).
 
 M0: app skeleton, Android flavors, lint, i18n, PR CI.
 M1: OpenAPI contract, mock API, app networking + cache-first repository, home screen rendering today's bundle.
-Backend on Firebase: shared API logic, Firestore stores, `api` function behind Hosting, nightly draft/ingest jobs, review tool against Firestore; see backend/firebase/README.md. Tested against a fake Firestore only.
+Backend on Firebase (NOT in use; the Spring backend on the VPS is the real one, see docs/BACKENDS.md): shared API logic, Firestore stores, `api` function behind Hosting, nightly draft/ingest jobs, review tool against Firestore; see backend/firebase/README.md. Tested against a fake Firestore only.
 Dev backend in Spring Boot (Java 17, Gradle wrapper) at `backend/spring`: serves `/v1/bundle`, `/v1/bundles`, `/v1/calendar` with the Panchang engine and festival rules ported to Java and checked against the Node engine by golden tests (820 Panchang days + 49 full responses must match exactly). Dev APK has a "Server address" field in Settings so one build can talk to a laptop on the same Wi-Fi.
 M16: Spring backend content store + review: forecasts and Dinvishesh in a database (H2 dev, PostgreSQL via env, untested), only approved content served, validation port, token-protected review API and `/admin` page, nightly drafting (template text) as DRAFT, dev profile keeps auto-approval for demos. Verified end to end on H2 including restart persistence; PostgreSQL and AI drafting not done.
 
@@ -137,3 +137,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M72: when the server is unreachable and an older saved copy is shown, the day screen says "You are offline" and when that copy was saved.
 - M73: fresh staging APK with M71 and M72 built and delivered (no code change).
 - M74: docs/PENDING_PLAN.md brought up to date (it still said "as of M50").
+- M75: the Firebase backend is marked "not in use" in its README and the main README, with the steps to retire it.

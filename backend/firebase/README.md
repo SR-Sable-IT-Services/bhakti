@@ -1,5 +1,11 @@
 # Firebase backend
 
+> **Status: not in use.** The production and dev backend is `backend/spring` on the VPS. This Firebase
+> version is kept as a tested alternative (see `docs/BACKENDS.md`); use one backend, not both. Its deploy
+> workflow (`.github/workflows/deploy-backend.yml`) does nothing unless the `FIREBASE_SERVICE_ACCOUNT_JSON`
+> secret and `FIREBASE_STAGING_PROJECT` variable are set, so a warning in that workflow is expected.
+> To retire it, delete `backend/firebase`, that workflow, and the Firebase job in `backend-ci.yml`.
+
 ```
 app ──HTTPS──> Hosting (/v1/** rewrite, CDN cache) ──> Cloud Function `api` (asia-south1)
                                                           │ Panchang computed in code

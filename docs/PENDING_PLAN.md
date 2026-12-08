@@ -42,7 +42,7 @@ Legend: **You** = needs a decision, account or device from you. **Me** = I can d
 | D4 | Onboarding polish | Done in M62 (back button, double-tap guard); more is optional |
 | D5 | Home-screen widget polish | Done in M63; more is optional |
 | D6 | Firebase analytics wiring (`FIREBASE_*` values) | Only if you want telemetry |
-| D7 | Remove or document the unused Firebase backend | Decision for you |
+| D7 | Unused Firebase backend: documented as not in use (M75, with the steps to delete it). Deleting it is your call | Decision for you |
 | D8 | `scripts/full-check.sh` runs every suite and the app-against-backend contract tests locally (M65); the GitHub workflows themselves have never run | Me |
 | D9 | Done since M60: text size (M69), appearance (M71), offline notice (M72), CI trigger fixes (M66–M68) | Me |
 
