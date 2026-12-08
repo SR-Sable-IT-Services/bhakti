@@ -4,38 +4,39 @@ Nothing in the app has been run on a device yet; this is the shortest path to fi
 works. Record results in the table at the end and send it back, with `adb logcat` output for
 anything that fails. Deeper checks live in `docs/BETA.md`.
 
-## 1. Start the backend on your computer
-```bash
-cd backend/spring && ./run-dev.sh
-```
-It prints your computer's addresses. The dev profile approves template forecasts automatically,
-so every day has content (the real review flow is a separate test, section 6).
+## 1. Check the backend
+The staging app talks to your VPS (`https://products.quantum-stack.com`). On the phone's **browser**
+open `https://products.quantum-stack.com/healthz`. You should see `{"status":"ok"}`. If not, fix this
+first (`deploy/dev-run.sh status` and `deploy/verify.sh` on the server).
 
-On the phone's **browser** (same Wi-Fi) open `http://<computer IP>:8787/healthz`. You should see
-`{"status":"ok"}`. If not, fix this first: firewall, different Wi-Fi, guest-network isolation.
+The server only shows approved forecasts. Until you approve some in `/admin` (section 6), a day shows
+the Panchang with "no forecast yet", which is correct. Running the backend on your own computer
+instead (`cd backend/spring && ./run-dev.sh`, dev profile auto-approves) works too: enter its address
+under **Settings -> Server address** (dev builds only).
 
-## 2. Install the dev APK
-`dist/bhakti-dev-1.0.0+1-arm64.apk` (see `dist/README.md`; check the `.sha256`). It is the
-"Bhakti Dev" app, signed with the debug key.
+## 2. Install the staging APK
+`bhakti-staging.apk` (the latest build sent in chat; app name "Bhakti", package
+`com.sablesit.bhakti.staging`). Allow "install unknown apps" for the app you open it from.
 ```bash
-adb install -r dist/bhakti-dev-1.0.0+1-arm64.apk
+adb install -r bhakti-staging.apk      # or open the file on the phone
 ```
-Open it, then **Settings -> Server address (test builds only)** and enter
-`http://<computer IP>:8787`.
 
 ## 3. Smoke test
 | # | Do | Expect |
 |---|----|--------|
-| 1 | Onboarding: pick Marathi, enter name, pick rashi (or birth details), city Pune | Reaches Home; no crash |
-| 2 | Home / Your Day | Today's tithi, nakshatra, Rahukaal; a rashi headline; Dinvishesh items |
+| 1 | Onboarding: pick Marathi, enter name, pick rashi (or birth details), city Pune. On step 2 press the system back button | Back goes to step 1, the app does not close; finishing reaches Home with no crash |
+| 2 | Home / Your Day | Today's tithi, nakshatra, Rahukaal; Dinvishesh items; a rashi headline once approved |
 | 3 | Switch language to English in Settings | All text switches; no leftover Marathi/English mix |
-| 4 | Calendar (from Home) | Month grid with festival days filled; tapping a day lists them |
-| 5 | Notification: allow permission, set the time 2 minutes ahead, lock the phone | Notification arrives with tithi (or festival) in the title; tapping opens Your Day and speaks |
-| 6 | Voice: phone with no Marathi voice | Message offering phone settings, not silence |
-| 7 | Widget: long-press home -> Widgets -> Bhakti | Shows tithi, headline, "Next: ..."; tap opens app |
-| 8 | Airplane mode, reopen the app | Cached days still show |
-| 9 | Reboot the phone, wait for the set time | Notification still arrives |
-| 10 | Settings -> Delete my data | Back to onboarding; widget shows "Open Bhakti" |
+| 4 | Calendar (from Home) | Month grid; festivals have a celebration icon, vrats a leaf icon; tapping a day lists them |
+| 5 | Settings -> "Send a test notification" with the phone **locked** | Notification arrives; tapping opens Your Day and speaks. Note the phone model and what appeared |
+| 6 | Set the reminder time 2 minutes ahead (allow "Alarms & reminders" when asked), lock the phone | Arrives at the chosen minute, voice starts |
+| 7 | Voice: phone with no Marathi voice | Message offering phone settings, not silence |
+| 8 | Widget: long-press home -> Widgets -> Bhakti | Tithi and headline, no empty gaps; tap opens app |
+| 9 | Settings -> Text size -> Extra large; then Appearance -> Dark and Light | Everything gets bigger and nothing is cut off; the theme switches at once |
+| 10 | Open Today and the Calendar and Week screens once, then airplane mode, pull down on Today | Cached content stays; "You are offline. Showing information saved on ..." appears (day, week and calendar) |
+| 11 | Day screen: Share this day | Share sheet opens with the day as plain text |
+| 12 | Reboot the phone, wait for the set time | Notification still arrives |
+| 13 | Settings -> Delete my data | Back to onboarding; widget shows "Open Bhakti" |
 
 ## 4. Over the next two days
 - Leave the app closed; Settings should later show a recent "Last background update".
@@ -45,23 +46,18 @@ Open it, then **Settings -> Server address (test builds only)** and enter
 ## 5. Useful adb commands
 ```bash
 adb logcat -s flutter AndroidRuntime            # app output and crashes
-adb shell dumpsys notification | grep -A3 com.sablesit.bhakti.dev
-adb shell dumpsys alarm | grep -B2 -A6 com.sablesit.bhakti.dev
-adb shell pm clear com.sablesit.bhakti.dev      # reset the app (also clears the server address)
+adb shell dumpsys notification | grep -A3 com.sablesit.bhakti.staging
+adb shell dumpsys alarm | grep -B2 -A6 com.sablesit.bhakti.staging
+adb shell pm clear com.sablesit.bhakti.staging  # reset the app
 ```
 
-## 6. Review-flow test (optional, 10 minutes)
-Run the backend in strict mode and approve content from the review page:
-```bash
-cd backend/spring && REVIEW_TOKEN=<12+ chars> \
-  SPRING_DATASOURCE_URL='jdbc:h2:mem:review;MODE=PostgreSQL;DB_CLOSE_DELAY=-1' ./gradlew bootRun
-```
-(The in-memory database matters: the dev run above already stored auto-approved forecasts in
-`backend/spring/data`, which would make every rashi look approved.) On the phone, use Settings
-to clear the app's cached days first (Delete my data, or `pm clear`).
-Open `http://<computer IP>:8787/admin`, draft today, approve one rashi. On the phone: that
-rashi shows its forecast, every other rashi shows Panchang without a forecast card (correct:
-unreviewed content is never shown).
+## 6. Review-flow test (10 minutes)
+The server must have `REVIEWERS=Name=<token of 12+ characters>` set (see `deploy/bhakti.env.example`).
+Open `https://products.quantum-stack.com/admin` (phone or computer), sign in with your token,
+and under Review draft today and approve one rashi. On the phone, pull down on Today for that
+rashi: its forecast appears; every other rashi shows the Panchang with "no forecast yet" (correct:
+unreviewed content is never shown). Take it down again from Browse and pull down again: the
+forecast disappears.
 
 ## Results
 | # | Pass / fail | Phone model, Android version | Notes |

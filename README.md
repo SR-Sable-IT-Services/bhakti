@@ -143,3 +143,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M78: the calendar says "You are offline" when it shows a saved month because the server could not be reached.
 - M79: the week screen shows the same "You are offline, saved on ..." notice as the day screen (shared OfflineNotice widget).
 - M80: fresh staging APK with M74–M79 built and delivered (no code change).
+- M81: docs/DEVICE_TEST.md rewritten for the staging APK and the VPS, with checks for the newer features (13 steps plus a results table).
