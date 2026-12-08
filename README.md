@@ -116,3 +116,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M51: coming back to the app after 10+ minutes re-checks the open day and re-plans the morning notifications, so newly approved forecasts show up (and reach the notification text) without a manual refresh.
 - M52: dev environment on the VPS (dev-run.sh, bhakti-dev.env.example, docs/DEV_ENV_VPS.md) and a React admin UI plan (docs/ADMIN_UI_PLAN.md).
 - M53: React admin UI (admin-ui/): sign-in, dashboard, review queue with approve/reject, desktop + phone. 10 unit tests and a Playwright run against the real jar passed.
+- M54: the admin app is served by the jar at /admin (and /admin/); old page kept at /admin/legacy.html; scripts/build-admin-ui.sh + CI check keep the committed build current.

@@ -17,6 +17,9 @@ function Shell() {
             Dashboard
           </NavLink>
           <NavLink to="/review">Review</NavLink>
+          <a href="/admin/legacy.html" title="Dinvishesh, voice, export and import, until they move here">
+            More tools
+          </a>
         </nav>
         <button className="link" onClick={signOut}>
           Sign out

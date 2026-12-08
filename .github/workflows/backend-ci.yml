@@ -51,6 +51,10 @@ jobs:
         run: |
           node backend/spring/scripts/export-data.mjs
           git diff --exit-code -- backend/spring/src
+      - name: Admin UI build is up to date in the jar's static files
+        run: |
+          scripts/build-admin-ui.sh
+          git diff --exit-code -- backend/spring/src
       - name: Build and test
         run: ./gradlew test bootJar
         working-directory: backend/spring

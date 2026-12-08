@@ -42,7 +42,7 @@ server). Dev uses the Vite proxy to the jar.
 - Rate limiting and 429 already exist on the server.
 
 ## Status
-U1 and U2 built in `admin-ui/` (M53): sign-in, dashboard, review queue with editor, approve/reject, approve-all, keyboard shortcuts, desktop and phone layouts. Not yet served by the jar (U5), not yet run on your VPS. Decisions taken: both devices, approved entries go back to draft when edited, both languages shown.
+U1 and U2 built in `admin-ui/` (M53): sign-in, dashboard, review queue with editor, approve/reject, approve-all, keyboard shortcuts, desktop and phone layouts. U5 done (M54): the built app is part of the jar at `/admin`, the old page stays at `/admin/legacy.html`, and `/admin/` no longer 404s. Not yet run on your VPS. Decisions taken: both devices, approved entries go back to draft when edited, both languages shown.
 
 ## Milestones
 | # | Scope | Verify by |
@@ -61,4 +61,4 @@ Estimated 4–5 working sessions. Order: U1, U2 first (that alone replaces curl 
 3. Do you want Marathi-only review, or both languages shown for every entry? (plan: both)
 4. Keep the old `/admin` page as a fallback until U5? (plan: yes)
 
-Known small issue: `/admin/` with a trailing slash returns 404 (`/admin` works); U5 fixes it.
+

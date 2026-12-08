@@ -117,6 +117,20 @@ class ReviewFlowTest {
     }
 
     @Test
+    void reviewAppIsServedWithAndWithoutTrailingSlash() throws Exception {
+        // MockMvc does not follow forwards, so check the forward target and the page itself.
+        for (String path : new String[] {"/admin", "/admin/"}) {
+            mvc.perform(get(path)).andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                    .forwardedUrl("/admin/index.html"));
+        }
+        mvc.perform(get("/admin/index.html")).andExpect(status().isOk())
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                .content().string(org.hamcrest.Matchers.containsString("<title>Bhakti review</title>")));
+        mvc.perform(get("/admin/legacy.html")).andExpect(status().isOk());
+    }
+
+    @Test
     void weeklyDraftNeedsAMonday() throws Exception {
         mvc.perform(auth(post("/admin/api/draft")).content("{\"period\":\"week\",\"key\":\"2026-12-09\"}"))
             .andExpect(status().isBadRequest());

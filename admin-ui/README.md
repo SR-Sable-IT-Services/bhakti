@@ -16,4 +16,4 @@ npm test                                             # unit/component tests (Vit
 npm run build                                        # dist/, served under /admin/
 BASE=... API=... TOKEN=... npm run e2e               # Playwright against a running jar (not the dev profile)
 ```
-Uses `HashRouter`, so `/admin` and `/admin/` both work. Not yet wired into the jar (that is U5).
+Uses `HashRouter`, so `/admin` and `/admin/` both work. To ship it: `scripts/build-admin-ui.sh` (builds, tests, copies into `backend/spring/src/main/resources/static/admin`), commit the result, rebuild the jar. CI fails if that committed copy is stale.

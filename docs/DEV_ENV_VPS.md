@@ -51,7 +51,7 @@ curl -H "$T" $B/admin/api/entries/pending              # list drafts
 curl -H "$T" -H 'content-type: application/json' -X POST \
      $B/admin/api/entries/day/2026-12-09/mesha/approve -d '{}'
 ```
-The built-in page at `$B/admin` (no trailing slash) does the same with buttons.
+The review app at `$B/admin` (also `/admin/`) does the same with buttons: sign in with your token, then use Dashboard and Review (keys J/K/A/R). The old page with Dinvishesh, voice and export/import is at `$B/admin/legacy.html` until those move into the new app.
 
 ## Optional switches (edit `bhakti-dev.env`, then `restart`)
 | Setting | Effect |

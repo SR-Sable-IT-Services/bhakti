@@ -118,6 +118,8 @@ public class AdminAuth implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
+        // Both /admin and /admin/ open the review app (the trailing slash used to be a 404).
         registry.addViewController("/admin").setViewName("forward:/admin/index.html");
+        registry.addViewController("/admin/").setViewName("forward:/admin/index.html");
     }
 }
