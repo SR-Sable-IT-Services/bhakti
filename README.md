@@ -145,3 +145,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M80: fresh staging APK with M74–M79 built and delivered (no code change).
 - M81: docs/DEVICE_TEST.md rewritten for the staging APK and the VPS, with checks for the newer features (13 steps plus a results table).
 - M82: removed the stale 22 MB dev APK from git (builds are delivered in chat or by CI); dist/README.md updated and APKs git-ignored.
+- M83: scripts/secret-scan.sh fails if key material, signing files, real env files or token formats are tracked; run first by scripts/full-check.sh. The repo is clean today.

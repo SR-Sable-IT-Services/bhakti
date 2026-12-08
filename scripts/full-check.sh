@@ -7,6 +7,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT=18099
 step() { echo; echo "== $1"; }
 
+step "repository: no secrets tracked"
+"$ROOT/scripts/secret-scan.sh"
+
 step "app: format, analyze, tests"
 (cd "$ROOT/app" && dart format --set-exit-if-changed lib test >/dev/null && flutter analyze && flutter test)
 
