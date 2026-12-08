@@ -41,6 +41,9 @@ server). Dev uses the Vite proxy to the jar.
 - Same Content-Security-Policy as the app host; no third-party scripts.
 - Rate limiting and 429 already exist on the server.
 
+## Status
+U1 and U2 built in `admin-ui/` (M53): sign-in, dashboard, review queue with editor, approve/reject, approve-all, keyboard shortcuts, desktop and phone layouts. Not yet served by the jar (U5), not yet run on your VPS. Decisions taken: both devices, approved entries go back to draft when edited, both languages shown.
+
 ## Milestones
 | # | Scope | Verify by |
 |---|---|---|
