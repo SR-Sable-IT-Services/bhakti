@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
 import org.json.JSONArray
@@ -60,6 +61,20 @@ class BhaktiWidgetProvider : HomeWidgetProvider() {
                 setTextViewText(R.id.widget_title, title)
                 setTextViewText(R.id.widget_subtitle, subtitle)
                 setTextViewText(R.id.widget_footer, footer)
+                // Empty lines are hidden so a short widget does not show gaps.
+                setViewVisibility(
+                    R.id.widget_subtitle,
+                    if (subtitle.isEmpty()) View.GONE else View.VISIBLE,
+                )
+                setViewVisibility(
+                    R.id.widget_footer,
+                    if (footer.isEmpty()) View.GONE else View.VISIBLE,
+                )
+                // One sentence for TalkBack instead of three separate fragments.
+                setContentDescription(
+                    R.id.widget_root,
+                    listOf(title, subtitle, footer).filter { it.isNotEmpty() }.joinToString(". "),
+                )
                 if (tap != null) setOnClickPendingIntent(R.id.widget_root, tap)
             }
             appWidgetManager.updateAppWidget(id, views)
