@@ -665,4 +665,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String voiceSpecialsOnDay(String names) {
     return 'विशेष: $names.';
   }
+
+  @override
+  String get textSizeLabel => 'अक्षरांचा आकार';
+
+  @override
+  String get textSizeNormal => 'सामान्य';
+
+  @override
+  String get textSizeLarge => 'मोठा';
+
+  @override
+  String get textSizeExtraLarge => 'अतिमोठा';
 }

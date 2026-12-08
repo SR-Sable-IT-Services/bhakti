@@ -12,6 +12,7 @@ class UserProfile {
     this.voiceEnabled = true,
     this.location = defaultCityKey,
     this.festivalReminders = false,
+    this.textSize = TextSize.normal,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -24,6 +25,7 @@ class UserProfile {
     voiceEnabled: json['voiceEnabled'] as bool? ?? true,
     location: json['location'] as String? ?? defaultCityKey,
     festivalReminders: json['festivalReminders'] as bool? ?? false,
+    textSize: TextSize.fromName(json['textSize'] as String?),
   );
 
   /// 07:00.
@@ -50,6 +52,9 @@ class UserProfile {
   /// Evening-before reminder for major festivals (off by default).
   final bool festivalReminders;
 
+  /// Extra text enlargement on top of the phone's own font setting.
+  final TextSize textSize;
+
   UserProfile copyWith({
     String? lang,
     Rashi? rashi,
@@ -58,6 +63,7 @@ class UserProfile {
     bool? voiceEnabled,
     String? location,
     bool? festivalReminders,
+    TextSize? textSize,
   }) => UserProfile(
     lang: lang ?? this.lang,
     rashi: rashi ?? this.rashi,
@@ -68,6 +74,7 @@ class UserProfile {
     voiceEnabled: voiceEnabled ?? this.voiceEnabled,
     location: location ?? this.location,
     festivalReminders: festivalReminders ?? this.festivalReminders,
+    textSize: textSize ?? this.textSize,
   );
 
   Map<String, dynamic> toJson() => {
@@ -80,5 +87,22 @@ class UserProfile {
     'voiceEnabled': voiceEnabled,
     'location': location,
     'festivalReminders': festivalReminders,
+    'textSize': textSize.name,
   };
+}
+
+enum TextSize {
+  normal(1),
+  large(1.2),
+  extraLarge(1.4);
+
+  TextSize(this.factor);
+
+  /// Multiplier applied on top of the system text scale.
+  final double factor;
+
+  static TextSize fromName(String? name) => TextSize.values.firstWhere(
+    (t) => t.name == name,
+    orElse: () => TextSize.normal,
+  );
 }

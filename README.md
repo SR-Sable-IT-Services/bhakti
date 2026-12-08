@@ -131,3 +131,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M66: backend CI now also runs when admin-ui/ changes (before, an admin UI edit skipped the tests and the stale-build check).
 - M67: app CI also runs when the API contract (docs/api) changes, since its contract tests depend on it.
 - M68: the admin UI build script (and so CI) now runs the linter; it reports only three harmless dev-reload warnings.
+- M69: Settings has a "Text size" choice (Normal / Large / Extra large) that enlarges all text on top of the phone setting, capped at 2x; Marathi labels added to the review sheet.

@@ -1,12 +1,14 @@
 import 'dart:async';
 
 import 'package:bhakti/app/router.dart';
+import 'package:bhakti/app/text_scale.dart';
 import 'package:bhakti/app/theme.dart';
 import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/telemetry/telemetry.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -97,6 +99,9 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
         ..watch(backgroundSyncProvider);
     }
     final lang = ref.watch(profileProvider.select((p) => p?.lang)) ?? 'mr';
+    final textSize =
+        ref.watch(profileProvider.select((p) => p?.textSize)) ??
+        TextSize.normal;
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
@@ -106,6 +111,17 @@ class _BhaktiAppState extends ConsumerState<BhaktiApp>
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(lang),
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) {
+        if (textSize == TextSize.normal) return child!;
+        // Multiplies the phone's own setting, so both preferences count.
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(
+            textScaler: ExtraTextScaler(mq.textScaler, textSize.factor),
+          ),
+          child: child!,
+        );
+      },
     );
   }
 }

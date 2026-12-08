@@ -512,5 +512,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "textSizeLabel": "Text size",
+  "textSizeNormal": "Normal",
+  "textSizeLarge": "Large",
+  "textSizeExtraLarge": "Extra large"
 }

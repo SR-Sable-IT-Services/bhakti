@@ -670,4 +670,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceSpecialsOnDay(String names) {
     return 'Special: $names.';
   }
+
+  @override
+  String get textSizeLabel => 'Text size';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeExtraLarge => 'Extra large';
 }

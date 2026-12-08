@@ -1210,6 +1210,30 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'विशेष: {names}.'**
   String voiceSpecialsOnDay(String names);
+
+  /// No description provided for @textSizeLabel.
+  ///
+  /// In mr, this message translates to:
+  /// **'अक्षरांचा आकार'**
+  String get textSizeLabel;
+
+  /// No description provided for @textSizeNormal.
+  ///
+  /// In mr, this message translates to:
+  /// **'सामान्य'**
+  String get textSizeNormal;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In mr, this message translates to:
+  /// **'मोठा'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeExtraLarge.
+  ///
+  /// In mr, this message translates to:
+  /// **'अतिमोठा'**
+  String get textSizeExtraLarge;
 }
 
 class _AppLocalizationsDelegate

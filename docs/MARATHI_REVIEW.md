@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **51**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **55**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -58,3 +58,7 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `noForecastYet` | The forecast for this date is not ready yet. The Panchang for the day is shown below. | या दिवसाचे राशीभविष्य अजून तयार नाही. दिवसाचे पंचांग खाली दिले आहे. |  |
 | `voiceTithiOnDay` | On this day it is {paksha}, {tithi}, nakshatra {nakshatra}. | या दिवशी {paksha}, {tithi}, नक्षत्र {nakshatra} आहे. |  |
 | `voiceSpecialsOnDay` | Special: {names}. | विशेष: {names}. |  |
+| `textSizeLabel` | Text size | अक्षरांचा आकार |  |
+| `textSizeNormal` | Normal | सामान्य |  |
+| `textSizeLarge` | Large | मोठा |  |
+| `textSizeExtraLarge` | Extra large | अतिमोठा |  |

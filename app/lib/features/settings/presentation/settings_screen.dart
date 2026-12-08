@@ -10,6 +10,7 @@ import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_picker.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
@@ -43,6 +44,18 @@ class SettingsScreen extends ConsumerWidget {
             ],
             selected: profile.lang,
             onChanged: (v) => controller.save(profile.copyWith(lang: v)),
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.textSizeLabel),
+          const SizedBox(height: 8),
+          ChoiceRow<TextSize>(
+            options: [
+              (TextSize.normal, l10n.textSizeNormal),
+              (TextSize.large, l10n.textSizeLarge),
+              (TextSize.extraLarge, l10n.textSizeExtraLarge),
+            ],
+            selected: profile.textSize,
+            onChanged: (v) => controller.save(profile.copyWith(textSize: v)),
           ),
           const SizedBox(height: 16),
           CityDropdown(
