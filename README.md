@@ -138,3 +138,4 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M73: fresh staging APK with M71 and M72 built and delivered (no code change).
 - M74: docs/PENDING_PLAN.md brought up to date (it still said "as of M50").
 - M75: the Firebase backend is marked "not in use" in its README and the main README, with the steps to retire it.
+- M76: dependency check: admin UI has 0 known vulnerabilities; app packages go_router 18.2.0, material_ui 1.13.0 and two others updated within their ranges (analyze and all tests pass).
