@@ -1264,6 +1264,12 @@ abstract class AppLocalizations {
   /// In mr, this message translates to:
   /// **'तुम्ही ऑफलाइन आहात. {when} रोजी साठवलेली माहिती दाखवली आहे.'**
   String offlineSavedData(String when);
+
+  /// No description provided for @calendarOffline.
+  ///
+  /// In mr, this message translates to:
+  /// **'तुम्ही ऑफलाइन आहात. हे कॅलेंडर आधी साठवलेले आहे आणि कदाचित जुने असू शकते.'**
+  String get calendarOffline;
 }
 
 class _AppLocalizationsDelegate

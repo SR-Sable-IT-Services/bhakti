@@ -157,7 +157,11 @@ void main() {
     expect(scheduler.cancelled, isTrue);
   });
 
-  Future<void> pumpScreen(WidgetTester tester, {String? month}) async {
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    String? month,
+    bool offline = false,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -165,6 +169,7 @@ void main() {
           calendarMonthProvider.overrideWith(
             (ref, m) async => CalendarMonth(
               month: m,
+              offline: offline,
               days: [
                 for (var d = 1; d <= 30; d++)
                   _day(
@@ -185,6 +190,17 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('a saved month shown offline says so', (tester) async {
+    await pumpScreen(tester, offline: true);
+    expect(find.byKey(const ValueKey('calendar-offline')), findsOneWidget);
+    expect(find.textContaining('You are offline'), findsOneWidget);
+  });
+
+  testWidgets('a fresh month shows no offline notice', (tester) async {
+    await pumpScreen(tester);
+    expect(find.byKey(const ValueKey('calendar-offline')), findsNothing);
+  });
 
   testWidgets('month view lists special days and navigates months', (
     tester,

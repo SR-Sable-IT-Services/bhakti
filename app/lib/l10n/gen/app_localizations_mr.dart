@@ -694,4 +694,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String offlineSavedData(String when) {
     return 'तुम्ही ऑफलाइन आहात. $when रोजी साठवलेली माहिती दाखवली आहे.';
   }
+
+  @override
+  String get calendarOffline =>
+      'तुम्ही ऑफलाइन आहात. हे कॅलेंडर आधी साठवलेले आहे आणि कदाचित जुने असू शकते.';
 }

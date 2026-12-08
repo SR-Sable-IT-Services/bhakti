@@ -139,3 +139,5 @@ M43 (part 1): day-specific details. Home and the Your Day screen now share `DayV
 - M74: docs/PENDING_PLAN.md brought up to date (it still said "as of M50").
 - M75: the Firebase backend is marked "not in use" in its README and the main README, with the steps to retire it.
 - M76: dependency check: admin UI has 0 known vulnerabilities; app packages go_router 18.2.0, material_ui 1.13.0 and two others updated within their ranges (analyze and all tests pass).
+- M77: no change (Spring Boot 3.5.16 is already the newest 3.5 release).
+- M78: the calendar says "You are offline" when it shows a saved month because the server could not be reached.

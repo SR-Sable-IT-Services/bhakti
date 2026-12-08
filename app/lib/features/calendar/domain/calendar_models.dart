@@ -44,9 +44,17 @@ class CalendarDay {
 }
 
 class CalendarMonth {
-  const CalendarMonth({required this.month, required this.days});
+  const CalendarMonth({
+    required this.month,
+    required this.days,
+    this.offline = false,
+  });
 
-  factory CalendarMonth.fromJson(Map<String, dynamic> json) => CalendarMonth(
+  factory CalendarMonth.fromJson(
+    Map<String, dynamic> json, {
+    bool offline = false,
+  }) => CalendarMonth(
+    offline: offline,
     month: json['month'] as String,
     days: [
       for (final d in (json['days'] as List<dynamic>))
@@ -57,4 +65,8 @@ class CalendarMonth {
   /// `YYYY-MM`.
   final String month;
   final List<CalendarDay> days;
+
+  /// True when the server could not be reached and an earlier saved copy is
+  /// shown instead.
+  final bool offline;
 }

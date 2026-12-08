@@ -522,5 +522,6 @@
   "appearanceLight": "Light",
   "appearanceDark": "Dark",
   "offlineSavedData": "You are offline. Showing information saved on {when}.",
-  "@offlineSavedData": {"placeholders": {"when": {"type": "String"}}}
+  "@offlineSavedData": {"placeholders": {"when": {"type": "String"}}},
+  "calendarOffline": "You are offline. This calendar was saved earlier and may be out of date."
 }

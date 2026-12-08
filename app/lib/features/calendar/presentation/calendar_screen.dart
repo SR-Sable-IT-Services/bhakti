@@ -116,6 +116,14 @@ class _MonthView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (month.offline)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              l10n.calendarOffline,
+              key: const ValueKey('calendar-offline'),
+            ),
+          ),
         Row(
           children: [
             for (final w in weekdays)

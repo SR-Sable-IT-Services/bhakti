@@ -522,5 +522,6 @@
   "appearanceLight": "उजळ",
   "appearanceDark": "गडद",
   "offlineSavedData": "तुम्ही ऑफलाइन आहात. {when} रोजी साठवलेली माहिती दाखवली आहे.",
-  "@offlineSavedData": {"placeholders": {"when": {"type": "String"}}}
+  "@offlineSavedData": {"placeholders": {"when": {"type": "String"}}},
+  "calendarOffline": "तुम्ही ऑफलाइन आहात. हे कॅलेंडर आधी साठवलेले आहे आणि कदाचित जुने असू शकते."
 }

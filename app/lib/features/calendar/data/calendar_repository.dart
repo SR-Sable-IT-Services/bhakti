@@ -31,7 +31,10 @@ class CalendarRepository {
     } on Object {
       final cached = prefs.getString(key);
       if (cached == null) rethrow;
-      return CalendarMonth.fromJson(jsonDecode(cached) as Map<String, dynamic>);
+      return CalendarMonth.fromJson(
+        jsonDecode(cached) as Map<String, dynamic>,
+        offline: true,
+      );
     }
   }
 

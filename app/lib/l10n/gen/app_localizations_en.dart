@@ -699,4 +699,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String offlineSavedData(String when) {
     return 'You are offline. Showing information saved on $when.';
   }
+
+  @override
+  String get calendarOffline =>
+      'You are offline. This calendar was saved earlier and may be out of date.';
 }
