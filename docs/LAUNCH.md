@@ -42,8 +42,9 @@ Google Play
       user picks), shared with no one, encrypted in transit, deletable by the
       user on device. If telemetry is on: add crash logs and app interactions
       (optional, not linked to identity).
-- [ ] Declare the exact-alarm / notification behaviour only if prompted:
-      the app uses inexact alarms and the POST_NOTIFICATIONS permission.
+- [ ] Declare the permissions the app now uses (since M44: `SCHEDULE_EXACT_ALARM` and
+      `USE_FULL_SCREEN_INTENT`, plus `POST_NOTIFICATIONS`): see `docs/store/play-declarations.md`
+      for the wording and the risk (full-screen intent may be refused; the app still works).
 - [ ] Internal testing track first (release workflow does this), then closed
       testing with real people for the required period before production.
 
