@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks a deployed backend from the outside (run it from your laptop, not the VPS):
 #
-#   ./verify.sh https://api-staging.example.org [REVIEWER_TOKEN]
+#   ./verify.sh https://products.quantum-stack.com [REVIEWER_TOKEN]
 #
 # Prints PASS/FAIL/SKIP per check; exit 1 if any FAIL. With a token it also checks that the
 # admin API accepts it. Uses only curl (and python3 + pyyaml + jsonschema for the contract check).
@@ -45,6 +45,14 @@ if echo "$hdr" | grep -qi '^etag:' && echo "$hdr" | grep -qi '^cache-control:.*m
 else
   bad "ETag / Cache-Control missing"
 fi
+
+# The bare address leads to the admin UI (HomeController), with a relative Location that suits any proxy.
+r="$(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' "$base/" || true)"
+loc="$(curl -s -D - -o /dev/null -m 15 "$base/" | tr -d '\r' | sed -n 's/^[Ll]ocation: *//p')"
+case "$r" in
+  30[12]\ *) [ "$loc" = "/admin/" ] && pass "/ redirects to /admin/" || bad "/ redirects to '$loc' instead of /admin/" ;;
+  *) bad "/ does not redirect to the admin UI (got: $r)" ;;
+esac
 
 # Browser hardening headers (the app sends them; a proxy in front must not strip them).
 hdr="$(curl -s -D - -o /dev/null -m 15 "$base/admin/" || true)"

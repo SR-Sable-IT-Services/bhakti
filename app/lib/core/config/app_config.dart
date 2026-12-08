@@ -23,7 +23,10 @@ class AppConfig {
 
   factory AppConfig.fromEnvironment() => AppConfig(
     flavor: Flavor.parse(const String.fromEnvironment('FLAVOR')),
-    apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
+    apiBaseUrl: const String.fromEnvironment(
+      'API_BASE_URL',
+      defaultValue: defaultApiBaseUrl,
+    ),
     // Compile-time defines evaluate to '' here, which the lint mistakes for the
     // default.
     // ignore: avoid_redundant_argument_values
@@ -45,6 +48,9 @@ class AppConfig {
       senderId: const String.fromEnvironment('FIREBASE_SENDER_ID'),
     ),
   );
+
+  /// The backend every build talks to unless `API_BASE_URL` says otherwise.
+  static const defaultApiBaseUrl = 'https://products.quantum-stack.com';
 
   final Flavor flavor;
   final String apiBaseUrl;

@@ -5,7 +5,7 @@ name: Deploy backend to VPS
 # Setup: backend/spring/deploy/README.md ("Deploy from GitHub Actions").
 # Secrets (per GitHub Environment "staging" / "production"): VPS_HOST, VPS_USER, VPS_SSH_KEY,
 # VPS_KNOWN_HOSTS (output of `ssh-keyscan <host>` taken once from a trusted network).
-# Variable: DEPLOY_HEALTH_URL (optional), e.g. https://api-staging.example.org/healthz
+# Variable: DEPLOY_HEALTH_URL (optional), e.g. https://products.quantum-stack.com/healthz
 
 on:
   workflow_dispatch:
