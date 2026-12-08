@@ -6,13 +6,13 @@ import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/home/presentation/day_picker.dart';
 import 'package:bhakti/features/home/presentation/home_screen.dart';
+import 'package:bhakti/features/home/presentation/offline_notice.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One day's details for the profile's rashi (or another one picked here):
@@ -181,14 +181,7 @@ class _DayViewState extends ConsumerState<DayView> {
                       if (b.savedAt != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            l10n.offlineSavedData(
-                              DateFormat.MMMd(l10n.localeName)
-                                  .add_jm()
-                                  .format(b.savedAt!),
-                            ),
-                            key: const ValueKey('offline-saved'),
-                          ),
+                          child: OfflineNotice(savedAt: b.savedAt!),
                         ),
                       if (_voiceMissing)
                         Padding(

@@ -1,6 +1,7 @@
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/home/presentation/home_screen.dart';
+import 'package:bhakti/features/home/presentation/offline_notice.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,7 +66,17 @@ class _WeekScreenState extends ConsumerState<WeekScreen> {
                   ),
                 );
               }
-              return DailyCardView(card: weekly, date: b.date, rashi: b.rashi);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (b.savedAt != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: OfflineNotice(savedAt: b.savedAt!),
+                    ),
+                  DailyCardView(card: weekly, date: b.date, rashi: b.rashi),
+                ],
+              );
             },
             loading: () => const Padding(
               padding: EdgeInsets.only(top: 48),

@@ -59,4 +59,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Week headline'), findsOneWidget);
   });
+
+  testWidgets('a saved week shown offline says when it was saved', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'profile': '{"lang":"en","rashi":"karka"}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          clockProvider.overrideWithValue(() => DateTime(2026, 12, 8, 7)),
+          dayBundleProvider.overrideWith(
+            (ref, q) async => DailyBundle(
+              date: q.date,
+              lang: q.lang,
+              rashi: q.rashi,
+              location: q.location,
+              savedAt: DateTime(2026, 12, 7, 18, 30),
+              cards: const [
+                RashiWeeklyCard(
+                  weekStart: '2026-12-07',
+                  weekEnd: '2026-12-13',
+                  headline: 'Week headline',
+                  overall: 'Steady.',
+                ),
+              ],
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: buildTheme(Brightness.light),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const WeekScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('offline-saved')), findsOneWidget);
+    expect(find.textContaining('saved on Dec 7'), findsOneWidget);
+    expect(find.text('Week headline'), findsOneWidget);
+  });
 }
