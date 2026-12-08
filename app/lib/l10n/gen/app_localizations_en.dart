@@ -387,6 +387,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The day will appear as soon as you are online again.';
 
   @override
+  String onboardingStep(int n, int total) {
+    return 'Step $n of $total';
+  }
+
+  @override
   String get openSystemSettings => 'Open phone settings';
 
   @override

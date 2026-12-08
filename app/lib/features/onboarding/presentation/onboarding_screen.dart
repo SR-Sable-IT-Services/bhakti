@@ -153,6 +153,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: Column(
           children: [
             LinearProgressIndicator(value: (_step + 1) / 3),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  l10n.onboardingStep(_step + 1, 3),
+                  key: const ValueKey('onboarding-step'),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(16),

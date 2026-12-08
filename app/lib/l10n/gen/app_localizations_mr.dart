@@ -385,6 +385,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String get loadErrorHint => 'इंटरनेट मिळताच दिवसाची माहिती दिसेल.';
 
   @override
+  String onboardingStep(int n, int total) {
+    return 'पायरी $n / $total';
+  }
+
+  @override
   String get openSystemSettings => 'फोनच्या सेटिंग्ज उघडा';
 
   @override

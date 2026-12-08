@@ -725,6 +725,12 @@ abstract class AppLocalizations {
   /// **'इंटरनेट मिळताच दिवसाची माहिती दिसेल.'**
   String get loadErrorHint;
 
+  /// No description provided for @onboardingStep.
+  ///
+  /// In mr, this message translates to:
+  /// **'पायरी {n} / {total}'**
+  String onboardingStep(int n, int total);
+
   /// No description provided for @openSystemSettings.
   ///
   /// In mr, this message translates to:

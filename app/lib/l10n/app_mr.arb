@@ -311,6 +311,8 @@
   "legendFestival": "सण",
   "legendVrat": "व्रत",
   "loadErrorHint": "इंटरनेट मिळताच दिवसाची माहिती दिसेल.",
+  "onboardingStep": "पायरी {n} / {total}",
+  "@onboardingStep": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
   "openSystemSettings": "फोनच्या सेटिंग्ज उघडा",
   "batteryTips": "काही फोनमध्ये बॅटरी बचतीमुळे सूचना उशिरा येऊ शकतात. असे झाल्यास या अ‍ॅपसाठी बॅटरी निर्बंध काढा.",
   "notifTitleSpecial": "{special} · {tithi}",
