@@ -392,6 +392,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shareDay => 'Share this day';
+
+  @override
   String get openSystemSettings => 'Open phone settings';
 
   @override

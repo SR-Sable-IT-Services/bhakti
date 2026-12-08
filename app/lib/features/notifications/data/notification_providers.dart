@@ -10,6 +10,7 @@ import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 final notificationSchedulerProvider = Provider<NotificationScheduler>(
   (_) => PluginNotificationScheduler(),
@@ -64,3 +65,10 @@ final backgroundSyncProvider = Provider<void>((ref) {
   final refresher = ref.read(backgroundRefresherProvider);
   unawaited(onboarded ? refresher.ensureScheduled() : refresher.cancel());
 });
+
+/// Opens the system share sheet with the given text; replaced in tests.
+final shareProvider = Provider<Future<void> Function(String text)>(
+  (_) => (text) async {
+    await SharePlus.instance.share(ShareParams(text: text));
+  },
+);

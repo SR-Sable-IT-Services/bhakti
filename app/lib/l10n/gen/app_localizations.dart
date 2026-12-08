@@ -731,6 +731,12 @@ abstract class AppLocalizations {
   /// **'पायरी {n} / {total}'**
   String onboardingStep(int n, int total);
 
+  /// No description provided for @shareDay.
+  ///
+  /// In mr, this message translates to:
+  /// **'हा दिवस शेअर करा'**
+  String get shareDay;
+
   /// No description provided for @openSystemSettings.
   ///
   /// In mr, this message translates to:

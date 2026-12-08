@@ -313,6 +313,7 @@
   "loadErrorHint": "The day will appear as soon as you are online again.",
   "onboardingStep": "Step {n} of {total}",
   "@onboardingStep": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "shareDay": "Share this day",
   "openSystemSettings": "Open phone settings",
   "batteryTips": "On some phones, battery saving can delay notifications. If that happens, remove battery restrictions for this app.",
   "notifTitleSpecial": "{special} · {tithi}",

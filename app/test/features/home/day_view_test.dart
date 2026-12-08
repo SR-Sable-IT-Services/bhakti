@@ -59,6 +59,7 @@ class Harness {
   late FakeVoice voice;
   bool Function(BundleQuery) hasForecast = (_) => true;
   final forced = <bool>[];
+  final shared = <String>[];
 }
 
 Future<Harness> pumpDay(
@@ -81,6 +82,7 @@ Future<Harness> pumpDay(
         dailyRepositoryProvider.overrideWithValue(
           _RecordingRepo(DailyApi(Dio()), PrefsBundleCache(prefs), h.forced),
         ),
+        shareProvider.overrideWithValue((t) async => h.shared.add(t)),
         clockProvider.overrideWithValue(() => DateTime(2026, 12, 8, 7)),
         dayBundleProvider.overrideWith((ref, q) async {
           h.queries.add(q);
@@ -238,5 +240,14 @@ void main() {
     expect(h.forced, [true]);
     expect(h.queries.length, greaterThan(before));
     expect(find.textContaining('Headline'), findsWidgets);
+  });
+
+  testWidgets('share sends the day as plain text', (tester) async {
+    final h = await pumpDay(tester);
+    await tester.tap(find.byKey(const ValueKey('share-day')));
+    expect(h.shared, hasLength(1));
+    expect(h.shared.single, contains('Bhakti'));
+    expect(h.shared.single, contains('Tithi-2026-12-08'));
+    expect(h.shared.single, contains('Headline 2026-12-08 karka'));
   });
 }

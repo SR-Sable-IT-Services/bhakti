@@ -2,6 +2,7 @@ import 'package:bhakti/features/calendar/domain/calendar_models.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 /// One scheduled morning notification.
 class PlannedNotification {
@@ -152,4 +153,20 @@ List<PlannedNotification> planFestivalReminders({
     );
   }
   return plan;
+}
+
+/// Plain text of a day for sharing: date, tithi, special days, Rahu Kaal and
+/// the forecast headline.
+String shareText(AppLocalizations l10n, DailyBundle b, {required String date}) {
+  final p = b.card<PanchangCard>();
+  final r = b.card<RashiPredictionCard>();
+  final day = DateTime.tryParse(date);
+  return [
+    '${l10n.appName} · ${day == null ? date : DateFormat('EEEE, d MMMM', l10n.localeName).format(day)}',
+    if (p != null) _tithiLine(l10n, p),
+    if (p != null && p.specials.isNotEmpty)
+      p.specials.map((s) => s.name).join(', '),
+    if (p?.rahukaal != null) l10n.rahukaal(p!.rahukaal!),
+    if (r != null) ...[r.headline, r.overall],
+  ].join('\n');
 }

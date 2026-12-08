@@ -168,6 +168,14 @@ class _DayViewState extends ConsumerState<DayView> {
                         speaking: _speaking,
                         onPressed: _speaking ? _stop : () => _speak(b),
                       ),
+                      TextButton.icon(
+                        key: const ValueKey('share-day'),
+                        onPressed: () => ref.read(shareProvider)(
+                          shareText(l10n, b, date: _date),
+                        ),
+                        icon: const Icon(Icons.share_outlined),
+                        label: Text(l10n.shareDay),
+                      ),
                       if (_voiceMissing)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),

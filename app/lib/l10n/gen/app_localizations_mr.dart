@@ -390,6 +390,9 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get shareDay => 'हा दिवस शेअर करा';
+
+  @override
   String get openSystemSettings => 'फोनच्या सेटिंग्ज उघडा';
 
   @override
