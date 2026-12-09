@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **79**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **85**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -21,6 +21,12 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `muhuratRatingAvoid` | Better avoided | टाळावा |  |
 | `muhuratBestTime` | Good time: {time} | चांगली वेळ: {time} |  |
 | `muhuratAvoidTimes` | Avoid (Rahu Kaal, Yamaganda, Gulika): {times} | टाळा (राहुकाळ, यमगंड, गुलिक): {times} |  |
+| `sectionFamily` | Family and friends | कुटुंब आणि मित्र |  |
+| `familyHint` | Add up to 6 people to read their rashi forecast from the Home screen. Saved on this phone only. | ६ व्यक्तींपर्यंत जोडा, म्हणजे मुख्य स्क्रीनवर त्यांचे राशीभविष्य पाहता येईल. फक्त या फोनवर साठवले जाते. |  |
+| `familyAdd` | Add a person | व्यक्ती जोडा |  |
+| `familyNameLabel` | Name | नाव |  |
+| `familyRemove` | Remove {name} | {name} काढा |  |
+| `personMe` | Me | मी |  |
 | `devotionTitleFor` | Today's prayer: {deity} | आजची उपासना: {deity} |  |
 | `pickDate` | Choose a date | तारीख निवडा |  |
 | `exactAlarmsNeeded` | To read your day aloud at exactly the chosen time, allow "Alarms & reminders" for this app. | निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला "अलार्म आणि रिमाइंडर" परवानगी द्या. |  |

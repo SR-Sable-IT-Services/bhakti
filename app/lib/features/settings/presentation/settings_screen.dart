@@ -4,6 +4,7 @@ import 'package:bhakti/core/config/server_override.dart';
 import 'package:bhakti/core/telemetry/consent.dart';
 import 'package:bhakti/core/ui/choice_row.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
+import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/location/presentation/city_dropdown.dart';
 import 'package:bhakti/features/notifications/background/background_refresh.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
@@ -83,6 +84,45 @@ class SettingsScreen extends ConsumerWidget {
             selected: profile.rashi,
             onChanged: (r) => controller.save(profile.copyWith(rashi: r)),
           ),
+          const SizedBox(height: 16),
+          _SectionTitle(l10n.sectionFamily),
+          Text(l10n.familyHint, style: Theme.of(context).textTheme.bodyMedium),
+          for (var i = 0; i < profile.family.length; i++)
+            ListTile(
+              key: ValueKey('family-$i'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(profile.family[i].name),
+              subtitle: Text(l10n.rashiName(profile.family[i].rashi)),
+              trailing: IconButton(
+                key: ValueKey('family-remove-$i'),
+                tooltip: l10n.familyRemove(profile.family[i].name),
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => controller.save(
+                  profile.copyWith(family: [...profile.family]..removeAt(i)),
+                ),
+              ),
+            ),
+          if (profile.family.length < FamilyMember.maxCount)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('family-add'),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                icon: const Icon(Icons.person_add_alt),
+                label: Text(l10n.familyAdd),
+                onPressed: () async {
+                  final m = await showDialog<FamilyMember>(
+                    context: context,
+                    builder: (_) => const _AddPersonDialog(),
+                  );
+                  if (m != null) {
+                    await controller.save(
+                      profile.copyWith(family: [...profile.family, m]),
+                    );
+                  }
+                },
+              ),
+            ),
           const SizedBox(height: 16),
           _SectionTitle(l10n.sectionReminders),
           ListTile(
@@ -192,6 +232,70 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 /// Shows whether notifications are allowed and how to fix delivery problems.
+/// Asks for a name and a rashi; pops a [FamilyMember] or null.
+class _AddPersonDialog extends StatefulWidget {
+  const _AddPersonDialog();
+
+  @override
+  State<_AddPersonDialog> createState() => _AddPersonDialogState();
+}
+
+class _AddPersonDialogState extends State<_AddPersonDialog> {
+  final _name = TextEditingController();
+  Rashi _rashi = Rashi.mesha;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.familyAdd),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              key: const ValueKey('family-name'),
+              controller: _name,
+              maxLength: 30,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(labelText: l10n.familyNameLabel),
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.settingsRashi),
+            const SizedBox(height: 8),
+            RashiPicker(
+              selected: _rashi,
+              onChanged: (r) => setState(() => _rashi = r),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const ValueKey('family-save'),
+          onPressed: _name.text.trim().isEmpty
+              ? null
+              : () => Navigator.of(context)
+                    .pop(FamilyMember(name: _name.text.trim(), rashi: _rashi)),
+          child: Text(l10n.save),
+        ),
+      ],
+    );
+  }
+}
+
 class _SectionTitle extends StatelessWidget {
   const _SectionTitle(this.text);
 

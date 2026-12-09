@@ -6,7 +6,7 @@ Bhakti shows a daily Panchang, a rashi-based forecast and "Dinvishesh", and
 can send a morning notification with a spoken summary.
 
 ## What stays on your phone
-Your language, name (optional), rashi, birth date and time (optional, only
+Your language, name (optional), rashi, the names and rashis of up to 6 family members or friends you add (kept on the phone only; their forecast is requested like yours, by rashi only), birth date and time (optional, only
 used on the phone to suggest a rashi and never sent anywhere), city,
 notification time and voice setting. You can erase all of it any time in
 **Settings → Delete my data**; uninstalling also removes it.

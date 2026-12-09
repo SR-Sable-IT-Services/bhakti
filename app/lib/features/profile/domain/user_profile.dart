@@ -1,6 +1,24 @@
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/location/domain/city.dart';
 
+/// Someone else whose forecast this person looks up (kept on this phone only).
+class FamilyMember {
+  const FamilyMember({required this.name, required this.rashi});
+
+  factory FamilyMember.fromJson(Map<String, dynamic> json) => FamilyMember(
+    name: json['name'] as String,
+    rashi: Rashi.values.byName(json['rashi'] as String),
+  );
+
+  /// How many people can be added.
+  static const maxCount = 6;
+
+  final String name;
+  final Rashi rashi;
+
+  Map<String, dynamic> toJson() => {'name': name, 'rashi': rashi.name};
+}
+
 class UserProfile {
   const UserProfile({
     required this.lang,
@@ -13,6 +31,7 @@ class UserProfile {
     this.location = defaultCityKey,
     this.festivalReminders = false,
     this.vratReminders = false,
+    this.family = const [],
     this.textSize = TextSize.normal,
     this.appearance = Appearance.system,
   });
@@ -28,6 +47,10 @@ class UserProfile {
     location: json['location'] as String? ?? defaultCityKey,
     festivalReminders: json['festivalReminders'] as bool? ?? false,
     vratReminders: json['vratReminders'] as bool? ?? false,
+    family: [
+      for (final m in (json['family'] as List<dynamic>? ?? const []))
+        FamilyMember.fromJson(m as Map<String, dynamic>),
+    ],
     textSize: TextSize.fromName(json['textSize'] as String?),
     appearance: Appearance.fromName(json['appearance'] as String?),
   );
@@ -59,6 +82,9 @@ class UserProfile {
   /// Evening-before reminder for recurring vrats (Ekadashi, Sankashti, ...).
   final bool vratReminders;
 
+  /// People whose forecast can be shown from the day screen.
+  final List<FamilyMember> family;
+
   /// Extra text enlargement on top of the phone's own font setting.
   final TextSize textSize;
 
@@ -74,6 +100,7 @@ class UserProfile {
     String? location,
     bool? festivalReminders,
     bool? vratReminders,
+    List<FamilyMember>? family,
     TextSize? textSize,
     Appearance? appearance,
   }) => UserProfile(
@@ -87,6 +114,7 @@ class UserProfile {
     location: location ?? this.location,
     festivalReminders: festivalReminders ?? this.festivalReminders,
     vratReminders: vratReminders ?? this.vratReminders,
+    family: family ?? this.family,
     textSize: textSize ?? this.textSize,
     appearance: appearance ?? this.appearance,
   );
@@ -102,6 +130,7 @@ class UserProfile {
     'location': location,
     'festivalReminders': festivalReminders,
     'vratReminders': vratReminders,
+    'family': [for (final m in family) m.toJson()],
     'textSize': textSize.name,
     'appearance': appearance.name,
   };

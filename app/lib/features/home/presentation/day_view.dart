@@ -11,6 +11,7 @@ import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/streak/streak.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,6 +37,9 @@ class DayView extends ConsumerStatefulWidget {
 class _DayViewState extends ConsumerState<DayView> {
   late String _date;
   Rashi? _rashi;
+
+  /// 0 = me, 1.. = a family member, -1 = a rashi picked by hand.
+  int _person = 0;
   bool _speaking = false;
   bool _voiceMissing = false;
   bool _autoplayed = false;
@@ -75,9 +79,27 @@ class _DayViewState extends ConsumerState<DayView> {
     unawaited(_voice.stop());
     setState(() {
       _rashi = rashi;
+      _person = -1;
       _speaking = false;
       _voiceMissing = false;
     });
+  }
+
+  void _setPerson(int i, UserProfile profile) {
+    unawaited(_voice.stop());
+    setState(() {
+      _person = i;
+      _rashi = i == 0 ? null : profile.family[i - 1].rashi;
+      _speaking = false;
+      _voiceMissing = false;
+    });
+  }
+
+  /// Whose name the greeting uses: mine, a family member's, or nobody's.
+  String? _greetingName(UserProfile profile) {
+    final p = _person > profile.family.length ? 0 : _person;
+    if (p == 0) return profile.name;
+    return p > 0 ? profile.family[p - 1].name : null;
   }
 
   Future<void> _speak(DailyBundle b) async {
@@ -90,7 +112,7 @@ class _DayViewState extends ConsumerState<DayView> {
       _voiceMissing = false;
     });
     final result = await _voice.speak(
-      voiceScript(l10n, b, name: profile.name, today: onToday),
+      voiceScript(l10n, b, name: _greetingName(profile), today: onToday),
       lang: profile.lang,
       audioUrl: b.audioUrl,
     );
@@ -131,8 +153,14 @@ class _DayViewState extends ConsumerState<DayView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final profile = ref.watch(profileProvider);
     final base = ref.watch(bundleQueryProvider);
-    final rashi = _rashi ?? base.rashi;
+    final family = profile?.family ?? const <FamilyMember>[];
+    // The list can shrink in Settings while this screen stays open.
+    final person = _person > family.length ? 0 : _person;
+    final rashi = person > 0
+        ? family[person - 1].rashi
+        : (_rashi ?? base.rashi);
     final query = base.onDate(_date).withRashi(rashi);
     final bundle = ref.watch(dayBundleProvider(query));
     final picker = DayPicker(
@@ -142,6 +170,9 @@ class _DayViewState extends ConsumerState<DayView> {
       onDate: _setDate,
       onShift: _shiftDate,
       onRashi: _setRashi,
+      family: family,
+      person: person,
+      onPerson: profile == null ? null : (i) => _setPerson(i, profile),
     );
     return bundle.when(
       skipLoadingOnReload: true,

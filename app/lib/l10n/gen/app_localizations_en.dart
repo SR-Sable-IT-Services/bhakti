@@ -72,6 +72,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sectionFamily => 'Family and friends';
+
+  @override
+  String get familyHint =>
+      'Add up to 6 people to read their rashi forecast from the Home screen. Saved on this phone only.';
+
+  @override
+  String get familyAdd => 'Add a person';
+
+  @override
+  String get familyNameLabel => 'Name';
+
+  @override
+  String familyRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get personMe => 'Me';
+
+  @override
   String get dinviseshTitle => 'Dinvishesh';
 
   @override

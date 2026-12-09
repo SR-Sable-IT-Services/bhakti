@@ -27,6 +27,13 @@
   "muhuratAvoidTimes": "टाळा (राहुकाळ, यमगंड, गुलिक): {times}",
   "@muhuratBestTime": {"placeholders": {"time": {"type": "String"}}},
   "@muhuratAvoidTimes": {"placeholders": {"times": {"type": "String"}}},
+  "sectionFamily": "कुटुंब आणि मित्र",
+  "familyHint": "६ व्यक्तींपर्यंत जोडा, म्हणजे मुख्य स्क्रीनवर त्यांचे राशीभविष्य पाहता येईल. फक्त या फोनवर साठवले जाते.",
+  "familyAdd": "व्यक्ती जोडा",
+  "familyNameLabel": "नाव",
+  "familyRemove": "{name} काढा",
+  "@familyRemove": {"placeholders": {"name": {"type": "String"}}},
+  "personMe": "मी",
   "dinviseshTitle": "दिनविशेष",
   "devotionTitleFor": "आजची उपासना: {deity}",
   "@devotionTitleFor": {

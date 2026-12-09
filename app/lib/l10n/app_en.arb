@@ -27,6 +27,13 @@
   "muhuratAvoidTimes": "Avoid (Rahu Kaal, Yamaganda, Gulika): {times}",
   "@muhuratBestTime": {"placeholders": {"time": {"type": "String"}}},
   "@muhuratAvoidTimes": {"placeholders": {"times": {"type": "String"}}},
+  "sectionFamily": "Family and friends",
+  "familyHint": "Add up to 6 people to read their rashi forecast from the Home screen. Saved on this phone only.",
+  "familyAdd": "Add a person",
+  "familyNameLabel": "Name",
+  "familyRemove": "Remove {name}",
+  "@familyRemove": {"placeholders": {"name": {"type": "String"}}},
+  "personMe": "Me",
   "dinviseshTitle": "Dinvishesh",
   "devotionTitleFor": "Today's prayer: {deity}",
   "@devotionTitleFor": {

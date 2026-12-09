@@ -1,5 +1,6 @@
 import 'package:bhakti/features/daily/data/daily_providers.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
+import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,9 @@ class DayPicker extends ConsumerWidget {
     required this.onDate,
     required this.onShift,
     required this.onRashi,
+    this.family = const [],
+    this.person = 0,
+    this.onPerson,
     super.key,
   });
 
@@ -28,6 +32,13 @@ class DayPicker extends ConsumerWidget {
   /// Move by whole days (negative = back), from the view's latest date.
   final ValueChanged<int> onShift;
   final ValueChanged<Rashi> onRashi;
+
+  /// Other people the user added; chips let one switch between them.
+  final List<FamilyMember> family;
+
+  /// 0 = the user, 1.. = [family] member, -1 = a rashi picked by hand.
+  final int person;
+  final ValueChanged<int>? onPerson;
 
   DateTime get _day => DateTime.parse(date);
 
@@ -98,6 +109,24 @@ class DayPicker extends ConsumerWidget {
               ),
             ],
           ),
+          if (family.isNotEmpty && onPerson != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (var i = 0; i <= family.length; i++)
+                    ChoiceChip(
+                      key: ValueKey('person-$i'),
+                      label: Text(i == 0 ? l10n.personMe : family[i - 1].name),
+                      selected: person == i,
+                      onSelected: (_) => onPerson!(i),
+                    ),
+                ],
+              ),
+            ),
           Wrap(
             spacing: 8,
             runSpacing: 4,

@@ -71,6 +71,27 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get sectionFamily => 'कुटुंब आणि मित्र';
+
+  @override
+  String get familyHint =>
+      '६ व्यक्तींपर्यंत जोडा, म्हणजे मुख्य स्क्रीनवर त्यांचे राशीभविष्य पाहता येईल. फक्त या फोनवर साठवले जाते.';
+
+  @override
+  String get familyAdd => 'व्यक्ती जोडा';
+
+  @override
+  String get familyNameLabel => 'नाव';
+
+  @override
+  String familyRemove(String name) {
+    return '$name काढा';
+  }
+
+  @override
+  String get personMe => 'मी';
+
+  @override
   String get dinviseshTitle => 'दिनविशेष';
 
   @override

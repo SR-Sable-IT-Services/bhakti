@@ -203,6 +203,42 @@ abstract class AppLocalizations {
   /// **'टाळा (राहुकाळ, यमगंड, गुलिक): {times}'**
   String muhuratAvoidTimes(String times);
 
+  /// No description provided for @sectionFamily.
+  ///
+  /// In mr, this message translates to:
+  /// **'कुटुंब आणि मित्र'**
+  String get sectionFamily;
+
+  /// No description provided for @familyHint.
+  ///
+  /// In mr, this message translates to:
+  /// **'६ व्यक्तींपर्यंत जोडा, म्हणजे मुख्य स्क्रीनवर त्यांचे राशीभविष्य पाहता येईल. फक्त या फोनवर साठवले जाते.'**
+  String get familyHint;
+
+  /// No description provided for @familyAdd.
+  ///
+  /// In mr, this message translates to:
+  /// **'व्यक्ती जोडा'**
+  String get familyAdd;
+
+  /// No description provided for @familyNameLabel.
+  ///
+  /// In mr, this message translates to:
+  /// **'नाव'**
+  String get familyNameLabel;
+
+  /// No description provided for @familyRemove.
+  ///
+  /// In mr, this message translates to:
+  /// **'{name} काढा'**
+  String familyRemove(String name);
+
+  /// No description provided for @personMe.
+  ///
+  /// In mr, this message translates to:
+  /// **'मी'**
+  String get personMe;
+
   /// No description provided for @dinviseshTitle.
   ///
   /// In mr, this message translates to:

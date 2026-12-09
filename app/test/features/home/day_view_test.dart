@@ -74,10 +74,12 @@ Future<Harness> pumpDay(
   String? date,
   String lang = 'en',
   String rashi = 'karka',
+  String family = '[]',
 }) async {
   final h = Harness()..savedAt = savedAt;
   SharedPreferences.setMockInitialValues({
-    'profile': '{"lang":"$lang","rashi":"$rashi","name":"Asha"}',
+    'profile':
+        '{"lang":"$lang","rashi":"$rashi","name":"Asha","family":$family}',
   });
   final prefs = await SharedPreferences.getInstance();
   h.voice = FakeVoice();
@@ -188,6 +190,41 @@ void main() {
     expect(h.queries.last.date, '2026-12-08');
     expect(h.queries.last.rashi, Rashi.simha);
     expect(find.text('Headline 2026-12-08 simha'), findsOneWidget);
+  });
+
+  testWidgets('family chips switch whose forecast and greeting are shown', (
+    tester,
+  ) async {
+    final h = await pumpDay(
+      tester,
+      family:
+          '[{"name":"Mother","rashi":"simha"},{"name":"Ravi","rashi":"tula"}]',
+    );
+    expect(find.byKey(const ValueKey('person-0')), findsOneWidget);
+    expect(find.text('Mother'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('person-1')));
+    await tester.pumpAndSettle();
+    expect(h.queries.last.rashi, Rashi.simha);
+    expect(find.text('Headline 2026-12-08 simha'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('person-2')));
+    await tester.pumpAndSettle();
+    expect(h.queries.last.rashi, Rashi.tula);
+    await tester.tap(find.byKey(const ValueKey('person-0')));
+    await tester.pumpAndSettle();
+    // Back to my own (served from the provider cache, so look at the screen).
+    expect(find.text('Headline 2026-12-08 karka'), findsOneWidget);
+    // Picking a rashi by hand clears the chip selection.
+    await tester.tap(find.byKey(const ValueKey('pick-rashi')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Simha (Leo)').last);
+    await tester.pumpAndSettle();
+    final chips = tester.widgetList<ChoiceChip>(find.byType(ChoiceChip));
+    expect(chips.where((c) => c.selected), isEmpty);
+  });
+
+  testWidgets('no family: no chips', (tester) async {
+    await pumpDay(tester);
+    expect(find.byType(ChoiceChip), findsNothing);
   });
 
   testWidgets('a date without an approved forecast says so, Panchang stays', (
