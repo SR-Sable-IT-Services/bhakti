@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **85**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **87**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -27,6 +27,8 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `familyNameLabel` | Name | नाव |  |
 | `familyRemove` | Remove {name} | {name} काढा |  |
 | `personMe` | Me | मी |  |
+| `premiumLockedTitle` | This is part of a plan that is not available yet | हे अद्याप उपलब्ध नसलेल्या योजनेचा भाग आहे |  |
+| `premiumLockedBody` | Everything in Bhakti stays free for now. We will tell you before that changes. | सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू. |  |
 | `devotionTitleFor` | Today's prayer: {deity} | आजची उपासना: {deity} |  |
 | `pickDate` | Choose a date | तारीख निवडा |  |
 | `exactAlarmsNeeded` | To read your day aloud at exactly the chosen time, allow "Alarms & reminders" for this app. | निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला "अलार्म आणि रिमाइंडर" परवानगी द्या. |  |

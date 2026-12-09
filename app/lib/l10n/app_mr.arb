@@ -34,6 +34,8 @@
   "familyRemove": "{name} काढा",
   "@familyRemove": {"placeholders": {"name": {"type": "String"}}},
   "personMe": "मी",
+  "premiumLockedTitle": "हे अद्याप उपलब्ध नसलेल्या योजनेचा भाग आहे",
+  "premiumLockedBody": "सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू.",
   "dinviseshTitle": "दिनविशेष",
   "devotionTitleFor": "आजची उपासना: {deity}",
   "@devotionTitleFor": {

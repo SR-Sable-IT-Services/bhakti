@@ -19,6 +19,7 @@ class AppConfig {
     this.privacyPolicyUrl = '',
     this.supportEmail = '',
     this.fullScreenReminder = true,
+    this.premiumEnforced = false,
   });
 
   factory AppConfig.fromEnvironment() => AppConfig(
@@ -41,6 +42,9 @@ class AppConfig {
       'FULL_SCREEN_REMINDER',
       defaultValue: true,
     ),
+    // Compile-time define; the lint mistakes the default for a redundant value.
+    // ignore: avoid_redundant_argument_values
+    premiumEnforced: const bool.fromEnvironment('PREMIUM_ENFORCED'),
     firebase: FirebaseSettings.fromValues(
       apiKey: const String.fromEnvironment('FIREBASE_API_KEY'),
       appId: const String.fromEnvironment('FIREBASE_APP_ID'),
@@ -65,6 +69,10 @@ class AppConfig {
   /// off (config/prod.json) and its manifest drops the permission, leaving a
   /// normal notification whose tap starts the voice.
   final bool fullScreenReminder;
+
+  /// Whether premium features are locked for non-subscribers
+  /// (features/premium/entitlements.dart). Off: everything is free.
+  final bool premiumEnforced;
 
   /// Null when Firebase is not configured for this flavor.
   final FirebaseSettings? firebase;

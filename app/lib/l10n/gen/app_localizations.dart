@@ -239,6 +239,18 @@ abstract class AppLocalizations {
   /// **'मी'**
   String get personMe;
 
+  /// No description provided for @premiumLockedTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'हे अद्याप उपलब्ध नसलेल्या योजनेचा भाग आहे'**
+  String get premiumLockedTitle;
+
+  /// No description provided for @premiumLockedBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू.'**
+  String get premiumLockedBody;
+
   /// No description provided for @dinviseshTitle.
   ///
   /// In mr, this message translates to:

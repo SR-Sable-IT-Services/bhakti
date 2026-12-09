@@ -92,6 +92,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get personMe => 'मी';
 
   @override
+  String get premiumLockedTitle => 'हे अद्याप उपलब्ध नसलेल्या योजनेचा भाग आहे';
+
+  @override
+  String get premiumLockedBody =>
+      'सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू.';
+
+  @override
   String get dinviseshTitle => 'दिनविशेष';
 
   @override

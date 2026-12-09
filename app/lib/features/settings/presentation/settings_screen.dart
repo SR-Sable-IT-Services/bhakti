@@ -10,6 +10,7 @@ import 'package:bhakti/features/notifications/background/background_refresh.dart
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:bhakti/features/premium/entitlements.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/rashi/presentation/rashi_names.dart';
@@ -102,7 +103,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          if (profile.family.length < FamilyMember.maxCount)
+          if (profile.family.length < FamilyMember.maxCount &&
+              ref.watch(entitlementsProvider).canUse(Feature.familyProfiles))
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

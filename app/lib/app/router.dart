@@ -6,6 +6,8 @@ import 'package:bhakti/features/home/presentation/week_screen.dart';
 import 'package:bhakti/features/muhurat/presentation/muhurat_screen.dart';
 import 'package:bhakti/features/notifications/presentation/today_screen.dart';
 import 'package:bhakti/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:bhakti/features/premium/entitlements.dart';
+import 'package:bhakti/features/premium/premium_gate.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -50,7 +52,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             WeekScreen(date: state.uri.queryParameters['date']),
       ),
-      GoRoute(path: '/muhurat', builder: (_, _) => const MuhuratScreen()),
+      GoRoute(
+        path: '/muhurat',
+        builder: (_, _) =>
+            const PremiumGate(feature: Feature.muhurat, child: MuhuratScreen()),
+      ),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
     ],

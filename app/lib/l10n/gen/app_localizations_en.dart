@@ -93,6 +93,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personMe => 'Me';
 
   @override
+  String get premiumLockedTitle =>
+      'This is part of a plan that is not available yet';
+
+  @override
+  String get premiumLockedBody =>
+      'Everything in Bhakti stays free for now. We will tell you before that changes.';
+
+  @override
   String get dinviseshTitle => 'Dinvishesh';
 
   @override

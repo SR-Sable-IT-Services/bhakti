@@ -51,7 +51,11 @@ class HomeScreen extends StatelessWidget {
 
 /// Hero first, then the cards in reading order: forecast, weekly outlook,
 /// Panchang details, Dinvishesh. [afterHero] goes between hero and cards.
-List<Widget> dayWidgets(DailyBundle b, {Widget? afterHero}) {
+List<Widget> dayWidgets(
+  DailyBundle b, {
+  Widget? afterHero,
+  bool showMonthly = true,
+}) {
   int rank(DailyCard c) => switch (c) {
     RashiPredictionCard() => 0,
     RashiWeeklyCard() => 1,
@@ -60,7 +64,10 @@ List<Widget> dayWidgets(DailyBundle b, {Widget? afterHero}) {
     DevotionCard() => 4,
     DinviseshCard() => 5,
   };
-  final ordered = [...b.cards]..sort((x, y) => rank(x).compareTo(rank(y)));
+  final ordered = [
+    for (final c in b.cards)
+      if (showMonthly || c is! RashiMonthlyCard) c,
+  ]..sort((x, y) => rank(x).compareTo(rank(y)));
   return [
     DayHero(date: b.date, panchang: b.card<PanchangCard>()),
     ?afterHero,

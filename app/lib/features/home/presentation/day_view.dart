@@ -10,6 +10,7 @@ import 'package:bhakti/features/home/presentation/offline_notice.dart';
 import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
+import 'package:bhakti/features/premium/entitlements.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/streak/streak.dart';
@@ -202,6 +203,9 @@ class _DayViewState extends ConsumerState<DayView> {
               picker,
               ...dayWidgets(
                 b,
+                showMonthly: ref
+                    .watch(entitlementsProvider)
+                    .canUse(Feature.monthlyOutlook),
                 afterHero: Padding(
                   padding: const EdgeInsets.only(bottom: 14),
                   child: Column(
