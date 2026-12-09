@@ -125,6 +125,12 @@ abstract class AppLocalizations {
   /// **'दिनविशेष'**
   String get dinviseshTitle;
 
+  /// No description provided for @devotionTitleFor.
+  ///
+  /// In mr, this message translates to:
+  /// **'आजची उपासना: {deity}'**
+  String devotionTitleFor(String deity);
+
   /// No description provided for @tithi.
   ///
   /// In mr, this message translates to:

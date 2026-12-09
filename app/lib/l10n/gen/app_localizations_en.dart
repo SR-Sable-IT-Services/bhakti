@@ -25,6 +25,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dinviseshTitle => 'Dinvishesh';
 
   @override
+  String devotionTitleFor(String deity) {
+    return 'Today\'s prayer: $deity';
+  }
+
+  @override
   String tithi(String value) {
     return 'Tithi: $value';
   }

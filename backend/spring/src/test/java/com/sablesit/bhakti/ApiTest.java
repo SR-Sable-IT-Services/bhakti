@@ -32,6 +32,12 @@ class ApiTest {
             String body = mvc.perform(get(c.get("path").asText()))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
             JsonNode actual = mapper.readTree(body);
+            // The golden file comes from the Node service, which has no devotion card (M100; tested below).
+            if (actual.has("cards")) {
+                var kept = mapper.createArrayNode();
+                actual.get("cards").forEach(card -> { if (!"devotion".equals(card.get("type").asText())) kept.add(card); });
+                ((com.fasterxml.jackson.databind.node.ObjectNode) actual).set("cards", kept);
+            }
             JsonNode expected = c.get("expected");
             if (expected.has("cards")) {
                 assertEquals(expected.get("cards").size(), actual.get("cards").size(), c.get("path").asText() + " card count");
@@ -41,6 +47,35 @@ class ApiTest {
                 }
             }
             assertEquals(expected, actual, c.get("path").asText());
+        }
+    }
+
+    @Test
+    void everyBundleCarriesTheWeekdayDevotionCardInTheRequestedLanguage() throws Exception {
+        // 2026-12-08 is a Tuesday (Ganesha); 2026-12-13 a Sunday (Surya).
+        for (String[] c : new String[][] {
+            {"2026-12-08", "mr", "श्री गणेश"}, {"2026-12-08", "en", "Lord Ganesha"},
+            {"2026-12-13", "mr", "श्री सूर्यनारायण"}, {"2026-12-13", "en", "Lord Surya"}}) {
+            String body = mvc.perform(get("/v1/bundle?date=" + c[0] + "&lang=" + c[1] + "&rashi=mesha"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            JsonNode card = null;
+            for (JsonNode n : mapper.readTree(body).get("cards")) if ("devotion".equals(n.get("type").asText())) card = n;
+            assertTrue(card != null, c[0] + " has a devotion card");
+            assertEquals(1, card.get("version").asInt());
+            assertEquals(c[2], card.get("payload").get("deity").asText());
+            assertTrue(!card.get("payload").get("mantra").asText().isBlank());
+            assertTrue(!card.get("payload").get("meaning").asText().isBlank());
+        }
+    }
+
+    @Test
+    void devotionDataCoversEveryWeekdayInBothLanguages() {
+        for (int d = 1; d <= 7; d++) {
+            JsonNode n = com.sablesit.bhakti.Data.DEVOTION.get(String.valueOf(d));
+            assertTrue(n != null, "weekday " + d);
+            for (String l : new String[] {"mr", "en"}) {
+                assertTrue(!n.get("deity").get(l).asText().isBlank() && !n.get("meaning").get(l).asText().isBlank());
+            }
         }
     }
 

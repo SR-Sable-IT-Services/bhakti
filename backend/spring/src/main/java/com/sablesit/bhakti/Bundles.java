@@ -54,6 +54,19 @@ public class Bundles {
         return items;
     }
 
+    /** The weekday deity with a short mantra and its meaning (data/devotion.json), in the request language. */
+    static java.util.Optional<Map<String, Object>> devotion(String date, String lang) {
+        com.fasterxml.jackson.databind.JsonNode d =
+            Data.DEVOTION.get(String.valueOf(java.time.LocalDate.parse(date).getDayOfWeek().getValue()));
+        if (d == null) return java.util.Optional.empty();
+        String l = "mr".equals(lang) ? "mr" : "en";
+        Map<String, Object> p = new LinkedHashMap<>();
+        p.put("deity", d.get("deity").get(l).asText());
+        p.put("mantra", d.get("mantra").asText());
+        p.put("meaning", d.get("meaning").get(l).asText());
+        return java.util.Optional.of(p);
+    }
+
     public Map<String, Object> bundle(String date, String lang, String rashi, String location) {
         List<Map<String, Object>> cards = new ArrayList<>();
         cards.add(card("panchang", Panchang.compute(date, location, lang)));
@@ -70,6 +83,8 @@ public class Bundles {
         });
         List<Map<String, Object>> items = dinviseshItems(date, lang);
         if (!items.isEmpty()) cards.add(card("dinvishesh", Map.of("items", items)));
+        // Last, so the positions of the older cards never change for existing clients.
+        devotion(date, lang).ifPresent(p -> cards.add(card("devotion", p)));
 
         Map<String, Object> b = new LinkedHashMap<>();
         b.put("date", date);

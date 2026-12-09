@@ -5,6 +5,14 @@
   "panchangTitle": "पंचांग",
   "rashiTitle": "आजचे राशीभविष्य",
   "dinviseshTitle": "दिनविशेष",
+  "devotionTitleFor": "आजची उपासना: {deity}",
+  "@devotionTitleFor": {
+    "placeholders": {
+      "deity": {
+        "type": "String"
+      }
+    }
+  },
   "tithi": "तिथी: {value}",
   "nakshatra": "नक्षत्र: {value}",
   "sunriseSunset": "सूर्योदय {sunrise} · सूर्यास्त {sunset}",

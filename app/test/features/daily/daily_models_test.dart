@@ -114,4 +114,31 @@ void main() {
     expect(w.headline, 'सुखद आठवडा');
     expect(b.cards, hasLength(1));
   });
+
+  test('devotion card parses and unknown versions are skipped', () {
+    final b = DailyBundle.fromJson({
+      'date': '2026-12-08',
+      'lang': 'en',
+      'rashi': 'mesha',
+      'location': 'pune',
+      'cards': [
+        {
+          'type': 'devotion',
+          'version': 1,
+          'payload': {
+            'deity': 'Lord Ganesha',
+            'mantra': 'a\nb',
+            'meaning': 'm',
+          },
+        },
+        {
+          'type': 'devotion',
+          'version': 2,
+          'payload': {'x': 1},
+        },
+      ],
+    });
+    expect(b.cards, hasLength(1));
+    expect(b.card<DevotionCard>()!.mantra, 'a\nb');
+  });
 }

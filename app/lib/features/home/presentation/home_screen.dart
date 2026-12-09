@@ -50,7 +50,8 @@ List<Widget> dayWidgets(DailyBundle b, {Widget? afterHero}) {
     RashiPredictionCard() => 0,
     RashiWeeklyCard() => 1,
     PanchangCard() => 2,
-    DinviseshCard() => 3,
+    DevotionCard() => 3,
+    DinviseshCard() => 4,
   };
   final ordered = [...b.cards]..sort((x, y) => rank(x).compareTo(rank(y)));
   return [
@@ -106,6 +107,28 @@ class DailyCardView extends StatelessWidget {
           luckyColour: c.luckyColour,
           luckyNumber: c.luckyNumber,
           caution: c.caution,
+        );
+      case final DevotionCard c:
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.devotionTitleFor(c.deity),
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                SelectableText(
+                  c.mantra,
+                  style: theme.textTheme.titleLarge?.copyWith(height: 1.5),
+                ),
+                const SizedBox(height: 8),
+                Text(c.meaning, style: theme.textTheme.bodyLarge),
+              ],
+            ),
+          ),
         );
       case final DinviseshCard c:
         final lines = [

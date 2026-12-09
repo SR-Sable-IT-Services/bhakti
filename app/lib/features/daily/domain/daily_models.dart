@@ -252,6 +252,27 @@ class DinviseshCard extends DailyCard {
   final List<DinviseshItem> items;
 }
 
+/// The deity of the weekday with a short traditional mantra and its meaning.
+class DevotionCard extends DailyCard {
+  const DevotionCard({
+    required this.deity,
+    required this.mantra,
+    required this.meaning,
+  });
+
+  factory DevotionCard.fromPayload(Map<String, dynamic> p) => DevotionCard(
+    deity: p['deity'] as String,
+    mantra: p['mantra'] as String,
+    meaning: p['meaning'] as String,
+  );
+
+  final String deity;
+
+  /// Devanagari, lines separated by a newline.
+  final String mantra;
+  final String meaning;
+}
+
 class DailyBundle {
   const DailyBundle({
     required this.date,
@@ -281,6 +302,7 @@ class DailyBundle {
           payload,
         ),
         'dinvishesh' when version == 1 => DinviseshCard.fromPayload(payload),
+        'devotion' when version == 1 => DevotionCard.fromPayload(payload),
         _ => null,
       };
       if (card != null) cards.add(card);

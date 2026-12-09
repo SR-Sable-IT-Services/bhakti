@@ -179,7 +179,7 @@ components:
       properties:
         type:
           type: string
-          description: "Known: panchang, rashi_prediction, rashi_weekly, dinvishesh. Clients ignore unknown types."
+          description: "Known: panchang, rashi_prediction, rashi_weekly, devotion, dinvishesh. Clients ignore unknown types."
         version: { type: integer, minimum: 1 }
         payload: { type: object }
       discriminator: { propertyName: type }
@@ -247,6 +247,17 @@ components:
         luckyColour: { type: string }
         luckyNumber: { type: integer }
         caution: { type: string }
+    DevotionPayload:
+      description: >
+        Payload of a `devotion` card (v1): the deity of the weekday with a short
+        traditional mantra (public domain) and a one-line meaning, in the
+        requested language. Always present.
+      type: object
+      required: [deity, mantra, meaning]
+      properties:
+        deity: { type: string }
+        mantra: { type: string, description: "Devanagari; lines separated by \n" }
+        meaning: { type: string }
     DinvisheshPayload:
       description: >
         Payload of a `dinvishesh` card (v1): approved "this day" items for the
