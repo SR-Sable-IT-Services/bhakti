@@ -34,13 +34,13 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test --coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: app/coverage/lcov.info
       - name: Build dev debug APK
         run: flutter build apk --debug --flavor dev --dart-define-from-file=config/dev.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bhakti-dev-debug-apk
           path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
