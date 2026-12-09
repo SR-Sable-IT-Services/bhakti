@@ -26,6 +26,12 @@ class HomeScreen extends StatelessWidget {
             onPressed: () => context.push('/calendar'),
           ),
           IconButton(
+            key: const ValueKey('open-muhurat'),
+            tooltip: l10n.muhuratTitle,
+            icon: const Icon(Icons.schedule),
+            onPressed: () => context.push('/muhurat'),
+          ),
+          IconButton(
             key: const ValueKey('open-week'),
             tooltip: l10n.weekScreenTitle,
             icon: const Icon(Icons.view_week_outlined),

@@ -27,6 +27,50 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get muhuratTitle => 'मुहूर्त शोधक';
+
+  @override
+  String get muhuratVenture => 'नवीन उपक्रम';
+
+  @override
+  String get muhuratVehicle => 'वाहन';
+
+  @override
+  String get muhuratHome => 'नवीन घर';
+
+  @override
+  String get muhuratEducation => 'शिक्षणारंभ';
+
+  @override
+  String get muhuratGoodOnly => 'फक्त शुभ दिवस दाखवा';
+
+  @override
+  String get muhuratNoDays =>
+      'पुढील ३० दिवसांत स्पष्टपणे शुभ दिवस नाही. सर्व दिवस पाहण्यासाठी स्विच बंद करा.';
+
+  @override
+  String get muhuratLoadError => 'मुहूर्त लोड करता आला नाही. कनेक्शन तपासा.';
+
+  @override
+  String get muhuratRatingGood => 'शुभ';
+
+  @override
+  String get muhuratRatingFair => 'मध्यम';
+
+  @override
+  String get muhuratRatingAvoid => 'टाळावा';
+
+  @override
+  String muhuratBestTime(String time) {
+    return 'चांगली वेळ: $time';
+  }
+
+  @override
+  String muhuratAvoidTimes(String times) {
+    return 'टाळा (राहुकाळ, यमगंड, गुलिक): $times';
+  }
+
+  @override
   String get dinviseshTitle => 'दिनविशेष';
 
   @override

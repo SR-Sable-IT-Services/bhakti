@@ -125,6 +125,84 @@ abstract class AppLocalizations {
   /// **'भक्तीसोबत सलग {count} दिवस'**
   String streakDays(int count);
 
+  /// No description provided for @muhuratTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'मुहूर्त शोधक'**
+  String get muhuratTitle;
+
+  /// No description provided for @muhuratVenture.
+  ///
+  /// In mr, this message translates to:
+  /// **'नवीन उपक्रम'**
+  String get muhuratVenture;
+
+  /// No description provided for @muhuratVehicle.
+  ///
+  /// In mr, this message translates to:
+  /// **'वाहन'**
+  String get muhuratVehicle;
+
+  /// No description provided for @muhuratHome.
+  ///
+  /// In mr, this message translates to:
+  /// **'नवीन घर'**
+  String get muhuratHome;
+
+  /// No description provided for @muhuratEducation.
+  ///
+  /// In mr, this message translates to:
+  /// **'शिक्षणारंभ'**
+  String get muhuratEducation;
+
+  /// No description provided for @muhuratGoodOnly.
+  ///
+  /// In mr, this message translates to:
+  /// **'फक्त शुभ दिवस दाखवा'**
+  String get muhuratGoodOnly;
+
+  /// No description provided for @muhuratNoDays.
+  ///
+  /// In mr, this message translates to:
+  /// **'पुढील ३० दिवसांत स्पष्टपणे शुभ दिवस नाही. सर्व दिवस पाहण्यासाठी स्विच बंद करा.'**
+  String get muhuratNoDays;
+
+  /// No description provided for @muhuratLoadError.
+  ///
+  /// In mr, this message translates to:
+  /// **'मुहूर्त लोड करता आला नाही. कनेक्शन तपासा.'**
+  String get muhuratLoadError;
+
+  /// No description provided for @muhuratRatingGood.
+  ///
+  /// In mr, this message translates to:
+  /// **'शुभ'**
+  String get muhuratRatingGood;
+
+  /// No description provided for @muhuratRatingFair.
+  ///
+  /// In mr, this message translates to:
+  /// **'मध्यम'**
+  String get muhuratRatingFair;
+
+  /// No description provided for @muhuratRatingAvoid.
+  ///
+  /// In mr, this message translates to:
+  /// **'टाळावा'**
+  String get muhuratRatingAvoid;
+
+  /// No description provided for @muhuratBestTime.
+  ///
+  /// In mr, this message translates to:
+  /// **'चांगली वेळ: {time}'**
+  String muhuratBestTime(String time);
+
+  /// No description provided for @muhuratAvoidTimes.
+  ///
+  /// In mr, this message translates to:
+  /// **'टाळा (राहुकाळ, यमगंड, गुलिक): {times}'**
+  String muhuratAvoidTimes(String times);
+
   /// No description provided for @dinviseshTitle.
   ///
   /// In mr, this message translates to:

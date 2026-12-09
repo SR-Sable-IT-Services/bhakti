@@ -112,7 +112,15 @@ def main(base):
             problems.append(f"calendar {month}: HTTP {st}")
         else:
             check(f"calendar {month}", response_schema("/v1/calendar"), doc)
+    for act in ("venture", "vehicle", "home", "education"):
+        for lang in ("mr", "en"):
+            st, doc, _ = get(base, "/v1/muhurat", date="2026-12-08", activity=act, days=30, lang=lang, location="pune")
+            if st != 200:
+                problems.append(f"muhurat {act} {lang}: HTTP {st}")
+            else:
+                check(f"muhurat {act} {lang}", response_schema("/v1/muhurat"), doc)
     for what, path, q in [
+        ("bad activity", "/v1/muhurat", dict(date="2026-12-08", activity="zz")),
         ("bad date", "/v1/bundle", dict(date="x", rashi="karka")),
         ("bad rashi", "/v1/bundle", dict(date="2026-12-08", rashi="zz")),
         ("bad lang", "/v1/bundle", dict(date="2026-12-08", rashi="karka", lang="fr")),

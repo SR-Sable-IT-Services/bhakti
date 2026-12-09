@@ -12,6 +12,21 @@
       }
     }
   },
+  "muhuratTitle": "मुहूर्त शोधक",
+  "muhuratVenture": "नवीन उपक्रम",
+  "muhuratVehicle": "वाहन",
+  "muhuratHome": "नवीन घर",
+  "muhuratEducation": "शिक्षणारंभ",
+  "muhuratGoodOnly": "फक्त शुभ दिवस दाखवा",
+  "muhuratNoDays": "पुढील ३० दिवसांत स्पष्टपणे शुभ दिवस नाही. सर्व दिवस पाहण्यासाठी स्विच बंद करा.",
+  "muhuratLoadError": "मुहूर्त लोड करता आला नाही. कनेक्शन तपासा.",
+  "muhuratRatingGood": "शुभ",
+  "muhuratRatingFair": "मध्यम",
+  "muhuratRatingAvoid": "टाळावा",
+  "muhuratBestTime": "चांगली वेळ: {time}",
+  "muhuratAvoidTimes": "टाळा (राहुकाळ, यमगंड, गुलिक): {times}",
+  "@muhuratBestTime": {"placeholders": {"time": {"type": "String"}}},
+  "@muhuratAvoidTimes": {"placeholders": {"times": {"type": "String"}}},
   "dinviseshTitle": "दिनविशेष",
   "devotionTitleFor": "आजची उपासना: {deity}",
   "@devotionTitleFor": {

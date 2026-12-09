@@ -20,6 +20,7 @@ public final class Data {
     public static final JsonNode NAMES = read("names.json");
     public static final JsonNode TEMPLATES = read("forecast-templates.json");
     public static final JsonNode DINVISHESH = read("dinvishesh-curated.json");
+    public static final JsonNode MUHURAT = read("muhurat.json");
     public static final JsonNode DEVOTION = read("devotion.json");
     public static final List<Location> LOCATIONS = readLocations();
 

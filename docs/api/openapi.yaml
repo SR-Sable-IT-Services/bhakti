@@ -26,6 +26,54 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/DailyBundle" }
         "400": { $ref: "#/components/responses/BadRequest" }
+  /v1/muhurat:
+    get:
+      summary: Day-by-day muhurat ratings for starting an activity (simplified general rules, computed)
+      description: >
+        Each day is rated `good`, `fair` or `avoid` from the sunrise tithi, nakshatra and weekday, with
+        the reasons in the requested language, the periods to avoid (Rahu Kaal, Yamaganda, Gulika) and a
+        suggested clear time window (Abhijit when it is clear). The rules are general guidance and are
+        to be reviewed by an astrologer; the `disclaimer` must be shown with the result.
+      operationId: getMuhurat
+      parameters:
+        - { name: date, in: query, required: true, description: 'First day, YYYY-MM-DD', schema: { type: string, format: date } }
+        - { name: activity, in: query, required: true, schema: { type: string, enum: [venture, vehicle, home, education] } }
+        - { name: days, in: query, description: '1 to 60', schema: { type: integer, minimum: 1, maximum: 60, default: 30 } }
+        - name: lang
+          in: query
+          schema: { type: string, enum: [mr, en], default: mr }
+        - name: location
+          in: query
+          schema: { type: string, default: pune }
+      responses:
+        "200":
+          description: One entry per day
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [activity, activityName, from, days, disclaimer]
+                properties:
+                  activity: { type: string }
+                  activityName: { type: string }
+                  from: { type: string }
+                  lang: { type: string }
+                  location: { type: string }
+                  disclaimer: { type: string }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, rating, tithi, nakshatra, reasons, avoidTimes]
+                      properties:
+                        date: { type: string }
+                        rating: { type: string, enum: [good, fair, avoid] }
+                        tithi: { type: string }
+                        nakshatra: { type: string }
+                        reasons: { type: array, items: { type: string } }
+                        avoidTimes: { type: array, items: { type: string }, description: "HH:mm-HH:mm local, Rahu Kaal, Yamaganda, Gulika" }
+                        bestTime: { type: string, nullable: true, description: "HH:mm-HH:mm local, clear of avoidTimes; null when none" }
+        "400": { $ref: "#/components/responses/BadRequest" }
   /v1/calendar:
     get:
       summary: Tithi and special days for every day of a month (computed, no content store)

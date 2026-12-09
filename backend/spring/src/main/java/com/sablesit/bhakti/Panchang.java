@@ -174,6 +174,19 @@ public final class Panchang {
         return false;
     }
 
+    /** The numbers the muhurat rules need for one day (at sunrise): tithi 1..30, nakshatra 0..26, weekday (Sunday = 0). */
+    public record DayNumbers(int tithi, int nakshatra, int weekday) {}
+
+    public static DayNumbers dayNumbers(String date, String location) {
+        Data.Location loc = Data.findLocation(location)
+            .orElseThrow(() -> new IllegalArgumentException("unknown location: " + location));
+        LocalDate ld = LocalDate.parse(date);
+        double sunrise = Astro.sunriseSunset(ld.getYear(), ld.getMonthValue(), ld.getDayOfMonth(), loc.lat(), loc.lon()).sunrise();
+        int tithi = (int) Math.floor(Astro.elongation(sunrise) / 12) + 1;
+        int nakshatra = (int) Math.floor(Astro.moonSidereal(sunrise) / (360.0 / 27));
+        return new DayNumbers(tithi, nakshatra, ld.getDayOfWeek().getValue() % 7);
+    }
+
     /** Payload of the API's panchang card (version 1). Key order matches the Node service. */
     public static Map<String, Object> compute(String date, String location, String lang) {
         Data.Location loc = Data.findLocation(location)

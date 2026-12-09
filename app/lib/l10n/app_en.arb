@@ -12,6 +12,21 @@
       }
     }
   },
+  "muhuratTitle": "Muhurat finder",
+  "muhuratVenture": "New venture",
+  "muhuratVehicle": "Vehicle",
+  "muhuratHome": "New home",
+  "muhuratEducation": "Start study",
+  "muhuratGoodOnly": "Show only favourable days",
+  "muhuratNoDays": "No clearly favourable day in the next 30 days. Turn the switch off to see all days.",
+  "muhuratLoadError": "Couldn't load the muhurat. Check your connection.",
+  "muhuratRatingGood": "Favourable",
+  "muhuratRatingFair": "Average",
+  "muhuratRatingAvoid": "Better avoided",
+  "muhuratBestTime": "Good time: {time}",
+  "muhuratAvoidTimes": "Avoid (Rahu Kaal, Yamaganda, Gulika): {times}",
+  "@muhuratBestTime": {"placeholders": {"time": {"type": "String"}}},
+  "@muhuratAvoidTimes": {"placeholders": {"times": {"type": "String"}}},
   "dinviseshTitle": "Dinvishesh",
   "devotionTitleFor": "Today's prayer: {deity}",
   "@devotionTitleFor": {

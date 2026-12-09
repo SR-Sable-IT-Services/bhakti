@@ -27,6 +27,51 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get muhuratTitle => 'Muhurat finder';
+
+  @override
+  String get muhuratVenture => 'New venture';
+
+  @override
+  String get muhuratVehicle => 'Vehicle';
+
+  @override
+  String get muhuratHome => 'New home';
+
+  @override
+  String get muhuratEducation => 'Start study';
+
+  @override
+  String get muhuratGoodOnly => 'Show only favourable days';
+
+  @override
+  String get muhuratNoDays =>
+      'No clearly favourable day in the next 30 days. Turn the switch off to see all days.';
+
+  @override
+  String get muhuratLoadError =>
+      'Couldn\'t load the muhurat. Check your connection.';
+
+  @override
+  String get muhuratRatingGood => 'Favourable';
+
+  @override
+  String get muhuratRatingFair => 'Average';
+
+  @override
+  String get muhuratRatingAvoid => 'Better avoided';
+
+  @override
+  String muhuratBestTime(String time) {
+    return 'Good time: $time';
+  }
+
+  @override
+  String muhuratAvoidTimes(String times) {
+    return 'Avoid (Rahu Kaal, Yamaganda, Gulika): $times';
+  }
+
+  @override
   String get dinviseshTitle => 'Dinvishesh';
 
   @override

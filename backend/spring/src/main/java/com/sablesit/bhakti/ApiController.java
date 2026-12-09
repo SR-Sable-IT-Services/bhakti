@@ -121,6 +121,28 @@ public class ApiController {
         return body;
     }
 
+    /** Day-by-day muhurat ratings for starting an activity (simplified general rules). */
+    @GetMapping("/v1/muhurat")
+    public Map<String, Object> muhurat(@RequestParam(required = false) String date,
+                                       @RequestParam(required = false) String activity,
+                                       @RequestParam(defaultValue = "30") String days,
+                                       @RequestParam(defaultValue = "mr") String lang,
+                                       @RequestParam(defaultValue = "pune") String location) {
+        String d = date(date);
+        if (activity == null || !Muhurat.knownActivity(activity)) {
+            throw new BadRequest("activity must be one of venture, vehicle, home, education");
+        }
+        int n;
+        try {
+            n = Integer.parseInt(days);
+        } catch (NumberFormatException e) {
+            throw new BadRequest("days must be 1..60");
+        }
+        if (n < 1 || n > 60) throw new BadRequest("days must be 1..60");
+        checkYear(LocalDate.parse(Weeks.addDays(d, n)).getYear());
+        return Muhurat.find(d, n, activity, lang(lang), location(location));
+    }
+
     @GetMapping("/v1/calendar")
     public Map<String, Object> calendar(@RequestParam(required = false) String month,
                                         @RequestParam(defaultValue = "mr") String lang,

@@ -28,6 +28,7 @@ adb install -r bhakti-staging.apk      # or open the file on the phone
 | 2 | Home / Your Day | Today's tithi, nakshatra, Rahukaal; Dinvishesh items; a rashi headline once approved |
 | 3 | Switch language to English in Settings | All text switches; no leftover Marathi/English mix |
 | 4 | Calendar (from Home) | Month grid; festivals have a celebration icon, vrats a leaf icon; tapping a day lists them |
+| 4c | Home, clock icon (Muhurat finder) | Pick New venture / Vehicle / New home / Start study: favourable days of the next 30 listed, tap one for reasons, a good time and the times to avoid; the disclaimer is at the bottom; the switch shows all days. Compare two or three days with your own panchang |
 | 4b | Settings, "Vrat reminders" on | An evening notification (20:00) the day before Ekadashi, Sankashti, Pradosh, Amavasya or Purnima; "Festival reminders" stays a separate switch; a day with both gives one notification. Check the first one with the next vrat date (Calendar shows them) |
 | 5 | Settings -> "Send a test notification" with the phone **locked** | Notification arrives; tapping opens Your Day and speaks. Note the phone model and what appeared |
 | 6 | Set the reminder time 2 minutes ahead (allow "Alarms & reminders" when asked), lock the phone | Arrives at the chosen minute, voice starts |

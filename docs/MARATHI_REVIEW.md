@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **66**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **79**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -8,6 +8,19 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | Key | English | Marathi | Correction / OK? |
 |---|---|---|---|
 | `streakDays` | {count} days with Bhakti in a row | भक्तीसोबत सलग {count} दिवस |  |
+| `muhuratTitle` | Muhurat finder | मुहूर्त शोधक |  |
+| `muhuratVenture` | New venture | नवीन उपक्रम |  |
+| `muhuratVehicle` | Vehicle | वाहन |  |
+| `muhuratHome` | New home | नवीन घर |  |
+| `muhuratEducation` | Start study | शिक्षणारंभ |  |
+| `muhuratGoodOnly` | Show only favourable days | फक्त शुभ दिवस दाखवा |  |
+| `muhuratNoDays` | No clearly favourable day in the next 30 days. Turn the switch off to see all days. | पुढील ३० दिवसांत स्पष्टपणे शुभ दिवस नाही. सर्व दिवस पाहण्यासाठी स्विच बंद करा. |  |
+| `muhuratLoadError` | Couldn't load the muhurat. Check your connection. | मुहूर्त लोड करता आला नाही. कनेक्शन तपासा. |  |
+| `muhuratRatingGood` | Favourable | शुभ |  |
+| `muhuratRatingFair` | Average | मध्यम |  |
+| `muhuratRatingAvoid` | Better avoided | टाळावा |  |
+| `muhuratBestTime` | Good time: {time} | चांगली वेळ: {time} |  |
+| `muhuratAvoidTimes` | Avoid (Rahu Kaal, Yamaganda, Gulika): {times} | टाळा (राहुकाळ, यमगंड, गुलिक): {times} |  |
 | `devotionTitleFor` | Today's prayer: {deity} | आजची उपासना: {deity} |  |
 | `pickDate` | Choose a date | तारीख निवडा |  |
 | `exactAlarmsNeeded` | To read your day aloud at exactly the chosen time, allow "Alarms & reminders" for this app. | निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला "अलार्म आणि रिमाइंडर" परवानगी द्या. |  |
