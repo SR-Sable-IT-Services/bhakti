@@ -10,6 +10,7 @@ import 'package:bhakti/features/notifications/data/morning_service.dart';
 import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
 import 'package:bhakti/features/profile/data/profile_repository.dart';
 import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
+import 'package:bhakti_speaker/bhakti_speaker.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -35,6 +36,7 @@ Future<bool> runBackgroundRefresh({
   Dio? dio,
   DateTime Function()? clock,
   WidgetPublisher? widget,
+  MorningSpeaker? speaker,
 }) async {
   try {
     await prefs
@@ -61,6 +63,7 @@ Future<bool> runBackgroundRefresh({
       clock: now,
       calendar: CalendarRepository(dio: http, prefs: prefs),
       widget: widget ?? HomeWidgetPublisher(),
+      speaker: speaker,
     ).reschedule(profile);
     await prefs.setString(lastRefreshKey, now().toIso8601String());
     return true;
@@ -83,6 +86,7 @@ void backgroundDispatcher() {
       scheduler: PluginNotificationScheduler(
         fullScreen: config.fullScreenReminder,
       ),
+      speaker: const ChannelMorningSpeaker(),
     );
     return ok;
   });

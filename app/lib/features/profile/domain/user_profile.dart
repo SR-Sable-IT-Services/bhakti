@@ -28,6 +28,7 @@ class UserProfile {
     this.birthMinutes,
     this.notifyMinutes = defaultNotifyMinutes,
     this.voiceEnabled = true,
+    this.speakMode = SpeakMode.tap,
     this.location = defaultCityKey,
     this.festivalReminders = false,
     this.vratReminders = false,
@@ -44,6 +45,7 @@ class UserProfile {
     birthMinutes: json['birthMinutes'] as int?,
     notifyMinutes: json['notifyMinutes'] as int? ?? defaultNotifyMinutes,
     voiceEnabled: json['voiceEnabled'] as bool? ?? true,
+    speakMode: SpeakMode.fromName(json['speakMode'] as String?),
     location: json['location'] as String? ?? defaultCityKey,
     festivalReminders: json['festivalReminders'] as bool? ?? false,
     vratReminders: json['vratReminders'] as bool? ?? false,
@@ -73,6 +75,9 @@ class UserProfile {
   final int notifyMinutes;
   final bool voiceEnabled;
 
+  /// How the spoken update starts (see [SpeakMode]).
+  final SpeakMode speakMode;
+
   /// City key used for Panchang.
   final String location;
 
@@ -97,6 +102,7 @@ class UserProfile {
     String? name,
     int? notifyMinutes,
     bool? voiceEnabled,
+    SpeakMode? speakMode,
     String? location,
     bool? festivalReminders,
     bool? vratReminders,
@@ -111,6 +117,7 @@ class UserProfile {
     birthMinutes: birthMinutes,
     notifyMinutes: notifyMinutes ?? this.notifyMinutes,
     voiceEnabled: voiceEnabled ?? this.voiceEnabled,
+    speakMode: speakMode ?? this.speakMode,
     location: location ?? this.location,
     festivalReminders: festivalReminders ?? this.festivalReminders,
     vratReminders: vratReminders ?? this.vratReminders,
@@ -127,6 +134,7 @@ class UserProfile {
     'birthMinutes': birthMinutes,
     'notifyMinutes': notifyMinutes,
     'voiceEnabled': voiceEnabled,
+    'speakMode': speakMode.name,
     'location': location,
     'festivalReminders': festivalReminders,
     'vratReminders': vratReminders,
@@ -134,6 +142,24 @@ class UserProfile {
     'textSize': textSize.name,
     'appearance': appearance.name,
   };
+}
+
+/// How the morning voice starts.
+enum SpeakMode {
+  /// A notification at the chosen time; the voice plays when it is tapped.
+  tap,
+
+  /// The phone speaks by itself at the chosen time.
+  atTime,
+
+  /// From the chosen time, the phone speaks the first time it is unlocked
+  /// (at once if it is already in use).
+  onUnlock;
+
+  static SpeakMode fromName(String? name) => SpeakMode.values.firstWhere(
+    (m) => m.name == name,
+    orElse: () => SpeakMode.tap,
+  );
 }
 
 enum Appearance {

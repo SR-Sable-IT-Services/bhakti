@@ -31,6 +31,8 @@ environment:
 dependencies:
   app_settings: ^9.1.0
   audioplayers: ^6.8.1
+  bhakti_speaker:
+    path: packages/bhakti_speaker
   cupertino_icons: ^1.0.8
   dio: ^5.11.1
   firebase_analytics: ^13.1.0

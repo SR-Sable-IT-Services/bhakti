@@ -9,6 +9,7 @@ import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
 import 'package:bhakti/features/widget/domain/widget_days.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
+import 'package:bhakti_speaker/bhakti_speaker.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -22,6 +23,7 @@ class MorningService {
     required this.clock,
     this.calendar,
     this.widget,
+    this.speaker,
   });
 
   final DailyRepository repository;
@@ -33,6 +35,9 @@ class MorningService {
 
   /// Home-screen widget; kept current even when notifications are off.
   final WidgetPublisher? widget;
+
+  /// Makes the phone speak by itself (Settings: voice mode).
+  final MorningSpeaker? speaker;
 
   Future<void> reschedule(UserProfile profile, {int days = 14}) async {
     final now = clock();
@@ -66,6 +71,7 @@ class MorningService {
     );
     if (!await scheduler.areEnabled()) {
       await scheduler.cancelAll();
+      await speaker?.cancelAll();
       return;
     }
     final plan = [
@@ -84,6 +90,9 @@ class MorningService {
           vrats: profile.vratReminders,
         ),
     ];
+    await speaker?.schedule(
+      planSpoken(bundles: bundles, profile: profile, now: now, l10n: l10n),
+    );
     await scheduler.replaceAll(
       plan,
       channelName: l10n.notifChannelName,

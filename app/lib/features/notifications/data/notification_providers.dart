@@ -8,6 +8,7 @@ import 'package:bhakti/features/notifications/data/notification_scheduler.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
 import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
+import 'package:bhakti_speaker/bhakti_speaker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -25,6 +26,10 @@ final voiceServiceProvider = Provider<VoiceService>(
   ),
 );
 
+final morningSpeakerProvider = Provider<MorningSpeaker>(
+  (_) => const ChannelMorningSpeaker(),
+);
+
 final backgroundRefresherProvider = Provider<BackgroundRefresher>(
   (_) => WorkmanagerRefresher(),
 );
@@ -40,6 +45,7 @@ final morningServiceProvider = Provider<MorningService>(
     clock: ref.watch(clockProvider),
     calendar: ref.watch(calendarRepositoryProvider),
     widget: ref.watch(widgetPublisherProvider),
+    speaker: ref.watch(morningSpeakerProvider),
   ),
 );
 
@@ -52,6 +58,7 @@ final morningSyncProvider = Provider<void>((ref) {
   final job = profile == null
       ? Future.wait([
           scheduler.cancelAll(),
+          ref.read(morningSpeakerProvider).cancelAll(),
           ref.read(widgetPublisherProvider).clear(),
         ])
       : service.reschedule(profile);

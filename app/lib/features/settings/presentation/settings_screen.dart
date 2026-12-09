@@ -153,6 +153,30 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 controller.save(profile.copyWith(voiceEnabled: v)),
           ),
+          if (profile.voiceEnabled) ...[
+            Text(l10n.speakModeLabel),
+            const SizedBox(height: 8),
+            ChoiceRow<SpeakMode>(
+              options: [
+                (SpeakMode.tap, l10n.speakModeTap),
+                (SpeakMode.atTime, l10n.speakModeAtTime),
+                (SpeakMode.onUnlock, l10n.speakModeOnUnlock),
+              ],
+              selected: profile.speakMode,
+              onChanged: (v) => controller.save(profile.copyWith(speakMode: v)),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              switch (profile.speakMode) {
+                SpeakMode.tap => l10n.speakModeTapHelp,
+                SpeakMode.atTime => l10n.speakModeAtTimeHelp,
+                SpeakMode.onUnlock => l10n.speakModeOnUnlockHelp,
+              },
+              key: const ValueKey('speak-mode-help'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+          ],
           SwitchListTile(
             key: const ValueKey('festival-reminders'),
             contentPadding: EdgeInsets.zero,

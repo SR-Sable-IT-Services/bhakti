@@ -101,6 +101,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'Everything in Bhakti stays free for now. We will tell you before that changes.';
 
   @override
+  String get speakingNotificationTitle => 'Reading your morning update';
+
+  @override
+  String get speakModeLabel => 'How the voice starts';
+
+  @override
+  String get speakModeTap => 'When I tap';
+
+  @override
+  String get speakModeAtTime => 'At the set time';
+
+  @override
+  String get speakModeOnUnlock => 'When I unlock';
+
+  @override
+  String get speakModeTapHelp =>
+      'A notification arrives at the set time; the voice plays when you open it.';
+
+  @override
+  String get speakModeAtTimeHelp =>
+      'The phone speaks by itself at the set time. Turn the sound up; it stays silent if the language voice is not installed.';
+
+  @override
+  String get speakModeOnUnlockHelp =>
+      'From the set time, the phone speaks the first time you unlock it that day (at once if you are already using it).';
+
+  @override
   String get dinviseshTitle => 'Dinvishesh';
 
   @override

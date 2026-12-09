@@ -89,6 +89,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.4.1"
+  bhakti_speaker:
+    dependency: "direct main"
+    description:
+      path: "packages/bhakti_speaker"
+      relative: true
+    source: path
+    version: "0.1.0"
   boolean_selector:
     dependency: transitive
     description:

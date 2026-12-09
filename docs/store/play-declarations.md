@@ -64,10 +64,12 @@ changes, so re-read the live forms before answering. Package: `com.sablesit.bhak
   disclaimer (not advice). Do not add medical or investment promises.
 - AI-generated content: Play may ask. Answer honestly: forecast text can be drafted by an AI model
   and is reviewed and approved by a person before it is shown (the admin approval flow).
-- Foreground services: the app never starts one, but libraries add `FOREGROUND_SERVICE` and
-  `FOREGROUND_SERVICE_SHORT_SERVICE` (WorkManager) to the merged manifest. If Play's foreground
-  service form appears, answer that the app has no foreground service of its own; if it insists,
-  tell me and I will remove the permissions and test background refresh again.
+- Foreground services (M106): the app now starts one, `SpeakService`, type `mediaPlayback`, only
+  from the morning alarm (or the first unlock of the morning) to read the user's own morning update
+  aloud for under a minute, with a visible notification, then it stops. Play's foreground-service
+  form: declare "Media playback", purpose "speaks the daily Panchang summary the user scheduled".
+  Only offered when the user picks a voice mode in Settings; the default is tap-to-play.
+  Evidence for review: a short screen recording of the Settings choice and the spoken update.
 - Advertising ID: the Firebase libraries add `AD_ID` and two ad-services permissions; M59 removes
   them in the main manifest (no ads, no attribution), so the Advertising ID answer is **No**.
 - Other library permissions in the APK: `ACCESS_NETWORK_STATE`, `VIBRATE`, an install-referrer

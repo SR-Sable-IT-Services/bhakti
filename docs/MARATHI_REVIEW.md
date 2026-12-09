@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **87**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **95**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -29,6 +29,14 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `personMe` | Me | मी |  |
 | `premiumLockedTitle` | This is part of a plan that is not available yet | हे अद्याप उपलब्ध नसलेल्या योजनेचा भाग आहे |  |
 | `premiumLockedBody` | Everything in Bhakti stays free for now. We will tell you before that changes. | सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू. |  |
+| `speakingNotificationTitle` | Reading your morning update | सकाळची माहिती वाचली जात आहे |  |
+| `speakModeLabel` | How the voice starts | आवाज कसा सुरू होईल |  |
+| `speakModeTap` | When I tap | मी टॅप केल्यावर |  |
+| `speakModeAtTime` | At the set time | ठरलेल्या वेळी |  |
+| `speakModeOnUnlock` | When I unlock | मी अनलॉक केल्यावर |  |
+| `speakModeTapHelp` | A notification arrives at the set time; the voice plays when you open it. | ठरलेल्या वेळी नोटिफिकेशन येते; ते उघडल्यावर आवाज सुरू होतो. |  |
+| `speakModeAtTimeHelp` | The phone speaks by itself at the set time. Turn the sound up; it stays silent if the language voice is not installed. | ठरलेल्या वेळी फोन आपोआप वाचून दाखवतो. आवाज वाढवून ठेवा; भाषेचा आवाज (व्हॉइस) इन्स्टॉल नसल्यास तो शांत राहील. |  |
+| `speakModeOnUnlockHelp` | From the set time, the phone speaks the first time you unlock it that day (at once if you are already using it). | ठरलेल्या वेळेनंतर त्या दिवशी तुम्ही पहिल्यांदा फोन अनलॉक केल्यावर फोन वाचून दाखवतो (फोन वापरात असेल तर लगेच). |  |
 | `devotionTitleFor` | Today's prayer: {deity} | आजची उपासना: {deity} |  |
 | `pickDate` | Choose a date | तारीख निवडा |  |
 | `exactAlarmsNeeded` | To read your day aloud at exactly the chosen time, allow "Alarms & reminders" for this app. | निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला "अलार्म आणि रिमाइंडर" परवानगी द्या. |  |

@@ -251,6 +251,54 @@ abstract class AppLocalizations {
   /// **'सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू.'**
   String get premiumLockedBody;
 
+  /// No description provided for @speakingNotificationTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'सकाळची माहिती वाचली जात आहे'**
+  String get speakingNotificationTitle;
+
+  /// No description provided for @speakModeLabel.
+  ///
+  /// In mr, this message translates to:
+  /// **'आवाज कसा सुरू होईल'**
+  String get speakModeLabel;
+
+  /// No description provided for @speakModeTap.
+  ///
+  /// In mr, this message translates to:
+  /// **'मी टॅप केल्यावर'**
+  String get speakModeTap;
+
+  /// No description provided for @speakModeAtTime.
+  ///
+  /// In mr, this message translates to:
+  /// **'ठरलेल्या वेळी'**
+  String get speakModeAtTime;
+
+  /// No description provided for @speakModeOnUnlock.
+  ///
+  /// In mr, this message translates to:
+  /// **'मी अनलॉक केल्यावर'**
+  String get speakModeOnUnlock;
+
+  /// No description provided for @speakModeTapHelp.
+  ///
+  /// In mr, this message translates to:
+  /// **'ठरलेल्या वेळी नोटिफिकेशन येते; ते उघडल्यावर आवाज सुरू होतो.'**
+  String get speakModeTapHelp;
+
+  /// No description provided for @speakModeAtTimeHelp.
+  ///
+  /// In mr, this message translates to:
+  /// **'ठरलेल्या वेळी फोन आपोआप वाचून दाखवतो. आवाज वाढवून ठेवा; भाषेचा आवाज (व्हॉइस) इन्स्टॉल नसल्यास तो शांत राहील.'**
+  String get speakModeAtTimeHelp;
+
+  /// No description provided for @speakModeOnUnlockHelp.
+  ///
+  /// In mr, this message translates to:
+  /// **'ठरलेल्या वेळेनंतर त्या दिवशी तुम्ही पहिल्यांदा फोन अनलॉक केल्यावर फोन वाचून दाखवतो (फोन वापरात असेल तर लगेच).'**
+  String get speakModeOnUnlockHelp;
+
   /// No description provided for @dinviseshTitle.
   ///
   /// In mr, this message translates to:

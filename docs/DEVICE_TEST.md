@@ -46,6 +46,18 @@ adb install -r bhakti-staging.apk      # or open the file on the phone
 - After midnight the widget should show the new date without opening the app.
 - Note any notification that arrives late and the phone make/battery-saver settings.
 
+### 4e. Voice modes (M106, nothing verified on a device yet)
+Settings, "Morning voice": try each mode with the morning time set 2 minutes ahead.
+1. **Tap** (default): notification only; speaks after tapping, as before.
+2. **At the set time**: lock the phone, wait. It should speak by itself, with a notification. Also try
+   with the screen on, and after a reboot (alarm re-armed). Needs a Marathi voice installed
+   (Settings, System, Text-to-speech); with none, it should fall back to the notification.
+3. **On first unlock**: after the set time, unlock the phone. It should speak once, then not again
+   that day. Unlocking before the set time should not speak.
+Also check: battery optimisation "Unrestricted" vs "Optimised" (does it still fire?), Android 12+
+exact-alarm permission denied (drift, but still speaks?), volume low/silent/Do-not-disturb, a call
+in progress, and that tapping the spoken notification opens the app.
+
 ## 5. Useful adb commands
 ```bash
 adb logcat -s flutter AndroidRuntime            # app output and crashes

@@ -99,6 +99,33 @@ class AppLocalizationsMr extends AppLocalizations {
       'सध्या भक्तीमधील सर्व काही मोफत आहे. हे बदलण्यापूर्वी आम्ही तुम्हाला कळवू.';
 
   @override
+  String get speakingNotificationTitle => 'सकाळची माहिती वाचली जात आहे';
+
+  @override
+  String get speakModeLabel => 'आवाज कसा सुरू होईल';
+
+  @override
+  String get speakModeTap => 'मी टॅप केल्यावर';
+
+  @override
+  String get speakModeAtTime => 'ठरलेल्या वेळी';
+
+  @override
+  String get speakModeOnUnlock => 'मी अनलॉक केल्यावर';
+
+  @override
+  String get speakModeTapHelp =>
+      'ठरलेल्या वेळी नोटिफिकेशन येते; ते उघडल्यावर आवाज सुरू होतो.';
+
+  @override
+  String get speakModeAtTimeHelp =>
+      'ठरलेल्या वेळी फोन आपोआप वाचून दाखवतो. आवाज वाढवून ठेवा; भाषेचा आवाज (व्हॉइस) इन्स्टॉल नसल्यास तो शांत राहील.';
+
+  @override
+  String get speakModeOnUnlockHelp =>
+      'ठरलेल्या वेळेनंतर त्या दिवशी तुम्ही पहिल्यांदा फोन अनलॉक केल्यावर फोन वाचून दाखवतो (फोन वापरात असेल तर लगेच).';
+
+  @override
   String get dinviseshTitle => 'दिनविशेष';
 
   @override

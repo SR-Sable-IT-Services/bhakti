@@ -2,6 +2,7 @@ import 'package:bhakti/features/calendar/domain/calendar_models.dart';
 import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
+import 'package:bhakti_speaker/bhakti_speaker.dart';
 import 'package:intl/intl.dart';
 
 /// One scheduled morning notification.
@@ -89,6 +90,42 @@ String _paksha(AppLocalizations l10n, PanchangCard p) =>
 String _tithiLine(AppLocalizations l10n, PanchangCard p) =>
     '${_paksha(l10n, p)}, ${p.tithi}';
 
+/// The days the phone should speak by itself: one entry per bundle whose
+/// start time is still ahead. Empty unless the voice is on and the mode asks
+/// for it.
+List<SpeakEntry> planSpoken({
+  required List<DailyBundle> bundles,
+  required UserProfile profile,
+  required DateTime now,
+  required AppLocalizations l10n,
+}) {
+  if (!profile.voiceEnabled || profile.speakMode == SpeakMode.tap) return [];
+  final out = <SpeakEntry>[];
+  for (final b in bundles) {
+    final day = DateTime.tryParse(b.date);
+    if (day == null) continue;
+    final at = DateTime(
+      day.year,
+      day.month,
+      day.day,
+      profile.notifyMinutes ~/ 60,
+      profile.notifyMinutes % 60,
+    );
+    if (!at.isAfter(now)) continue;
+    out.add(
+      SpeakEntry(
+        date: b.date,
+        at: at,
+        text: voiceScript(l10n, b, name: profile.name),
+        lang: profile.lang,
+        title: l10n.speakingNotificationTitle,
+        waitForUnlock: profile.speakMode == SpeakMode.onUnlock,
+      ),
+    );
+  }
+  return out;
+}
+
 /// Plans one notification per bundle whose fire time is still in the future.
 List<PlannedNotification> planMorningNotifications({
   required List<DailyBundle> bundles,
@@ -115,7 +152,11 @@ List<PlannedNotification> planMorningNotifications({
         at: at,
         title: text.title,
         body: text.body,
-        payload: todayRoute(b.date, autoplay: profile.voiceEnabled),
+        // With a self-speaking mode the phone speaks on its own; the tap only opens the day.
+        payload: todayRoute(
+          b.date,
+          autoplay: profile.voiceEnabled && profile.speakMode == SpeakMode.tap,
+        ),
       ),
     );
   }
