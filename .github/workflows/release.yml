@@ -19,7 +19,7 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Preflight
         env:
           KS: ${{ secrets.BHAKTI_KEYSTORE_B64 }}
@@ -82,7 +82,7 @@ jobs:
       - name: Check secrets
         run: |
           [ "$HAS_SECRETS" = "true" ] || echo "::warning::iOS release skipped: Apple secrets are not configured (docs/RELEASE.md)."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_SECRETS == 'true'
       - uses: subosito/flutter-action@v2
         if: env.HAS_SECRETS == 'true'
