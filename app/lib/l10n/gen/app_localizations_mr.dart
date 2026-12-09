@@ -22,6 +22,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String get rashiTitle => 'आजचे राशीभविष्य';
 
   @override
+  String streakDays(int count) {
+    return 'भक्तीसोबत सलग $count दिवस';
+  }
+
+  @override
   String get dinviseshTitle => 'दिनविशेष';
 
   @override

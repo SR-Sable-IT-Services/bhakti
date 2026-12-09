@@ -4,6 +4,14 @@
   "homeTitle": "Your Day",
   "panchangTitle": "Panchang",
   "rashiTitle": "Today's forecast",
+  "streakDays": "{count} days with Bhakti in a row",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dinviseshTitle": "Dinvishesh",
   "devotionTitleFor": "Today's prayer: {deity}",
   "@devotionTitleFor": {

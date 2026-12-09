@@ -11,6 +11,7 @@ import 'package:bhakti/features/notifications/data/notification_providers.dart';
 import 'package:bhakti/features/notifications/data/voice_service.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
 import 'package:bhakti/features/profile/data/profile_providers.dart';
+import 'package:bhakti/features/streak/streak.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -152,6 +153,15 @@ class _DayViewState extends ConsumerState<DayView> {
           });
         }
         final hasForecast = b.card<RashiPredictionCard>() != null;
+        final isToday = _date == _today;
+        if (isToday) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              unawaited(ref.read(streakProvider.notifier).markToday());
+            }
+          });
+        }
+        final streak = ref.watch(streakProvider);
         return RefreshIndicator(
           onRefresh: () => _refresh(query),
           child: ListView(
@@ -178,6 +188,16 @@ class _DayViewState extends ConsumerState<DayView> {
                         icon: const Icon(Icons.share_outlined),
                         label: Text(l10n.shareDay),
                       ),
+                      if (isToday && streak >= 2)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            l10n.streakDays(streak),
+                            key: const ValueKey('streak'),
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ),
                       if (b.savedAt != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),

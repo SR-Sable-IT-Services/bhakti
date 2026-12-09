@@ -4,6 +4,14 @@
   "homeTitle": "आजचा दिवस",
   "panchangTitle": "पंचांग",
   "rashiTitle": "आजचे राशीभविष्य",
+  "streakDays": "भक्तीसोबत सलग {count} दिवस",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dinviseshTitle": "दिनविशेष",
   "devotionTitleFor": "आजची उपासना: {deity}",
   "@devotionTitleFor": {

@@ -119,6 +119,12 @@ abstract class AppLocalizations {
   /// **'आजचे राशीभविष्य'**
   String get rashiTitle;
 
+  /// No description provided for @streakDays.
+  ///
+  /// In mr, this message translates to:
+  /// **'भक्तीसोबत सलग {count} दिवस'**
+  String streakDays(int count);
+
   /// No description provided for @dinviseshTitle.
   ///
   /// In mr, this message translates to:

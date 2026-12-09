@@ -1,12 +1,13 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **64**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **65**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 
 | Key | English | Marathi | Correction / OK? |
 |---|---|---|---|
+| `streakDays` | {count} days with Bhakti in a row | भक्तीसोबत सलग {count} दिवस |  |
 | `devotionTitleFor` | Today's prayer: {deity} | आजची उपासना: {deity} |  |
 | `pickDate` | Choose a date | तारीख निवडा |  |
 | `exactAlarmsNeeded` | To read your day aloud at exactly the chosen time, allow "Alarms & reminders" for this app. | निवडलेल्या वेळेवर नेमके दिवसाचे वाचन ऐकण्यासाठी या अ‍ॅपला "अलार्म आणि रिमाइंडर" परवानगी द्या. |  |
