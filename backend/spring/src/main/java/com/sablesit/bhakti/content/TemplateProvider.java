@@ -22,7 +22,8 @@ public class TemplateProvider implements ForecastProvider {
     public JsonNode generate(String period, String key, String rashi) {
         ObjectNode content = mapper.createObjectNode();
         for (String lang : ContentValidator.LANGS) {
-            var c = ForecastEntry.WEEK.equals(period) ? Forecasts.weekly(key, rashi, lang) : Forecasts.daily(key, rashi, lang);
+            var c = ForecastEntry.MONTH.equals(period) ? Forecasts.monthly(key, rashi, lang)
+                : ForecastEntry.WEEK.equals(period) ? Forecasts.weekly(key, rashi, lang) : Forecasts.daily(key, rashi, lang);
             content.set(lang, mapper.valueToTree(c));
         }
         return content;

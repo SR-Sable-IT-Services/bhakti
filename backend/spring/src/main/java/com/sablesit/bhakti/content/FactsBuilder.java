@@ -76,6 +76,43 @@ public final class FactsBuilder {
         return n;
     }
 
+    /** Month facts: counts of favourable days and the special days (compact, no per-day tithi list). */
+    @SuppressWarnings("unchecked")
+    public ObjectNode month(String monthStart, String rashi) {
+        java.time.LocalDate first = java.time.LocalDate.parse(monthStart);
+        if (first.getDayOfMonth() != 1) throw new IllegalArgumentException("monthStart must be the first of a month: " + monthStart);
+        int favourable = 0;
+        ArrayNode favDays = mapper.createArrayNode();
+        ArrayNode specials = mapper.createArrayNode();
+        for (int i = 0; i < first.lengthOfMonth(); i++) {
+            String date = first.plusDays(i).toString();
+            ObjectNode f = day(date, rashi);
+            ObjectNode p = (ObjectNode) f.get("panchang");
+            if (f.get("chandraBala").asText().equals("favourable")) {
+                favourable++;
+                favDays.add(i + 1);
+            }
+            List<Map<String, Object>> mr = (List<Map<String, Object>>) Panchang.compute(date, CITY, "mr").get("specials");
+            for (int k = 0; k < p.get("specials").size(); k++) {
+                ObjectNode s = specials.addObject();
+                s.put("date", date);
+                s.put("weekday", f.get("weekday").asText());
+                String name = p.get("specials").get(k).asText();
+                s.put("name", name);
+                s.put("nameMr", k < mr.size() ? (String) mr.get(k).get("name") : name);
+            }
+        }
+        ObjectNode n = mapper.createObjectNode();
+        n.put("month", monthStart.substring(0, 7));
+        n.put("daysInMonth", first.lengthOfMonth());
+        n.put("rashi", rashi);
+        n.put("rashiIndex", Forecasts.RASHIS.indexOf(rashi));
+        n.put("favourableDayCount", favourable);
+        n.set("favourableDayNumbers", favDays);
+        n.set("specials", specials);
+        return n;
+    }
+
     @SuppressWarnings("unchecked")
     public ObjectNode week(String weekStart, String rashi) {
         if (!Weeks.weekStartOf(weekStart).equals(weekStart)) {

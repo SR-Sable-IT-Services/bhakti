@@ -47,8 +47,8 @@ public class AdminController {
     }
 
     private static void checkPeriod(String period, String key) {
-        if (!ForecastEntry.DAY.equals(period) && !ForecastEntry.WEEK.equals(period)) {
-            throw new IllegalArgumentException("period must be day or week");
+        if (!ForecastEntry.DAY.equals(period) && !ForecastEntry.WEEK.equals(period) && !ForecastEntry.MONTH.equals(period)) {
+            throw new IllegalArgumentException("period must be day, week or month");
         }
         try {
             LocalDate.parse(key);
@@ -103,7 +103,8 @@ public class AdminController {
         String key = body.path("key").asText("");
         checkPeriod(period, key);
         boolean force = body.path("force").asBoolean(false);
-        var r = ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
+        var r = ForecastEntry.MONTH.equals(period) ? forecasts.draftMonth(key, force)
+            : ForecastEntry.WEEK.equals(period) ? forecasts.draftWeek(key, force) : forecasts.draftDay(key, force);
         return Map.of("created", r.created(), "skipped", r.skipped(), "failed", r.failed());
     }
 

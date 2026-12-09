@@ -115,6 +115,24 @@ void main() {
     expect(b.cards, hasLength(1));
   });
 
+  test('monthly card parses and sorts after the weekly card', () {
+    final b = DailyBundle.fromJson({
+      'date': '2026-12-08',
+      'lang': 'en',
+      'rashi': 'mesha',
+      'location': 'pune',
+      'cards': [
+        {
+          'type': 'rashi_monthly',
+          'version': 1,
+          'payload': {'month': '2026-12', 'headline': 'h', 'overall': 'o'},
+        },
+      ],
+    });
+    final m = b.card<RashiMonthlyCard>()!;
+    expect((m.month, m.headline, m.luckyNumber), ('2026-12', 'h', null));
+  });
+
   test('devotion card parses and unknown versions are skipped', () {
     final b = DailyBundle.fromJson({
       'date': '2026-12-08',

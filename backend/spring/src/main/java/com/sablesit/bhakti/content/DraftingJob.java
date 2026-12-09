@@ -22,13 +22,16 @@ public class DraftingJob {
     private final JobStatus status;
     private final int days;
     private final int weeks;
+    private final int months;
 
     public DraftingJob(ForecastService forecasts, JobStatus status, @Value("${bhakti.content.drafting.days:7}") int days,
-                       @Value("${bhakti.content.drafting.weeks:2}") int weeks) {
+                       @Value("${bhakti.content.drafting.weeks:2}") int weeks,
+                       @Value("${bhakti.content.drafting.months:2}") int months) {
         this.forecasts = forecasts;
         this.status = status;
         this.days = days;
         this.weeks = weeks;
+        this.months = months;
     }
 
     @Scheduled(cron = "0 30 1 * * *", zone = "Asia/Kolkata")
@@ -48,6 +51,12 @@ public class DraftingJob {
         LocalDate monday = LocalDate.parse(com.sablesit.bhakti.Weeks.weekStartOf(today.toString()));
         for (int i = 0; i < weeks; i++) {
             var r = forecasts.draftWeek(monday.plusWeeks(i).toString(), false);
+            created += r.created();
+            failed += r.failed().size();
+        }
+        LocalDate month = today.withDayOfMonth(1);
+        for (int i = 0; i < months; i++) {
+            var r = forecasts.draftMonth(month.plusMonths(i).toString(), false);
             created += r.created();
             failed += r.failed().size();
         }

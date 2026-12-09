@@ -85,6 +85,13 @@ public class Bundles {
         if (!items.isEmpty()) cards.add(card("dinvishesh", Map.of("items", items)));
         // Last, so the positions of the older cards never change for existing clients.
         devotion(date, lang).ifPresent(p -> cards.add(card("devotion", p)));
+        String monthStart = date.substring(0, 8) + "01";
+        forecasts.approvedContent(ForecastEntry.MONTH, monthStart, rashi, lang).ifPresent(c -> {
+            Map<String, Object> monthly = new LinkedHashMap<>();
+            monthly.put("month", monthStart.substring(0, 7));
+            monthly.putAll(MAPPER.convertValue(c, MAP_TYPE));
+            cards.add(card("rashi_monthly", monthly));
+        });
 
         Map<String, Object> b = new LinkedHashMap<>();
         b.put("date", date);

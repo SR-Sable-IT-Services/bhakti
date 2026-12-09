@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import type { Entry, Period } from '../api/types'
 import { useAuth } from '../auth'
-import { addDays, mondayOf, RASHIS, zodiacIndex } from '../rashis'
+import { periodKey, RASHIS, stepKey, zodiacIndex } from '../rashis'
 import { EntryEditor } from './EntryEditor'
 
 const todayStr = () => new Date().toISOString().slice(0, 10)
@@ -14,9 +14,10 @@ export function Browse() {
   const { reviewer } = useAuth()
   const qc = useQueryClient()
   const [params, setParams] = useSearchParams()
-  const period = (params.get('period') as Period) === 'week' ? 'week' : 'day'
+  const asked = params.get('period')
+  const period: Period = asked === 'week' || asked === 'month' ? asked : 'day'
   const rawDate = params.get('date') || todayStr()
-  const key = period === 'week' ? mondayOf(rawDate) : rawDate
+  const key = periodKey(period, rawDate)
   const rashi = params.get('rashi') ?? ''
   const [message, setMessage] = useState('')
 
@@ -63,7 +64,6 @@ export function Browse() {
     onError: (e) => setMessage(e.message),
   })
 
-  const step = period === 'week' ? 7 : 1
 
   return (
     <div className="browse">
@@ -71,15 +71,17 @@ export function Browse() {
         <select aria-label="Period" value={period} onChange={(e) => go({ period: e.target.value, rashi: '' })}>
           <option value="day">Day</option>
           <option value="week">Week</option>
+          <option value="month">Month</option>
         </select>
-        <button aria-label="Previous" onClick={() => go({ date: addDays(key, -step), rashi: '' })}>
+        <button aria-label="Previous" onClick={() => go({ date: stepKey(period, key, -1), rashi: '' })}>
           ←
         </button>
         <input aria-label="Date" type="date" value={key} onChange={(e) => e.target.value && go({ date: e.target.value, rashi: '' })} />
-        <button aria-label="Next" onClick={() => go({ date: addDays(key, step), rashi: '' })}>
+        <button aria-label="Next" onClick={() => go({ date: stepKey(period, key, 1), rashi: '' })}>
           →
         </button>
         {period === 'week' && <span className="muted">week starts Monday {key}</span>}
+        {period === 'month' && <span className="muted">month starting {key}</span>}
       </div>
 
       {entries.isPending && <p>Loading…</p>}

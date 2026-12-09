@@ -26,6 +26,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
     "bhakti.content.drafting.enabled=true",
     "bhakti.content.drafting.days=2",
     "bhakti.content.drafting.weeks=1",
+    "bhakti.content.drafting.months=0",
 })
 @AutoConfigureMockMvc
 class StatusTest {

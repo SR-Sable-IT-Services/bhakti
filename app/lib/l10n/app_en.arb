@@ -390,6 +390,14 @@
     }
   },
   "weeklyTitleFor": "This week: {rashi}",
+  "monthlyTitleFor": "This month: {rashi}",
+  "@monthlyTitleFor": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
   "weekRange": "{start} to {end}",
   "@weeklyTitleFor": {
     "placeholders": {

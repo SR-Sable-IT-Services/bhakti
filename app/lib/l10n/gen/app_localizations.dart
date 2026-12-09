@@ -839,6 +839,12 @@ abstract class AppLocalizations {
   /// **'या आठवड्याचे भविष्य: {rashi}'**
   String weeklyTitleFor(String rashi);
 
+  /// No description provided for @monthlyTitleFor.
+  ///
+  /// In mr, this message translates to:
+  /// **'या महिन्याचे भविष्य: {rashi}'**
+  String monthlyTitleFor(String rashi);
+
   /// No description provided for @weekRange.
   ///
   /// In mr, this message translates to:

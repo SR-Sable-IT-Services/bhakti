@@ -149,7 +149,7 @@ public class BackupService {
 
     private static String forecastProblem(JsonNode n) {
         String period = n.path("period").asText();
-        if (!period.equals(ForecastEntry.DAY) && !period.equals(ForecastEntry.WEEK)) return "bad period";
+        if (!period.equals(ForecastEntry.DAY) && !period.equals(ForecastEntry.WEEK) && !period.equals(ForecastEntry.MONTH)) return "bad period";
         if (!n.path("key").asText().matches("\\d{4}-\\d{2}-\\d{2}")) return "bad key";
         if (!Forecasts.RASHIS.contains(n.path("rashi").asText())) return "unknown rashi";
         String status = n.path("status").asText();

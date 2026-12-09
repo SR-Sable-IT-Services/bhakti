@@ -216,6 +216,48 @@ class RashiPredictionCard extends DailyCard {
   final String? caution;
 }
 
+/// The reviewed outlook for a calendar month; same text fields as the weekly one.
+class RashiMonthlyCard extends DailyCard {
+  const RashiMonthlyCard({
+    required this.month,
+    required this.headline,
+    required this.overall,
+    this.career,
+    this.money,
+    this.health,
+    this.relations,
+    this.luckyColour,
+    this.luckyNumber,
+    this.caution,
+  });
+
+  factory RashiMonthlyCard.fromPayload(Map<String, dynamic> p) =>
+      RashiMonthlyCard(
+        month: p['month'] as String,
+        headline: p['headline'] as String,
+        overall: p['overall'] as String,
+        career: p['career'] as String?,
+        money: p['money'] as String?,
+        health: p['health'] as String?,
+        relations: p['relations'] as String?,
+        luckyColour: p['luckyColour'] as String?,
+        luckyNumber: p['luckyNumber'] as int?,
+        caution: p['caution'] as String?,
+      );
+
+  /// `YYYY-MM`.
+  final String month;
+  final String headline;
+  final String overall;
+  final String? career;
+  final String? money;
+  final String? health;
+  final String? relations;
+  final String? luckyColour;
+  final int? luckyNumber;
+  final String? caution;
+}
+
 class DinviseshItem {
   const DinviseshItem({
     required this.kind,
@@ -302,6 +344,9 @@ class DailyBundle {
           payload,
         ),
         'dinvishesh' when version == 1 => DinviseshCard.fromPayload(payload),
+        'rashi_monthly' when version == 1 => RashiMonthlyCard.fromPayload(
+          payload,
+        ),
         'devotion' when version == 1 => DevotionCard.fromPayload(payload),
         _ => null,
       };

@@ -45,9 +45,10 @@ public class AnthropicProvider implements ForecastProvider {
     @Override
     public JsonNode generate(String period, String key, String rashi) throws ProviderException {
         boolean week = ForecastEntry.WEEK.equals(period);
-        ObjectNode f = week ? facts.week(key, rashi) : facts.day(key, rashi);
-        String system = prompts.get(week ? "weeklySystem" : "system").asText();
-        String user = (week ? "Write the weekly outlook for this rashi." : "Write the guidance for this day and rashi.")
+        boolean month = ForecastEntry.MONTH.equals(period);
+        ObjectNode f = month ? facts.month(key, rashi) : week ? facts.week(key, rashi) : facts.day(key, rashi);
+        String system = prompts.get(week ? "weeklySystem" : "system").asText() + (month ? "\n" + monthlyAddendum() : "");
+        String user = (month ? "Write the monthly outlook for this rashi." : week ? "Write the weekly outlook for this rashi." : "Write the guidance for this day and rashi.")
             + "\n\nFacts:\n" + pretty(f);
 
         ObjectNode body = mapper.createObjectNode();
@@ -68,6 +69,15 @@ public class AnthropicProvider implements ForecastProvider {
             throw new ProviderException("Anthropic request failed: " + e.getMessage(), e);
         }
         return parse(response);
+    }
+
+    /** The extra instructions for a monthly outlook (data/monthly-prompt.txt, kept next to the generated prompts). */
+    private static String monthlyAddendum() {
+        try (InputStream in = AnthropicProvider.class.getResourceAsStream("/data/monthly-prompt.txt")) {
+            return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (IOException | NullPointerException e) {
+            throw new IllegalStateException("monthly-prompt.txt missing", e);
+        }
     }
 
     /** Extracts the forecast JSON from a Messages API response. */

@@ -128,6 +128,36 @@ public final class Forecasts {
         return out;
     }
 
+    /** The rashi_monthly payload (without month) for the calendar month of {@code monthStart} (YYYY-MM-01). */
+    public static Map<String, Object> monthly(String monthStart, String rashi, String lang) {
+        LocalDate first = LocalDate.parse(monthStart);
+        int length = first.lengthOfMonth();
+        int favourable = 0;
+        List<String> notable = new ArrayList<>();
+        for (int i = 0; i < length; i++) {
+            Facts f = facts(first.plusDays(i).toString(), rashi);
+            if (f.chandraBala().equals("favourable")) favourable++;
+            List<String> names = lang.equals("mr") ? f.specialsMr() : f.specialsEn();
+            if (!names.isEmpty() && notable.size() < 5) notable.add((i + 1) + ": " + names.get(0));
+        }
+        boolean good = favourable * 2 >= length;
+        boolean mr = lang.equals("mr");
+        String headline = good ? (mr ? "सुखद महिना" : "A supportive month") : (mr ? "संयमाचा महिना" : "A month for patience");
+        String overall = mr
+            ? "या महिन्यातील " + length + " दिवसांपैकी " + favourable + " दिवस सक्रिय कामासाठी अनुकूल आहेत; बाकी दिवस शांतपणे आणि संयमाने घ्यावेत."
+            : favourable + " of the " + length + " days this month suit active work; take the others calmly and patiently.";
+        if (!notable.isEmpty()) {
+            overall += (mr ? " विशेष दिवस: " : " Notable days: ") + String.join(", ", notable) + ".";
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("headline", headline);
+        out.put("overall", overall);
+        putPool(out, good ? "favourable" : "challenging", lang);
+        out.put("luckyColour", Data.TEMPLATES.get("COLOURS").get(lang).get(facts(monthStart, rashi).weekday()).asText());
+        out.put("luckyNumber", (RASHIS.indexOf(rashi) + first.getMonthValue()) % 9 + 1);
+        return out;
+    }
+
     private static String joinMr(List<String> weekdays) {
         List<String> out = new ArrayList<>();
         for (String w : weekdays) out.add(WEEKDAY_MR.get(w));

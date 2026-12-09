@@ -92,6 +92,17 @@ class ProviderTest {
     }
 
     @Test
+    void monthlyUsesTheMonthlyPromptAndFacts() throws Exception {
+        reply = response("end_turn", "{}");
+        provider().generate("month", "2026-12-01", "karka");
+        JsonNode sent = M.readTree(lastBody.get());
+        assertTrue(sent.get("system").asText().contains("MONTHLY outlook"));
+        String user = sent.at("/messages/0/content").asText();
+        assertTrue(user.startsWith("Write the monthly outlook for this rashi."));
+        assertTrue(user.contains("favourableDayCount"));
+    }
+
+    @Test
     void weeklyUsesTheWeeklyPrompt() throws Exception {
         reply = response("end_turn", "{}");
         provider().generate("week", "2026-12-07", "karka");

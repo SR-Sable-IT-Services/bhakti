@@ -467,6 +467,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String monthlyTitleFor(String rashi) {
+    return 'This month: $rashi';
+  }
+
+  @override
   String weekRange(String start, String end) {
     return '$start to $end';
   }

@@ -86,6 +86,14 @@ public class ForecastService {
         return draft(ForecastEntry.WEEK, weekStart, force);
     }
 
+    /** Drafts all twelve rashis for the month starting on the given first day (YYYY-MM-01). */
+    public DraftResult draftMonth(String monthStart, boolean force) {
+        if (!java.time.LocalDate.parse(monthStart).withDayOfMonth(1).toString().equals(monthStart)) {
+            throw new ReviewException("monthStart must be the first of a month: " + monthStart, false);
+        }
+        return draft(ForecastEntry.MONTH, monthStart, force);
+    }
+
     /**
      * Not transactional on purpose: provider calls can take seconds and must not hold a database
      * transaction. Each rashi is saved on its own; a failure is reported and the rest carry on.

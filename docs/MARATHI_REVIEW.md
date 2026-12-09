@@ -1,6 +1,6 @@
 # Marathi wording review
 
-Strings added or changed since commit `5623626`: **65**. They were written by an AI assistant,
+Strings added or changed since commit `5623626`: **66**. They were written by an AI assistant,
 not a native speaker. Please check meaning, tone (polite, simple everyday Marathi), spelling, and that
 placeholders such as `{rashi}` or `{date}` stay unchanged. Write corrections in the last column and send
 the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
@@ -27,6 +27,7 @@ the file back; the developer applies them in `app/lib/l10n/app_mr.arb`.
 | `prevWeek` | Previous week | मागील आठवडा |  |
 | `nextWeek` | Next week | पुढील आठवडा |  |
 | `noWeeklyYet` | This week's outlook is not ready yet. Check again soon. | या आठवड्याचे भविष्य अजून तयार नाही. थोड्या वेळाने पुन्हा पाहा. |  |
+| `monthlyTitleFor` | This month: {rashi} | या महिन्याचे भविष्य: {rashi} |  |
 | `vratRemindersTitle` | Vrat reminders | व्रतांची आठवण |  |
 | `vratRemindersBody` | An evening reminder the day before Ekadashi, Sankashti, Pradosh, Amavasya and Purnima. | एकादशी, संकष्टी, प्रदोष, अमावस्या आणि पौर्णिमेच्या आदल्या संध्याकाळी आठवण. |  |
 | `labelNakshatra` | Nakshatra | नक्षत्र |  |

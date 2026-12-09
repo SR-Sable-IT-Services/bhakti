@@ -42,7 +42,7 @@ export function EntryEditor({ entry, busy, onApprove, onSave, onReject }: { entr
     <article className={`editor ${entry.status}`}>
       <header>
         <h2>
-          {entry.rashi} · {entry.period === 'week' ? 'week of ' : ''}
+          {entry.rashi} · {entry.period === 'week' ? 'week of ' : entry.period === 'month' ? 'month of ' : ''}
           {entry.key}
         </h2>
         <p className="muted">

@@ -12,7 +12,7 @@ const VERB: Record<string, string> = {
 
 function target(e: ActivityEvent) {
   if (e.type === 'dinvishesh') return <Link to="/dinvishesh">Dinvishesh {e.monthDay}</Link>
-  const date = e.period === 'week' ? `week of ${e.key}` : e.key
+  const date = e.period === 'week' ? `week of ${e.key}` : e.period === 'month' ? `month of ${e.key}` : e.key
   return (
     <Link to={`/browse?period=${e.period}&date=${e.key}&rashi=${e.rashi}`}>
       {e.rashi} · {date}

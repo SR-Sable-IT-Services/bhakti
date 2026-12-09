@@ -179,7 +179,7 @@ components:
       properties:
         type:
           type: string
-          description: "Known: panchang, rashi_prediction, rashi_weekly, devotion, dinvishesh. Clients ignore unknown types."
+          description: "Known: panchang, rashi_prediction, rashi_weekly, devotion, rashi_monthly, dinvishesh. Clients ignore unknown types."
         version: { type: integer, minimum: 1 }
         payload: { type: object }
       discriminator: { propertyName: type }
@@ -227,6 +227,25 @@ components:
         relations: { type: string }
         luckyColour: { type: string }
         luckyNumber: { type: integer }
+        caution: { type: string }
+    RashiMonthlyPayload:
+      description: >
+        Payload of a `rashi_monthly` card (v1): the reviewed outlook for the
+        calendar month containing the bundle's date, repeated on each day of
+        that month. Present only when a reviewer has approved it. Same text
+        fields as the weekly card.
+      type: object
+      required: [month, headline, overall]
+      properties:
+        month: { type: string, description: "YYYY-MM" }
+        headline: { type: string }
+        overall: { type: string }
+        career: { type: string }
+        money: { type: string }
+        health: { type: string }
+        relations: { type: string }
+        luckyColour: { type: string }
+        luckyNumber: { type: integer, minimum: 1, maximum: 9 }
         caution: { type: string }
     RashiWeeklyPayload:
       description: >

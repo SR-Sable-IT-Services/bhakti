@@ -56,7 +56,7 @@ def response_schema(path):
 
 
 PAYLOADS = {"panchang": "PanchangPayload", "rashi_prediction": "RashiPredictionPayload",
-            "rashi_weekly": "RashiWeeklyPayload", "devotion": "DevotionPayload", "dinvishesh": "DinvisheshPayload"}
+            "rashi_weekly": "RashiWeeklyPayload", "rashi_monthly": "RashiMonthlyPayload", "devotion": "DevotionPayload", "dinvishesh": "DinvisheshPayload"}
 problems = []
 checked = 0
 

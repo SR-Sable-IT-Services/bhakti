@@ -465,6 +465,11 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String monthlyTitleFor(String rashi) {
+    return 'या महिन्याचे भविष्य: $rashi';
+  }
+
+  @override
   String weekRange(String start, String end) {
     return '$start ते $end';
   }

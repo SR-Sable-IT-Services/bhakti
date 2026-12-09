@@ -158,6 +158,29 @@ class ReviewFlowTest {
     }
 
     @Test
+    void monthlyDraftNeedsTheFirstOfAMonthAndServesOnlyAfterApproval() throws Exception {
+        mvc.perform(auth(post("/admin/api/draft")).content("{\"period\":\"month\",\"key\":\"2026-12-09\"}"))
+            .andExpect(status().isBadRequest());
+        mvc.perform(auth(post("/admin/api/draft")).content("{\"period\":\"month\",\"key\":\"2026-12-01\"}"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.created").value(12));
+        // A draft is never served.
+        assertTrue(!hasCard(json("/v1/bundle?date=2026-12-09&rashi=mesha&lang=en"), "rashi_monthly"));
+        mvc.perform(auth(post("/admin/api/entries/month/2026-12-01/mesha/approve")).content("{\"reviewer\":\"asha\"}"))
+            .andExpect(status().isOk());
+        for (String date : new String[] {"2026-12-01", "2026-12-09", "2026-12-31"}) {
+            JsonNode card = null;
+            for (JsonNode c : json("/v1/bundle?date=" + date + "&rashi=mesha&lang=en").get("cards")) {
+                if ("rashi_monthly".equals(c.get("type").asText())) card = c;
+            }
+            assertTrue(card != null, date);
+            assertEquals("2026-12", card.get("payload").get("month").asText());
+            assertTrue(!card.get("payload").get("headline").asText().isBlank());
+        }
+        assertTrue(!hasCard(json("/v1/bundle?date=2027-01-01&rashi=mesha&lang=en"), "rashi_monthly"));
+        assertTrue(!hasCard(json("/v1/bundle?date=2026-12-09&rashi=karka&lang=en"), "rashi_monthly"));
+    }
+
+    @Test
     void dinviseshServesOnlyApprovedItems() throws Exception {
         // Curated items are approved at startup (Jan 12 has two).
         JsonNode jan12 = json("/v1/bundle?date=2026-01-12&rashi=mesha&lang=en");
@@ -190,6 +213,10 @@ class ReviewFlowTest {
                 String k = day.plusDays(i).toString();
                 assertEquals(12, mapper.readTree(mvc.perform(auth(get("/admin/api/entries?period=day&key=" + k)))
                     .andReturn().getResponse().getContentAsString()).get("entries").size(), k);
+            }
+            for (String m : new String[] {"2027-03-01", "2027-04-01"}) {
+                assertEquals(12, mapper.readTree(mvc.perform(auth(get("/admin/api/entries?period=month&key=" + m)))
+                    .andReturn().getResponse().getContentAsString()).get("entries").size(), m);
             }
             assertEquals(12, mapper.readTree(mvc.perform(auth(get("/admin/api/entries?period=week&key=2027-03-08")))
                 .andReturn().getResponse().getContentAsString()).get("entries").size());

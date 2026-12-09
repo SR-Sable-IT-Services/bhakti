@@ -1,0 +1,4 @@
+This is the MONTHLY outlook for one calendar month, not a single day.
+- Use ONLY the facts given: favourableDayCount, favourableDayNumbers (day-of-month numbers), daysInMonth and specials.
+- "headline" names the theme of the month. "overall" describes the rhythm of the month (for example which part of the month is lighter or busier, judging only from favourableDayNumbers) and mentions the special days listed, with their dates, respectfully.
+- Do not give day-by-day predictions. Same safety rules and length limits as for a single day. Return the same JSON shape (luckyColour and luckyNumber describe the month).

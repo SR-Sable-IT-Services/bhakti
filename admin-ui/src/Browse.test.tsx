@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App, { createClient } from './App'
 import { TOKEN_KEY } from './api/client'
 import type { DinviseshItem, Entry } from './api/types'
-import { addDays, mondayOf } from './rashis'
+import { addDays, firstOfMonth, mondayOf, periodKey, stepKey } from './rashis'
 
 const body = (h: string) => ({ headline: h, overall: 'Overall' })
 const entry = (rashi: string, status: Entry['status'], key = '2026-12-09'): Entry => ({
@@ -67,6 +67,17 @@ describe('date helpers', () => {
     expect(mondayOf('2026-12-07')).toBe('2026-12-07')
     expect(mondayOf('2026-12-13')).toBe('2026-12-07') // Sunday
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
+  })
+
+  it('files months under their first day and steps month by month', () => {
+    expect(firstOfMonth('2026-12-09')).toBe('2026-12-01')
+    expect(periodKey('month', '2026-12-31')).toBe('2026-12-01')
+    expect(periodKey('week', '2026-12-09')).toBe('2026-12-07')
+    expect(periodKey('day', '2026-12-09')).toBe('2026-12-09')
+    expect(stepKey('month', '2026-12-01', 1)).toBe('2027-01-01')
+    expect(stepKey('month', '2026-01-01', -1)).toBe('2025-12-01')
+    expect(stepKey('month', '2026-03-01', -1)).toBe('2026-02-01')
+    expect(stepKey('week', '2026-12-07', 1)).toBe('2026-12-14')
   })
 })
 

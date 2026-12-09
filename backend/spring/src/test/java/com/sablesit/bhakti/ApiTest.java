@@ -35,7 +35,7 @@ class ApiTest {
             // The golden file comes from the Node service, which has no devotion card (M100; tested below).
             if (actual.has("cards")) {
                 var kept = mapper.createArrayNode();
-                actual.get("cards").forEach(card -> { if (!"devotion".equals(card.get("type").asText())) kept.add(card); });
+                actual.get("cards").forEach(card -> { if (!java.util.Set.of("devotion", "rashi_monthly").contains(card.get("type").asText())) kept.add(card); });
                 ((com.fasterxml.jackson.databind.node.ObjectNode) actual).set("cards", kept);
             }
             JsonNode expected = c.get("expected");

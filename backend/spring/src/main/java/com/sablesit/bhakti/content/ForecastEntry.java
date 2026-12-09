@@ -14,6 +14,8 @@ import java.time.Instant;
 public class ForecastEntry {
     public static final String DAY = "day";
     public static final String WEEK = "week";
+    /** Keyed by the first day of the month, YYYY-MM-01. */
+    public static final String MONTH = "month";
     public static final String DRAFT = "DRAFT";
     public static final String APPROVED = "APPROVED";
     public static final String REJECTED = "REJECTED";

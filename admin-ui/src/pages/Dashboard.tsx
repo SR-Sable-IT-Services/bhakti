@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { api } from '../api/client'
 import type { Period } from '../api/types'
+import { periodKey } from '../rashis'
 
 const today = () => new Date().toISOString().slice(0, 10)
 
@@ -11,7 +12,7 @@ export function Dashboard() {
   const [period, setPeriod] = useState<Period>('day')
   const [key, setKey] = useState(today())
   const draft = useMutation({
-    mutationFn: () => api.draft(period, key),
+    mutationFn: () => api.draft(period, periodKey(period, key)),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['status'] })
       void qc.invalidateQueries({ queryKey: ['pending'] })
@@ -48,7 +49,7 @@ export function Dashboard() {
             return (
               <li key={c.period + c.key} className={full ? 'full' : c.approved ? 'part' : 'none'}>
                 <span>
-                  {c.period === 'week' ? 'Week of ' : ''}
+                  {c.period === 'week' ? 'Week of ' : c.period === 'month' ? 'Month of ' : ''}
                   {c.key}
                 </span>
                 <span className="bar" aria-hidden="true">
@@ -69,6 +70,7 @@ export function Dashboard() {
           <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
             <option value="day">Day</option>
             <option value="week">Week (Monday)</option>
+            <option value="month">Month (first day)</option>
           </select>
           <input aria-label="Date" type="date" value={key} onChange={(e) => setKey(e.target.value)} />
           <button onClick={() => draft.mutate()} disabled={draft.isPending}>

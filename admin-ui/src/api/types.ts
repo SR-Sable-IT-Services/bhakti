@@ -1,4 +1,4 @@
-export type Period = 'day' | 'week'
+export type Period = 'day' | 'week' | 'month'
 export type Lang = 'mr' | 'en'
 export type Status = 'draft' | 'approved' | 'rejected'
 

@@ -49,9 +49,10 @@ List<Widget> dayWidgets(DailyBundle b, {Widget? afterHero}) {
   int rank(DailyCard c) => switch (c) {
     RashiPredictionCard() => 0,
     RashiWeeklyCard() => 1,
-    PanchangCard() => 2,
-    DevotionCard() => 3,
-    DinviseshCard() => 4,
+    RashiMonthlyCard() => 2,
+    PanchangCard() => 3,
+    DevotionCard() => 4,
+    DinviseshCard() => 5,
   };
   final ordered = [...b.cards]..sort((x, y) => rank(x).compareTo(rank(y)));
   return [
@@ -98,6 +99,23 @@ class DailyCardView extends StatelessWidget {
         return ForecastCardView(
           title: l10n.weeklyTitleFor(l10n.rashiName(rashi)),
           subtitle: _weekRange(l10n, c),
+          headline: c.headline,
+          overall: c.overall,
+          career: c.career,
+          money: c.money,
+          health: c.health,
+          relations: c.relations,
+          luckyColour: c.luckyColour,
+          luckyNumber: c.luckyNumber,
+          caution: c.caution,
+        );
+      case final RashiMonthlyCard c:
+        final month = DateTime.tryParse('${c.month}-01');
+        return ForecastCardView(
+          title: l10n.monthlyTitleFor(l10n.rashiName(rashi)),
+          subtitle: month == null
+              ? c.month
+              : DateFormat.yMMMM(l10n.localeName).format(month),
           headline: c.headline,
           overall: c.overall,
           career: c.career,

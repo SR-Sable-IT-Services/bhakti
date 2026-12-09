@@ -390,6 +390,14 @@
     }
   },
   "weeklyTitleFor": "या आठवड्याचे भविष्य: {rashi}",
+  "monthlyTitleFor": "या महिन्याचे भविष्य: {rashi}",
+  "@monthlyTitleFor": {
+    "placeholders": {
+      "rashi": {
+        "type": "String"
+      }
+    }
+  },
   "weekRange": "{start} ते {end}",
   "@weeklyTitleFor": {
     "placeholders": {
