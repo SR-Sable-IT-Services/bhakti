@@ -34,7 +34,7 @@ jobs:
         run: |
           [ "$HAS_SECRETS" = "true" ] || { echo "::error::VPS_HOST, VPS_USER, VPS_SSH_KEY and VPS_KNOWN_HOSTS must be set for the ${{ inputs.environment }} environment."; exit 1; }
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
