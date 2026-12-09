@@ -426,6 +426,8 @@
   "calendarVratMark": "Observance",
   "festivalRemindersTitle": "Festival reminders",
   "festivalRemindersBody": "An evening reminder the day before major festivals.",
+  "vratRemindersTitle": "Vrat reminders",
+  "vratRemindersBody": "An evening reminder the day before Ekadashi, Sankashti, Pradosh, Amavasya and Purnima.",
   "festivalReminderTitle": "Tomorrow: {names}",
   "festivalReminderBody": "Tithi tomorrow: {tithi}",
   "@festivalReminderTitle": {

@@ -527,6 +527,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get festivalRemindersBody => 'मोठ्या सणांच्या आदल्या संध्याकाळी आठवण.';
 
   @override
+  String get vratRemindersTitle => 'व्रतांची आठवण';
+
+  @override
+  String get vratRemindersBody =>
+      'एकादशी, संकष्टी, प्रदोष, अमावस्या आणि पौर्णिमेच्या आदल्या संध्याकाळी आठवण.';
+
+  @override
   String festivalReminderTitle(String names) {
     return 'उद्या: $names';
   }

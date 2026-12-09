@@ -75,8 +75,14 @@ class MorningService {
         now: now,
         l10n: l10n,
       ),
-      if (profile.festivalReminders)
-        ...planFestivalReminders(days: calendarDays, now: now, l10n: l10n),
+      if (profile.festivalReminders || profile.vratReminders)
+        ...planFestivalReminders(
+          days: calendarDays,
+          now: now,
+          l10n: l10n,
+          festivals: profile.festivalReminders,
+          vrats: profile.vratReminders,
+        ),
     ];
     await scheduler.replaceAll(
       plan,

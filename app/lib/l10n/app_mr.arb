@@ -426,6 +426,8 @@
   "calendarVratMark": "व्रत",
   "festivalRemindersTitle": "सणांची आठवण",
   "festivalRemindersBody": "मोठ्या सणांच्या आदल्या संध्याकाळी आठवण.",
+  "vratRemindersTitle": "व्रतांची आठवण",
+  "vratRemindersBody": "एकादशी, संकष्टी, प्रदोष, अमावस्या आणि पौर्णिमेच्या आदल्या संध्याकाळी आठवण.",
   "festivalReminderTitle": "उद्या: {names}",
   "festivalReminderBody": "उद्याची तिथी: {tithi}",
   "@festivalReminderTitle": {

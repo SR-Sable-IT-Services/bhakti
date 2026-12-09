@@ -6,8 +6,10 @@ import 'package:bhakti/features/calendar/data/calendar_providers.dart';
 import 'package:bhakti/features/calendar/domain/calendar_models.dart';
 import 'package:bhakti/features/calendar/presentation/calendar_screen.dart';
 import 'package:bhakti/features/daily/data/daily_providers.dart';
+import 'package:bhakti/features/daily/domain/daily_models.dart';
 import 'package:bhakti/features/notifications/background/background_refresh.dart';
 import 'package:bhakti/features/notifications/domain/morning_plan.dart';
+import 'package:bhakti/features/profile/domain/user_profile.dart';
 import 'package:bhakti/features/widget/data/home_widget_publisher.dart';
 import 'package:bhakti/features/widget/domain/widget_days.dart';
 import 'package:bhakti/l10n/gen/app_localizations.dart';
@@ -109,6 +111,44 @@ void main() {
     expect(n.title, 'Tomorrow: Lakshmi Pujan');
     expect(n.id, 1020261210);
     expect(n.payload, '/calendar?month=2026-12');
+  });
+
+  test('vrat reminders: only vrats when asked, one per day, both together', () {
+    final days = [
+      _day('2026-12-10', specials: [_festival, _vrat]),
+      _day('2026-12-12', specials: [_vrat]),
+    ];
+    final now = DateTime(2026, 12, 7, 8);
+    List<PlannedNotification> plan({
+      bool festivals = true,
+      bool vrats = false,
+    }) => planFestivalReminders(
+      days: days,
+      now: now,
+      l10n: l10n,
+      festivals: festivals,
+      vrats: vrats,
+    );
+    expect(plan().map((n) => n.title), ['Tomorrow: Lakshmi Pujan']);
+    expect(plan(festivals: false, vrats: true).map((n) => n.title), [
+      'Tomorrow: Ekadashi',
+      'Tomorrow: Ekadashi',
+    ]);
+    final both = plan(vrats: true);
+    expect(both.map((n) => n.title), [
+      'Tomorrow: Lakshmi Pujan, Ekadashi',
+      'Tomorrow: Ekadashi',
+    ]);
+    expect(both.map((n) => n.id).toSet(), hasLength(2));
+    expect(plan(festivals: false), isEmpty);
+  });
+
+  test('vrat setting survives save and load, off by default', () {
+    const p = UserProfile(lang: 'en', rashi: Rashi.mesha);
+    expect(p.vratReminders, isFalse);
+    final back = UserProfile.fromJson(p.copyWith(vratReminders: true).toJson());
+    expect(back.vratReminders, isTrue);
+    expect(back.festivalReminders, isFalse);
   });
 
   test(

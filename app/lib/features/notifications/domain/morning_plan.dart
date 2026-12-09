@@ -125,28 +125,31 @@ List<PlannedNotification> planMorningNotifications({
 /// Evening reminder hour for festivals (local time, the day before).
 const festivalReminderHour = 20;
 
-/// Plans "tomorrow is a festival" reminders for festival days in [days]
-/// (only festivals, not recurring vrats), 20:00 the evening before. Ids are
-/// offset from the morning ids so the two never collide.
+/// Plans "tomorrow is ..." reminders, 20:00 the evening before: for festival
+/// days when [festivals] is true and for recurring vrats (Ekadashi, Sankashti,
+/// ...) when [vrats] is true. A day with both gets one reminder naming all.
+/// Ids are offset from the morning ids so the two never collide.
 List<PlannedNotification> planFestivalReminders({
   required Iterable<CalendarDay> days,
   required DateTime now,
   required AppLocalizations l10n,
+  bool festivals = true,
+  bool vrats = false,
 }) {
   final plan = <PlannedNotification>[];
   for (final d in days) {
-    final festivals = d.specials.where((s) => s.festival).toList();
+    final named = d.specials
+        .where((s) => s.festival ? festivals : vrats)
+        .toList();
     final day = DateTime.tryParse(d.date);
-    if (festivals.isEmpty || day == null) continue;
+    if (named.isEmpty || day == null) continue;
     final at = DateTime(day.year, day.month, day.day - 1, festivalReminderHour);
     if (!at.isAfter(now)) continue;
     plan.add(
       PlannedNotification(
         id: 1000000000 + day.year * 10000 + day.month * 100 + day.day,
         at: at,
-        title: l10n.festivalReminderTitle(
-          festivals.map((s) => s.name).join(', '),
-        ),
+        title: l10n.festivalReminderTitle(named.map((s) => s.name).join(', ')),
         body: l10n.festivalReminderBody(d.tithi),
         payload: '/calendar?month=${d.date.substring(0, 7)}',
       ),

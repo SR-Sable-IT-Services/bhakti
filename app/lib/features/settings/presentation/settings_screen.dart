@@ -120,6 +120,15 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 controller.save(profile.copyWith(festivalReminders: v)),
           ),
+          SwitchListTile(
+            key: const ValueKey('vrat-reminders'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.vratRemindersTitle),
+            subtitle: Text(l10n.vratRemindersBody),
+            value: profile.vratReminders,
+            onChanged: (v) =>
+                controller.save(profile.copyWith(vratReminders: v)),
+          ),
           const _NotificationHelp(),
           const SizedBox(height: 8),
           _SectionTitle(l10n.sectionPrivacy),

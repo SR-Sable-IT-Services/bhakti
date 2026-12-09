@@ -12,6 +12,7 @@ class UserProfile {
     this.voiceEnabled = true,
     this.location = defaultCityKey,
     this.festivalReminders = false,
+    this.vratReminders = false,
     this.textSize = TextSize.normal,
     this.appearance = Appearance.system,
   });
@@ -26,6 +27,7 @@ class UserProfile {
     voiceEnabled: json['voiceEnabled'] as bool? ?? true,
     location: json['location'] as String? ?? defaultCityKey,
     festivalReminders: json['festivalReminders'] as bool? ?? false,
+    vratReminders: json['vratReminders'] as bool? ?? false,
     textSize: TextSize.fromName(json['textSize'] as String?),
     appearance: Appearance.fromName(json['appearance'] as String?),
   );
@@ -54,6 +56,9 @@ class UserProfile {
   /// Evening-before reminder for major festivals (off by default).
   final bool festivalReminders;
 
+  /// Evening-before reminder for recurring vrats (Ekadashi, Sankashti, ...).
+  final bool vratReminders;
+
   /// Extra text enlargement on top of the phone's own font setting.
   final TextSize textSize;
 
@@ -68,6 +73,7 @@ class UserProfile {
     bool? voiceEnabled,
     String? location,
     bool? festivalReminders,
+    bool? vratReminders,
     TextSize? textSize,
     Appearance? appearance,
   }) => UserProfile(
@@ -80,6 +86,7 @@ class UserProfile {
     voiceEnabled: voiceEnabled ?? this.voiceEnabled,
     location: location ?? this.location,
     festivalReminders: festivalReminders ?? this.festivalReminders,
+    vratReminders: vratReminders ?? this.vratReminders,
     textSize: textSize ?? this.textSize,
     appearance: appearance ?? this.appearance,
   );
@@ -94,6 +101,7 @@ class UserProfile {
     'voiceEnabled': voiceEnabled,
     'location': location,
     'festivalReminders': festivalReminders,
+    'vratReminders': vratReminders,
     'textSize': textSize.name,
     'appearance': appearance.name,
   };

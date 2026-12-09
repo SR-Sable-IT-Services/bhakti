@@ -530,6 +530,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'An evening reminder the day before major festivals.';
 
   @override
+  String get vratRemindersTitle => 'Vrat reminders';
+
+  @override
+  String get vratRemindersBody =>
+      'An evening reminder the day before Ekadashi, Sankashti, Pradosh, Amavasya and Purnima.';
+
+  @override
   String festivalReminderTitle(String names) {
     return 'Tomorrow: $names';
   }

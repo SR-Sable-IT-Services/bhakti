@@ -953,6 +953,18 @@ abstract class AppLocalizations {
   /// **'मोठ्या सणांच्या आदल्या संध्याकाळी आठवण.'**
   String get festivalRemindersBody;
 
+  /// No description provided for @vratRemindersTitle.
+  ///
+  /// In mr, this message translates to:
+  /// **'व्रतांची आठवण'**
+  String get vratRemindersTitle;
+
+  /// No description provided for @vratRemindersBody.
+  ///
+  /// In mr, this message translates to:
+  /// **'एकादशी, संकष्टी, प्रदोष, अमावस्या आणि पौर्णिमेच्या आदल्या संध्याकाळी आठवण.'**
+  String get vratRemindersBody;
+
   /// No description provided for @festivalReminderTitle.
   ///
   /// In mr, this message translates to:
