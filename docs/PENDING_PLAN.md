@@ -14,10 +14,10 @@ Legend: **You** = needs a decision, account or device from you. **Me** = I can d
 ## B. Backend and content (before real users)
 | # | Item | Who |
 |---|---|---|
-| B1 | Production profile: `REVIEWERS`, PostgreSQL (or keep H2 + nightly `backup.sh`), `bhakti.env` complete | You (I can review the file) |
-| B2 | Choose forecast text source: templates (default) or Claude (`BHAKTI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `BHAKTI_DRAFTING=true`) | You |
+| B1 | Production profile: `bhakti.admin.reviewers`, PostgreSQL (or keep H2 + nightly `backup.sh`), `config/application.properties` complete | You (I can review the file) |
+| B2 | Choose forecast text source: templates (default) or Claude (`bhakti.content.provider=anthropic`, `bhakti.anthropic.api-key`, `bhakti.content.drafting.enabled=true`) | You |
 | B3 | Daily routine: approve next 7 days of forecasts and 2 weeks of weekly outlooks | You |
-| B4 | Wikipedia Dinvishesh import (`BHAKTI_INGEST=true`, `BHAKTI_CONTACT`) and approvals | You |
+| B4 | Wikipedia Dinvishesh import (`bhakti.content.ingest.enabled=true`, `bhakti.wikimedia.contact`) and approvals | You |
 | B5 | Optional Google TTS key for server-rendered Marathi voice | You |
 | B6 | Test backup and restore on the server | You |
 | B7 | Astrologer review of Panchang numbers, festival list, forecast wording | You |

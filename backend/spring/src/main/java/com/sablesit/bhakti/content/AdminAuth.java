@@ -92,7 +92,7 @@ public class AdminAuth implements WebMvcConfigurer {
             public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler)
                 throws Exception {
                 res.setHeader("Cache-Control", "no-store");
-                if (!enabled()) return reject(res, 503, "review API is disabled: set REVIEW_TOKEN or REVIEWERS (12+ character tokens)");
+                if (!enabled()) return reject(res, 503, "review API is disabled: set bhakti.admin.token or bhakti.admin.reviewers (12+ character tokens)");
                 String ip = req.getRemoteAddr();
                 if (blocked(ip)) return reject(res, 429, "too many failed attempts; try again later");
                 String header = req.getHeader("Authorization");

@@ -2,8 +2,11 @@
 # PostgreSQL on this machine for the Bhakti backend: database "bhakti", user "bhakti", reachable on
 # localhost only. Safe to run again (it never drops anything).
 #
-#   sudo ./setup-postgres.sh                      # prints the three settings for the env file
-#   sudo ./setup-postgres.sh --env bhakti-dev.env # writes them into that env file instead
+#   sudo ./setup-postgres.sh                                        # prints the three settings
+#   sudo ./setup-postgres.sh --properties config/application.properties   # writes them into that file instead
+#
+# The file is Spring Boot's own config/application.properties next to the jar: it is created if missing, other
+# lines in it are left alone, and it is set to mode 600.
 #
 # Optional environment: BHAKTI_DB_PASSWORD (choose the password; otherwise one is generated for a new
 # user and an existing user's password is left alone), DB_NAME and DB_USER (both default to bhakti).
@@ -11,8 +14,8 @@ set -euo pipefail
 
 DB_NAME="${DB_NAME:-bhakti}"
 DB_USER="${DB_USER:-bhakti}"
-ENV_FILE=""
-if [ "${1:-}" = "--env" ]; then ENV_FILE="${2:?usage: $0 --env <env file>}"; fi
+PROPS=""
+if [ "${1:-}" = "--properties" ]; then PROPS="${2:?usage: $0 --properties <file>}"; fi
 [ "$(id -u)" = 0 ] || { echo "run as root: sudo $0 $*"; exit 1; }
 [[ "$DB_NAME$DB_USER" =~ ^[a-z_][a-z0-9_]*$ ]] || { echo "DB_NAME and DB_USER: lowercase letters, digits, underscore"; exit 1; }
 
@@ -66,22 +69,25 @@ if [ -n "$PW" ]; then
   echo "login works"
 fi
 
-if [ -n "$ENV_FILE" ]; then
-  [ -f "$ENV_FILE" ] || { echo "no such env file: $ENV_FILE"; exit 1; }
+if [ -n "$PROPS" ]; then
   [ -n "$PW" ] || { echo "the user already existed, so there is no password to write: rerun with BHAKTI_DB_PASSWORD=<password>"; exit 1; }
-  # Drop earlier datasource lines (including the commented H2 example), then append ours.
-  cp -p "$ENV_FILE" "$ENV_FILE.bak"
-  grep -vE '^[[:space:]]*#?[[:space:]]*SPRING_DATASOURCE_(URL|USERNAME|PASSWORD)=' "$ENV_FILE.bak" >"$ENV_FILE"
+  mkdir -p "$(dirname "$PROPS")"
+  touch "$PROPS"
+  # Drop earlier datasource lines (also commented ones), then append ours.
+  cp -p "$PROPS" "$PROPS.bak"
+  grep -vE '^[[:space:]]*#?[[:space:]]*spring\.datasource\.(url|username|password)[[:space:]]*=' "$PROPS.bak" >"$PROPS" || true
   {
-    echo "SPRING_DATASOURCE_URL=$URL"
-    echo "SPRING_DATASOURCE_USERNAME=$DB_USER"
-    echo "SPRING_DATASOURCE_PASSWORD=$PW"
-  } >>"$ENV_FILE"
-  chmod 600 "$ENV_FILE"
-  echo "== wrote the datasource settings to $ENV_FILE (previous copy: $ENV_FILE.bak); restart the backend to use them"
+    echo "spring.datasource.url=$URL"
+    echo "spring.datasource.username=$DB_USER"
+    echo "spring.datasource.password=$PW"
+  } >>"$PROPS"
+  chmod 600 "$PROPS"
+  # Created by root through sudo: hand the file back to whoever owns its folder (the user who runs the jar).
+  owner="$(stat -c '%u:%g' "$(dirname "$PROPS")")"; chown "$owner" "$PROPS" "$PROPS.bak" 2>/dev/null || true
+  echo "== wrote the datasource settings to $PROPS (previous copy: $PROPS.bak); restart the backend to use them"
 else
-  echo "== put these in the backend env file (chmod 600), then restart the backend"
-  echo "SPRING_DATASOURCE_URL=$URL"
-  echo "SPRING_DATASOURCE_USERNAME=$DB_USER"
-  if [ "$NEW_USER" = yes ] || [ -n "$PW" ]; then echo "SPRING_DATASOURCE_PASSWORD=$PW"; else echo "SPRING_DATASOURCE_PASSWORD=<the password you set earlier>"; fi
+  echo "== put these in config/application.properties next to the jar (chmod 600), then restart the backend"
+  echo "spring.datasource.url=$URL"
+  echo "spring.datasource.username=$DB_USER"
+  if [ "$NEW_USER" = yes ] || [ -n "$PW" ]; then echo "spring.datasource.password=$PW"; else echo "spring.datasource.password=<the password you set earlier>"; fi
 fi

@@ -12,3 +12,7 @@ dist/*.sha256
 data/
 *.mv.db
 *.trace.db
+
+# Real settings and secrets next to the jar (templates: *.example)
+**/config/application.properties
+**/config/application.properties.bak

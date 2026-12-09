@@ -12,8 +12,8 @@ Do these in order; stop at the first failure and read the "if it fails" line. Pl
    `sudo DOMAIN=api-staging.<domain> JAR=./bhakti-backend-0.1.0.jar DEPLOY_USER=<ci user> ./deploy/install.sh`
    *If it fails:* read the last `==` heading it printed; it is safe to run again.
    *If "app did not become healthy":* `journalctl -u bhakti -n 100` (usual causes: wrong database
-   password in `/etc/bhakti.env`, Java missing, port in use).
-4. **Get the reviewer tokens:** `sudo grep REVIEWERS /etc/bhakti.env`; rename the reviewers there and
+   password in `/opt/bhakti/config/application.properties`, Java missing, port in use).
+4. **Get the reviewer tokens:** `sudo grep reviewers /opt/bhakti/config/application.properties`; rename the reviewers there and
    `sudo systemctl restart bhakti`.
 5. **Verify from your laptop:** `backend/spring/deploy/verify.sh https://api-staging.<domain> <token>`
    All lines should PASS. *A FAIL on "port 8787/5432 reachable"* means the firewall is not active

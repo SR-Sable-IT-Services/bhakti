@@ -65,7 +65,7 @@ jobs:
       - name: Start the Spring service
         working-directory: backend/spring
         run: |
-          SPRING_PROFILES_ACTIVE=dev PORT=8787 SPRING_DATASOURCE_URL='jdbc:h2:mem:ci;MODE=PostgreSQL;DB_CLOSE_DELAY=-1' \
+          SPRING_PROFILES_ACTIVE=dev SERVER_PORT=8787 SPRING_DATASOURCE_URL='jdbc:h2:mem:ci;MODE=PostgreSQL;DB_CLOSE_DELAY=-1' \
             ./gradlew bootRun -q > ../../spring.log 2>&1 &
           for i in $(seq 60); do curl -sf localhost:8787/healthz && break; sleep 2; done
           curl -sf localhost:8787/healthz

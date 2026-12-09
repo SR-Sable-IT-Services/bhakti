@@ -9,8 +9,8 @@ Caddy ─► Spring Boot jar (Java 17, backend/spring)
           ├─ Database: H2 file (dev) or PostgreSQL (SPRING_DATASOURCE_*)
           ├─ Forecasts (daily/weekly) and Dinvishesh: stored, served only when APPROVED
           ├─ Voice: Google TTS (optional) + on-device TTS fallback
-          ├─ /admin review page (REVIEW_TOKEN)
-          └─ Jobs (off by default): nightly drafting (BHAKTI_DRAFTING), Wikipedia import (BHAKTI_INGEST)
+          ├─ /admin review page (bhakti.admin.token)
+          └─ Jobs (off by default): nightly drafting (bhakti.content.drafting.enabled), Wikipedia import (bhakti.content.ingest.enabled)
 ```
 
 `backend/firebase` is an alternative host for the same API (Cloud Functions + Firestore). Use one backend, not both.
@@ -19,8 +19,8 @@ Caddy ─► Spring Boot jar (Java 17, backend/spring)
 | Data | Source | Configure |
 |---|---|---|
 | Panchang, calendar, festivals | Computed by the backend | Nothing; astrologer review before launch |
-| Rashi forecasts | Templates, or Claude (`BHAKTI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`) | Approve drafts at `/admin` |
-| Dinvishesh | Curated JSON + Wikipedia import | `BHAKTI_INGEST`, `BHAKTI_CONTACT`; approve at `/admin` |
+| Rashi forecasts | Templates, or Claude (`bhakti.content.provider=anthropic`, `bhakti.anthropic.api-key`) | Approve drafts at `/admin` |
+| Dinvishesh | Curated JSON + Wikipedia import | `bhakti.content.ingest.enabled`, `bhakti.wikimedia.contact`; approve at `/admin` |
 | Voice | Phone TTS; optional Google TTS | Google key (optional) |
 | Analytics/crashes | Firebase, only with user consent | `FIREBASE_*` in app config (empty = off) |
 

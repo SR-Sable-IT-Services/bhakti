@@ -6,8 +6,8 @@ Plan and rationale: `docs/DEPLOY_VPS.md`.
 |---|---|---|
 | `setup-postgres.sh` | run as root, any time | PostgreSQL on localhost with user + database `bhakti` (safe to rerun); can write the datasource lines into an env file. For the `dev-run.sh` setup; `install.sh` does this itself |
 | `install.sh` | run once, as root | packages, `bhakti` user, PostgreSQL role+db, secrets, jar, systemd, Caddy, firewall, health check |
-| `bhakti.service` | `/etc/systemd/system/` | runs `/opt/bhakti/bhakti.jar` with `/etc/bhakti.env` |
-| `bhakti.env.example` | `/etc/bhakti.env` (600) | settings; `install.sh` fills in random passwords/tokens |
+| `bhakti.service` | `/etc/systemd/system/` | runs `/opt/bhakti/bhakti.jar` with `/opt/bhakti/config/application.properties` |
+| `config/application.properties.example` | `/opt/bhakti/config/application.properties` (600) | settings; `install.sh` fills in random passwords/tokens |
 | `backup.sh`, `restore.sh` | `/opt/bhakti/` | nightly `pg_dump` + app export; restore from a dump |
 | `bhakti-backup.service/.timer` | `/etc/systemd/system/` | runs the backup at 03:15 IST |
 | `update.sh` | `/opt/bhakti/` | install a new jar: backup, restart, health check, automatic rollback |
@@ -22,15 +22,14 @@ ssh you@vps 'cd ~ && sudo DOMAIN=api-staging.example.org JAR=./bhakti-backend-0.
 
 Re-running `install.sh` with a new jar updates it and keeps the previous one as `bhakti.jar.prev`
 (rollback: copy it back over `bhakti.jar`, `systemctl restart bhakti`). It never overwrites
-`/etc/bhakti.env` or the database password.
+`/opt/bhakti/config/application.properties` or the database password.
 
 ## What was checked, and what was not
 Checked here (Java 21 container, PostgreSQL 16): `bash -n` and `shellcheck` on the script;
 `systemd-analyze verify` on the unit (with the user/jar paths swapped for ones that exist here);
 the SQL that creates the role and database; the real jar started from the generated env file against
 that PostgreSQL (Flyway ran, `/healthz` 200, `/admin/api/status` 401 without a token and 200 with a
-reviewer token, public API 200); with `SERVER_ADDRESS=127.0.0.1` it listens on loopback only, without it
-on 0.0.0.0.
+reviewer token, public API 200); the app listens on loopback only by default (`server.address=127.0.0.1`).
 
 **Not run:** `install.sh` itself end to end (apt, Caddy's repository, `ufw`, `systemctl` need a real
 Ubuntu VPS), the unit under real systemd with the `bhakti` user and hardening options, Caddy and

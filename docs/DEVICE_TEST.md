@@ -52,7 +52,7 @@ adb shell pm clear com.sablesit.bhakti.staging  # reset the app
 ```
 
 ## 6. Review-flow test (10 minutes)
-The server must have `REVIEWERS=Name=<token of 12+ characters>` set (see `deploy/bhakti.env.example`).
+The server must have `bhakti.admin.reviewers=Name=<token of 12+ characters>` set (see `deploy/config/application.properties.example`).
 Open `https://products.quantum-stack.com/admin` (phone or computer), sign in with your token,
 and under Review draft today and approve one rashi. On the phone, pull down on Today for that
 rashi: its forecast appears; every other rashi shows the Panchang with "no forecast yet" (correct:

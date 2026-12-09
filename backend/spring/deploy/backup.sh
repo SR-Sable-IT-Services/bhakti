@@ -6,24 +6,24 @@
 #   sudo ./backup.sh            (cron/systemd timer: see bhakti-backup.timer)
 set -euo pipefail
 
-ENV_FILE="${ENV_FILE:-/etc/bhakti.env}"
+CONFIG_FILE="${CONFIG_FILE:-/opt/bhakti/config/application.properties}"
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/bhakti}"
 KEEP_DAYS="${KEEP_DAYS:-14}"
 OFFSITE="${OFFSITE:-}"
 
 # Read single values without sourcing the file (it is data, not code).
-val() { sed -n "s/^$1=//p" "$ENV_FILE" | head -1; }
+val() { sed -n "s/^${1//./\\.}=//p" "$CONFIG_FILE" | tail -1; }
 
-url="$(val SPRING_DATASOURCE_URL)"
+url="$(val spring.datasource.url)"
 [[ "$url" =~ ^jdbc:postgresql://([^:/]+)(:([0-9]+))?/([A-Za-z0-9_]+)$ ]] \
-  || { echo "SPRING_DATASOURCE_URL is not a PostgreSQL URL: $url" >&2; exit 1; }
+  || { echo "spring.datasource.url is not a PostgreSQL URL: $url" >&2; exit 1; }
 export PGHOST="${BASH_REMATCH[1]}" PGPORT="${BASH_REMATCH[3]:-5432}" PGDATABASE="${BASH_REMATCH[4]}"
 export PGUSER PGPASSWORD
-PGUSER="$(val SPRING_DATASOURCE_USERNAME)"
-PGPASSWORD="$(val SPRING_DATASOURCE_PASSWORD)"
-port="$(val PORT)"; port="${port:-8787}"
-token="$(val REVIEWERS | cut -d, -f1 | cut -d= -f2-)"
-[ -n "$token" ] || token="$(val REVIEW_TOKEN)"
+PGUSER="$(val spring.datasource.username)"
+PGPASSWORD="$(val spring.datasource.password)"
+port="$(val server.port)"; port="${port:-8787}"
+token="$(val bhakti.admin.reviewers | cut -d, -f1 | cut -d= -f2-)"
+[ -n "$token" ] || token="$(val bhakti.admin.token)"
 
 umask 077
 install -d -m 700 "$BACKUP_DIR"

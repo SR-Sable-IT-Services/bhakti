@@ -58,7 +58,7 @@ public class WikipediaClient {
 
     private JsonNode get(String url) throws IOException {
         if (contact == null || contact.isBlank()) {
-            throw new IllegalArgumentException("set BHAKTI_CONTACT to a contact URL or email for the Wikimedia User-Agent");
+            throw new IllegalArgumentException("set bhakti.wikimedia.contact to a contact URL or email for the Wikimedia User-Agent");
         }
         HttpRequest req = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(30))
             .header("User-Agent", "bhakti-content/0.1 (" + contact + ")").header("Accept", "application/json").GET().build();

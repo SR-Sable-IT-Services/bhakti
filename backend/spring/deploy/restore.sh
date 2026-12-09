@@ -4,7 +4,7 @@
 #
 #   sudo ./restore.sh /var/backups/bhakti/bhakti-20261208-013000.sql.gz --yes
 #
-# Test a restore on a scratch database first (ENV_FILE=... pointing at it, SKIP_SERVICE=1).
+# Test a restore on a scratch database first (CONFIG_FILE=... pointing at it, SKIP_SERVICE=1).
 set -euo pipefail
 
 dump="${1:?usage: restore.sh <dump.sql.gz> --yes}"
@@ -12,16 +12,16 @@ dump="${1:?usage: restore.sh <dump.sql.gz> --yes}"
 [ -f "$dump" ] || { echo "no such file: $dump" >&2; exit 1; }
 gzip -t "$dump"
 
-ENV_FILE="${ENV_FILE:-/etc/bhakti.env}"
-val() { sed -n "s/^$1=//p" "$ENV_FILE" | head -1; }
-url="$(val SPRING_DATASOURCE_URL)"
+CONFIG_FILE="${CONFIG_FILE:-/opt/bhakti/config/application.properties}"
+val() { sed -n "s/^${1//./\\.}=//p" "$CONFIG_FILE" | tail -1; }
+url="$(val spring.datasource.url)"
 [[ "$url" =~ ^jdbc:postgresql://([^:/]+)(:([0-9]+))?/([A-Za-z0-9_]+)$ ]] \
-  || { echo "SPRING_DATASOURCE_URL is not a PostgreSQL URL: $url" >&2; exit 1; }
+  || { echo "spring.datasource.url is not a PostgreSQL URL: $url" >&2; exit 1; }
 export PGHOST="${BASH_REMATCH[1]}" PGPORT="${BASH_REMATCH[3]:-5432}" PGDATABASE="${BASH_REMATCH[4]}"
 export PGUSER PGPASSWORD
-PGUSER="$(val SPRING_DATASOURCE_USERNAME)"
-PGPASSWORD="$(val SPRING_DATASOURCE_PASSWORD)"
-port="$(val PORT)"; port="${port:-8787}"
+PGUSER="$(val spring.datasource.username)"
+PGPASSWORD="$(val spring.datasource.password)"
+port="$(val server.port)"; port="${port:-8787}"
 
 if [ "${SKIP_SERVICE:-0}" != 1 ]; then systemctl stop bhakti; fi
 # Single transaction: either the whole dump applies or nothing changes.

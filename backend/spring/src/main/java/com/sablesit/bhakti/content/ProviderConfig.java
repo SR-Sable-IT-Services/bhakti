@@ -24,7 +24,7 @@ public class ProviderConfig {
             @Value("${bhakti.anthropic.base-url:https://api.anthropic.com}") String baseUrl) {
         if (provider.equals("template")) return new TemplateProvider(mapper);
         if (!provider.equals("anthropic")) throw new IllegalStateException("unknown bhakti.content.provider: " + provider);
-        if (apiKey.isBlank()) throw new IllegalStateException("bhakti.content.provider=anthropic needs ANTHROPIC_API_KEY");
+        if (apiKey.isBlank()) throw new IllegalStateException("bhakti.content.provider=anthropic needs bhakti.anthropic.api-key");
         var factory = new JdkClientHttpRequestFactory();
         factory.setReadTimeout(Duration.ofMinutes(3));
         RestClient http = RestClient.builder().requestFactory(factory).baseUrl(baseUrl)

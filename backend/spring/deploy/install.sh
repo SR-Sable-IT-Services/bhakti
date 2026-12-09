@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sets up the Bhakti backend on a fresh Ubuntu 24.04 VPS (phases 1-4 of docs/DEPLOY_VPS.md).
-# Idempotent: safe to run again; it never overwrites /etc/bhakti.env or the database password.
+# Idempotent: safe to run again; it never overwrites /opt/bhakti/config/application.properties or the database password.
 #
 #   sudo DOMAIN=api-staging.example.org JAR=./bhakti-backend-0.1.0.jar [DEPLOY_USER=deploy] ./install.sh
 #
@@ -11,7 +11,8 @@ set -euo pipefail
 : "${JAR:?set JAR to the built bootJar path}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/bhakti
-ENV_FILE=/etc/bhakti.env
+CONFIG_DIR=$APP_DIR/config
+CONFIG_FILE=$CONFIG_DIR/application.properties
 
 [ "$(id -u)" -eq 0 ] || { echo "run as root (sudo)" >&2; exit 1; }
 [ -f "$JAR" ] || { echo "jar not found: $JAR" >&2; exit 1; }
@@ -32,18 +33,21 @@ echo "== app user and directory"
 id bhakti >/dev/null 2>&1 || useradd --system --home "$APP_DIR" --shell /usr/sbin/nologin bhakti
 install -d -o bhakti -g bhakti -m 750 "$APP_DIR"
 
-echo "== secrets and environment file"
-if [ ! -f "$ENV_FILE" ]; then
+echo "== secrets and config file (properties, no environment variables)"
+install -d -o root -g bhakti -m 750 "$CONFIG_DIR"
+if [ ! -f "$CONFIG_FILE" ]; then
   DB_PASS="$(openssl rand -hex 24)"
-  sed -e "s|^SPRING_DATASOURCE_PASSWORD=.*|SPRING_DATASOURCE_PASSWORD=$DB_PASS|" \
-      -e "s|^REVIEWERS=.*|REVIEWERS=Reviewer1=$(openssl rand -hex 16),Reviewer2=$(openssl rand -hex 16)|" \
-      "$HERE/bhakti.env.example" >"$ENV_FILE"
-  chown root:root "$ENV_FILE"; chmod 600 "$ENV_FILE"
-  echo "created $ENV_FILE (reviewer tokens are inside; rename the reviewers there)"
+  # Production: no dev profile (only forecasts approved in /admin are served).
+  sed -e "s|^spring.datasource.password=.*|spring.datasource.password=$DB_PASS|" \
+      -e "s|^bhakti.admin.reviewers=.*|bhakti.admin.reviewers=Reviewer1=$(openssl rand -hex 16),Reviewer2=$(openssl rand -hex 16)|" \
+      -e "/^spring.profiles.active=/d" \
+      "$HERE/config/application.properties.example" >"$CONFIG_FILE"
+  chown root:bhakti "$CONFIG_FILE"; chmod 640 "$CONFIG_FILE"
+  echo "created $CONFIG_FILE (reviewer tokens are inside; rename the reviewers there)"
 else
-  echo "keeping existing $ENV_FILE"
+  echo "keeping existing $CONFIG_FILE"
 fi
-DB_PASS="$(sed -n 's/^SPRING_DATASOURCE_PASSWORD=//p' "$ENV_FILE")"
+DB_PASS="$(sed -n 's/^spring.datasource.password=//p' "$CONFIG_FILE" | tail -1)"
 
 echo "== database"
 if ! sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='bhakti'" | grep -q 1; then

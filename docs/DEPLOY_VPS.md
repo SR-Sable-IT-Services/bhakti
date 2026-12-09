@@ -19,7 +19,7 @@ milestone; the Docker image never was.
 | Database | **PostgreSQL 16 on the same VPS** (H2 file DB only for a throwaway test) | Flyway migrations are tested on both |
 | Where to build the jar | **in CI or on your laptop, copy it to the VPS** | Gradle on a 2 GB box is slow and can run out of memory |
 | Content provider | **`template` at first; `anthropic` after the review flow works** | nothing is served unless a reviewer approves it |
-| Reviewers | **named, `REVIEWERS=Name=token,...`** | history records who approved |
+| Reviewers | **named, `bhakti.admin.reviewers=Name=token,...`** | history records who approved |
 
 ## Phase 0: prerequisites (you)
 1. Buy the VPS; add your SSH public key; note the IPv4 address.
@@ -41,19 +41,18 @@ milestone; the Docker image never was.
 ## Phase 3: build and install the jar
 1. Build: `cd backend/spring && ./gradlew bootJar` (Java 17). The jar is `build/libs/*.jar` (the one without `-plain`).
 2. Copy: `scp build/libs/<jar> deploy@<vps>:/tmp/` then `sudo install -o bhakti -m 640 /tmp/<jar> /opt/bhakti/bhakti.jar`. Keep the previous jar as `bhakti.jar.prev` for rollback.
-3. `/etc/bhakti.env` (mode 600, owner root). Names are the ones the app already reads:
+3. `/opt/bhakti/config/application.properties` (mode 640, owner root:bhakti; Spring loads it from the working directory, no environment variables). Properties:
    ```
-   SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/bhakti
-   SPRING_DATASOURCE_USERNAME=bhakti
-   SPRING_DATASOURCE_PASSWORD=<random>
-   REVIEWERS=Asha=<12+ char random>,Ravi=<12+ char random>   # openssl rand -base64 24
-   BHAKTI_PROVIDER=template
-   BHAKTI_DRAFTING=true
-   SERVER_ADDRESS=127.0.0.1   # overrides the packaged 0.0.0.0; the proxy is the only way in
-   PORT=8787
+   spring.datasource.url=jdbc:postgresql://localhost:5432/bhakti
+   spring.datasource.username=bhakti
+   spring.datasource.password=<random>
+   bhakti.admin.reviewers=Asha=<12+ char random>,Ravi=<12+ char random>   # openssl rand -base64 24
+   bhakti.content.provider=template
+   bhakti.content.drafting.enabled=true
+   # server.address=127.0.0.1 and server.port=8787 are already the defaults; the proxy is the only way in
    ```
-   Later: `BHAKTI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `BHAKTI_CONTACT`, `BHAKTI_INGEST=true`.
-4. `/etc/systemd/system/bhakti.service`: `User=bhakti`, `EnvironmentFile=/etc/bhakti.env`, `ExecStart=/usr/bin/java -Xmx768m -jar /opt/bhakti/bhakti.jar`, `Restart=on-failure`, `After=postgresql.service`, hardening (`NoNewPrivileges=true`, `ProtectSystem=full`). `systemctl enable --now bhakti`. Logs: `journalctl -u bhakti -f`.
+   Later: `bhakti.content.provider=anthropic`, `bhakti.anthropic.api-key`, `bhakti.wikimedia.contact`, `bhakti.content.ingest.enabled=true`.
+4. `/etc/systemd/system/bhakti.service`: `User=bhakti`, `WorkingDirectory=/opt/bhakti`, `ExecStart=/usr/bin/java -Xmx768m -jar /opt/bhakti/bhakti.jar`, `Restart=on-failure`, `After=postgresql.service`, hardening (`NoNewPrivileges=true`, `ProtectSystem=full`). `systemctl enable --now bhakti`. Logs: `journalctl -u bhakti -f`.
 5. Check locally on the VPS: `curl localhost:8787/healthz` -> `{"status":"ok"}`. Spring shuts down gracefully on stop (`server.shutdown=graceful`).
 
 ## Phase 4: HTTPS with Caddy
@@ -74,7 +73,7 @@ Add a Caddy rate limit or an IP allowlist for `/admin/*`: the app's own lockout 
 The API serves APPROVED content only (the dev profile auto-approves; this setup does not).
 1. Open `https://api-staging.<domain>/admin`, sign in with a reviewer token.
 2. Draft and approve forecasts. The nightly drafting job (01:30 IST) drafts ahead; reviewers approve. The app plans 14 days of notifications, so keep at least 14 days approved.
-3. Dinvishesh: import and approve in its tab (`BHAKTI_INGEST=true` for the nightly import).
+3. Dinvishesh: import and approve in its tab (`bhakti.content.ingest.enabled=true` for the nightly import).
 4. The astrologer review (festival list, sample forecasts) is a launch blocker, not a technical step.
 5. Switch to AI drafts later; reviewers still approve every text.
 
@@ -89,11 +88,11 @@ The API serves APPROVED content only (the dev profile auto-approves; this setup 
 2. Build: `flutter build apk --flavor staging --dart-define-from-file=config/staging.json`, or the existing `cd-staging.yml` once the Firebase App Distribution secrets exist.
 3. Run `docs/DEVICE_TEST.md` against that URL on a real phone (nothing in the app has been verified on a device yet).
 4. Optional later: server voice audio via Google Cloud TTS and the `audioUrl` path.
-5. Production: `api.<domain>`, separate `/etc/bhakti.env` and database (or a second VPS), `prod.json`, release signing per `docs/RELEASE.md`, then the Play closed test per `docs/BETA.md`.
+5. Production: `api.<domain>`, separate `/opt/bhakti/config/application.properties` and database (or a second VPS), `prod.json`, release signing per `docs/RELEASE.md`, then the Play closed test per `docs/BETA.md`.
 
 ## Risks
 - One VPS is a single point of failure; the app caches days it already fetched, so a short outage costs only new days.
-- Admin uses bearer tokens: HTTPS only, long random tokens, rotate by editing `/etc/bhakti.env` and restarting.
+- Admin uses bearer tokens: HTTPS only, long random tokens, rotate by editing `/opt/bhakti/config/application.properties` and restarting.
 - Untested by me: everything on a real VPS, the live Anthropic/Wikipedia/TTS calls, all device behaviour.
 - Cost: VPS a few USD/month; AI drafting is per call (check current price before enabling); domain yearly.
 

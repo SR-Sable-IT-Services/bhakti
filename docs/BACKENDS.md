@@ -7,8 +7,8 @@ app does not care which it talks to.
 | | Firebase (Node) `backend/firebase` | Spring Boot (Java 17) `backend/spring` |
 |---|---|---|
 | Hosting | Cloud Functions + Hosting CDN + Firestore (asia-south1) | any JVM host / container; PostgreSQL (or H2 for dev) |
-| Scheduled drafting (Claude) | yes, 01:30 IST daily, weekly 01:45 | yes, 01:30 IST (`BHAKTI_DRAFTING=true`), same prompts and schema |
-| Wikipedia Dinvishesh ingest | yes, 02:00 IST | yes, 02:00 IST (`BHAKTI_INGEST=true`) and on demand |
+| Scheduled drafting (Claude) | yes, 01:30 IST daily, weekly 01:45 | yes, 01:30 IST (`bhakti.content.drafting.enabled=true`), same prompts and schema |
+| Wikipedia Dinvishesh ingest | yes, 02:00 IST | yes, 02:00 IST (`bhakti.content.ingest.enabled=true`) and on demand |
 | Review tool | local CLI/web (`npm run review`), shared token | `/admin` web page: Status, Forecasts, Dinvishesh, Backup; per-reviewer tokens |
 | Server voice (Cloud TTS) | yes (`renderVoice`) | yes (render endpoint, file store) |
 | Backup/restore of review state | Firestore export | JSON export/restore in `/admin` |

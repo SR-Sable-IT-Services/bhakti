@@ -9,7 +9,7 @@ The code side is done; tick these off in order.
 - [ ] Decide the operator name and a support email.
 - [ ] Publish the privacy page. **On your VPS backend (the setup you chose):** set
       `BHAKTI_PRIVACY_OPERATOR`, `BHAKTI_PRIVACY_EMAIL`, `BHAKTI_PRIVACY_LOG_DAYS` (and optionally
-      `BHAKTI_PRIVACY_DATE`) in `bhakti.env`, restart, and open
+      `bhakti.privacy.date`) in `config/application.properties`, restart, and open
       `https://products.quantum-stack.com/privacy`. Until all three are set it answers 404, so a
       draft never goes out. Set `PRIVACY_POLICY_URL` in `app/config/*.json` only after it opens.
       (Firebase Hosting alternative: from `backend/firebase`, run

@@ -1,0 +1,34 @@
+# Copy to  config/application.properties  next to the jar (this folder when you use dev-run.sh), then chmod 600.
+# It holds the secrets and the settings you change per machine; Spring Boot loads it automatically and its values
+# win over the defaults packed inside the jar (see src/main/resources/application.properties for every setting).
+# `sudo ./setup-postgres.sh --properties config/application.properties` creates the file and the three database lines.
+
+# DEV profile: every date gets template text served as approved, so the app always has content.
+# Delete this line (or comment it out) for real users: then only forecasts you approve in /admin are served.
+spring.profiles.active=dev
+
+# PostgreSQL on this machine (localhost only), user and database "bhakti". Written by setup-postgres.sh.
+spring.datasource.url=jdbc:postgresql://localhost:5432/bhakti
+spring.datasource.username=bhakti
+spring.datasource.password=change-me
+
+# Admin/review tokens, "Name=token,Name=token", 12+ characters each (openssl rand -base64 24).
+bhakti.admin.reviewers=Asha=change-me-12345
+
+# Where the app listens (the built-in default is 127.0.0.1:8787, right behind Caddy). 0.0.0.0 only to test by IP.
+#server.address=0.0.0.0
+#server.port=8787
+
+# Claude writes the drafts instead of the built-in template text (type the key on the server, never in chat):
+#bhakti.content.provider=anthropic
+#bhakti.anthropic.api-key=
+# Nightly 01:30 IST drafting of the next 7 days and 2 weeks (runs only while the app is up):
+#bhakti.content.drafting.enabled=true
+
+# Privacy page at /privacy: published only when all three are set (404 until then).
+#bhakti.privacy.operator=Your Company or Name
+#bhakti.privacy.email=support@example.org
+#bhakti.privacy.log-days=30
+# Wikipedia Dinvishesh importer (the contact goes into the User-Agent):
+#bhakti.content.ingest.enabled=true
+#bhakti.wikimedia.contact=you@example.org

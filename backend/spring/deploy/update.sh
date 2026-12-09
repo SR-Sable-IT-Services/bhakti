@@ -11,11 +11,11 @@ set -euo pipefail
 
 new="${1:?usage: update.sh <new.jar>}"
 APP_DIR="${APP_DIR:-/opt/bhakti}"
-ENV_FILE="${ENV_FILE:-/etc/bhakti.env}"
+CONFIG_FILE="${CONFIG_FILE:-$APP_DIR/config/application.properties}"
 SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 HEALTH_WAIT="${HEALTH_WAIT:-90}"
 OWNER="${OWNER:-bhakti}"
-port="$(sed -n 's/^PORT=//p' "$ENV_FILE" | head -1)"; port="${port:-8787}"
+port="$(sed -n 's/^server\.port=//p' "$CONFIG_FILE" 2>/dev/null | tail -1)"; port="${port:-8787}"
 jar="$APP_DIR/bhakti.jar"
 
 [ -f "$new" ] || { echo "no such file: $new" >&2; exit 1; }

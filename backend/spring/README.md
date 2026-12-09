@@ -39,12 +39,12 @@ entry is invisible. Panchang is always computed.
 | Mode | How | Forecasts |
 |---|---|---|
 | Dev (default for `run-dev.sh`) | profile `dev` | template text generated on demand and auto-approved as `dev-auto` |
-| Review workflow | no profile, `REVIEW_TOKEN` set | nothing public until a reviewer approves |
+| Review workflow | no profile, `bhakti.admin.token` set | nothing public until a reviewer approves |
 
-- **Database:** H2 file `./data/bhakti` by default. For PostgreSQL set
-  `SPRING_DATASOURCE_URL=jdbc:postgresql://host/db`, `SPRING_DATASOURCE_USERNAME`,
-  `SPRING_DATASOURCE_PASSWORD`. Verified on PostgreSQL 16 (migration, drafting, review flow, packaged jar).
-- **Review page:** open `/admin`, enter the `REVIEW_TOKEN` (12+ characters; with no token the
+- **Database:** PostgreSQL on localhost (user and database `bhakti`) by default; H2 only for tests. To point elsewhere set
+  `spring.datasource.url=jdbc:postgresql://host/db`, `spring.datasource.username`,
+  `spring.datasource.password`. Verified on PostgreSQL 16 (migration, drafting, review flow, packaged jar).
+- **Review page:** open `/admin`, enter the `bhakti.admin.token` (12+ characters; with no token the
   review API answers 503 and stays off) and your name. Pick a day or a week (its Monday),
   *Draft this period*, then edit / approve / reject each rashi. Validation (banned phrases,
   length, script, lucky number) blocks approval until fixed; any edit returns the entry to draft.
@@ -59,7 +59,7 @@ entry is invisible. Panchang is always computed.
   to retry it. Provider calls happen outside database transactions.
 
 ## AI drafting and Wikipedia import (M17)
-- **AI provider:** `BHAKTI_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` (model `BHAKTI_MODEL`,
+- **AI provider:** `bhakti.content.provider=anthropic` with `bhakti.anthropic.api-key` (model `bhakti.anthropic.model`,
   default `claude-opus-5-5`) drafts through the Messages API with the same prompts, JSON schema
   and grounding facts as the Node service (`FactsBuilder` is golden-tested against
   `facts.mjs`; prompts are exported by `scripts/export-data.mjs`). Refusals, truncation and bad
@@ -70,7 +70,7 @@ entry is invisible. Panchang is always computed.
   one draft with your key and check the result before relying on it.
 - **Wikipedia importers:** `POST /admin/api/dinvishesh/import {monthDay:"MM-DD", source:"mr|en|both"}`
   adds PENDING items from Marathi Wikipedia (wikitext) and the English "On this day" feed
-  (CC BY-SA 4.0, attribution kept on each item). Needs `BHAKTI_CONTACT` (URL or email) for the
+  (CC BY-SA 4.0, attribution kept on each item). Needs `bhakti.wikimedia.contact` (URL or email) for the
   User-Agent; 429/`Retry-After` is honoured. `bhakti.content.ingest.enabled=true` imports the
   next 3 days at 02:00 IST. Parsers are golden-tested against the Node ones on the same fixtures.
   Approving an item now runs the Node `validateItem` checks (kind, year, length 220, script).
@@ -132,14 +132,14 @@ server (draft, approve, import, item approve, export, restore); not tested on ot
 
 ## Deploying (M18)
 - `GET /healthz` returns 200 `{"status":"ok"}` only while the database answers (503 otherwise).
-- `docker compose up --build` (in this folder, with `POSTGRES_PASSWORD` and `REVIEW_TOKEN` set)
+- `docker compose up --build` (in this folder, with `POSTGRES_PASSWORD` and `bhakti.admin.token` set)
   starts PostgreSQL plus the service in review mode with nightly drafting on. Optional:
-  `BHAKTI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `BHAKTI_CONTACT`, `BHAKTI_INGEST=true`.
+  `bhakti.content.provider=anthropic`, `bhakti.anthropic.api-key`, `bhakti.wikimedia.contact`, `bhakti.content.ingest.enabled=true`.
 - **The Dockerfile and compose file have not been built or run** (no Docker daemon in the
   authoring environment); CI builds the image and smoke-tests the jar on PostgreSQL.
-- **Reviewer accounts (M19):** set `REVIEWERS=Asha=<token>,Ravi=<token>` (tokens 12+ characters) so
+- **Reviewer accounts (M19):** set `bhakti.admin.reviewers=Asha=<token>,Ravi=<token>` (tokens 12+ characters) so
   each reviewer has a personal token; the history records the token's owner, ignoring any name in
-  the request. `REVIEW_TOKEN` still works as one shared token (the name then comes from the page).
+  the request. `bhakti.admin.token` still works as one shared token (the name then comes from the page).
   After 10 wrong tokens from one address the API answers 429 for 15 minutes (counted per client
   address in memory, per instance; behind a proxy that address is the proxy's, so also limit at
   the proxy). Tokens are bearer secrets: serve `/admin` over HTTPS only. No user database,

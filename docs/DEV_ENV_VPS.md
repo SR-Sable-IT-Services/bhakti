@@ -7,7 +7,7 @@ admin 401/200, draft, approve all worked); **not yet run on your VPS**.
 ## What dev mode does
 - `SPRING_PROFILES_ACTIVE=dev` turns on `bhakti.content.auto-approve-templates`: every date gets
   template text served as approved, so the app shows a forecast without any review.
-- The admin API (`/admin/api/**`) works as soon as `REVIEWERS` (or `REVIEW_TOKEN`) is set. Without
+- The admin API (`/admin/api/**`) works as soon as `bhakti.admin.reviewers` (or `bhakti.admin.token`) is set. Without
   a token it answers 503; with a wrong one, 401.
 - Panchang, calendar, festivals and Dinvishesh (19 curated items) need no configuration.
 - In production you leave the profile **off**; then only items you approve reach the app (see
@@ -17,14 +17,14 @@ admin 401/200, draft, approve all worked); **not yet run on your VPS**.
 ```bash
 # on the VPS, as a normal user, Java 17+ installed
 mkdir -p ~/bhakti && cd ~/bhakti
-# copy these files here: the jar, dev-run.sh, setup-postgres.sh, bhakti-dev.env.example
-cp bhakti-dev.env.example bhakti-dev.env && chmod 600 bhakti-dev.env
-nano bhakti-dev.env        # set REVIEWERS=YourName=<output of: openssl rand -base64 24>
+# copy these files here: the jar, dev-run.sh, setup-postgres.sh, config/application.properties.example
+cp config/application.properties.example config/application.properties && chmod 600 config/application.properties
+nano config/application.properties        # set bhakti.admin.reviewers=YourName=<output of: openssl rand -base64 24>
 chmod +x dev-run.sh setup-postgres.sh
-sudo ./setup-postgres.sh --env bhakti-dev.env   # PostgreSQL user+database "bhakti" on localhost, writes the 3 datasource lines
+sudo ./setup-postgres.sh --env config/application.properties   # PostgreSQL user+database "bhakti" on localhost, writes the 3 datasource lines
 ```
 Build the jar on your machine: `cd backend/spring && ./gradlew bootJar` → `build/libs/bhakti-backend-*.jar`,
-then `scp` it, `dev-run.sh`, `setup-postgres.sh` and `bhakti-dev.env.example` to the VPS.
+then `scp` it, `dev-run.sh`, `setup-postgres.sh` and `config/application.properties.example` to the VPS.
 `./gradlew bootJar` includes the admin UI (React) from `src/main/resources/static/admin` and fails if it is missing;
 to rebuild the UI from source in the same step (needs Node 22+): `./gradlew bootJar -PadminUi=build`.
 
@@ -56,21 +56,21 @@ curl -H "$T" -H 'content-type: application/json' -X POST \
 ```
 The review app at `$B/admin` (also `/admin/`) does the same with buttons: sign in with your token, then use Dashboard and Review (keys J/K/A/R). Dinvishesh, voice, backup/restore and the activity history are in the same app (tabs at the top).
 
-## Optional switches (edit `bhakti-dev.env`, then `restart`)
+## Optional switches (edit `config/application.properties`, then `restart`)
 | Setting | Effect |
 |---|---|
-| `BHAKTI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY=...` | Claude writes the drafts (type the key into the file on the server, never in chat) |
-| `BHAKTI_DRAFTING=true` | Nightly 01:30 IST job drafts the next 7 days and 2 weeks |
-| `BHAKTI_INGEST=true` + `BHAKTI_CONTACT=you@example.org` | Nightly Wikipedia Dinvishesh candidates (pending until approved) |
-| `SPRING_DATASOURCE_URL=jdbc:h2:file:./data/bhakti;MODE=PostgreSQL` | H2 file instead of PostgreSQL (quick tests only) |
+| `bhakti.content.provider=anthropic` + `bhakti.anthropic.api-key=...` | Claude writes the drafts (type the key into the file on the server, never in chat) |
+| `bhakti.content.drafting.enabled=true` | Nightly 01:30 IST job drafts the next 7 days and 2 weeks |
+| `bhakti.content.ingest.enabled=true` + `bhakti.wikimedia.contact=you@example.org` | Nightly Wikipedia Dinvishesh candidates (pending until approved) |
+| `spring.datasource.url=jdbc:h2:file:./data/bhakti;MODE=PostgreSQL` | H2 file instead of PostgreSQL (quick tests only) |
 
 Note: the nightly jobs run inside the process, so they only run while the jar is up. After a VPS
 reboot, `nohup` does not restart it; run `./dev-run.sh start` again (or later use `bhakti.service`).
 
 ## Database: PostgreSQL on the same VPS
 `setup-postgres.sh` (run with `sudo`) installs PostgreSQL if it is missing, creates the user **bhakti** and the
-database **bhakti**, checks the password login over `localhost`, and writes `SPRING_DATASOURCE_URL`,
-`SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` into `bhakti-dev.env` (a `.bak` copy is kept).
+database **bhakti**, checks the password login over `localhost`, and writes `spring.datasource.url`,
+`spring.datasource.username` and `spring.datasource.password` into `config/application.properties` (a `.bak` copy is kept).
 It never drops anything, so it is safe to run again; it warns if PostgreSQL listens on more than localhost.
 The tables are created by the app itself on first start (Flyway). Then `./dev-run.sh restart`.
 

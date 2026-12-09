@@ -7,7 +7,7 @@ Requires=postgresql.service
 [Service]
 User=bhakti
 Group=bhakti
-EnvironmentFile=/etc/bhakti.env
+# Settings and secrets: /opt/bhakti/config/application.properties (Spring loads it from the working directory)
 WorkingDirectory=/opt/bhakti
 ExecStart=/usr/bin/java -Xmx768m -jar /opt/bhakti/bhakti.jar
 Restart=on-failure
