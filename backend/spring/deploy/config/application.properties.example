@@ -5,7 +5,9 @@
 
 # DEV profile: every date gets template text served as approved, so the app always has content.
 # Delete this line (or comment it out) for real users: then only forecasts you approve in /admin are served.
-spring.profiles.active=dev
+spring.profiles.active=dev,seed
+# 'seed' = PUBLIC test logins at /admin (Admin=admin-seed-2026-test, Reviewer=reviewer-seed-2026-test).
+# Testing only: remove ',seed' and set real tokens below before real users.
 
 # PostgreSQL on this machine (localhost only), user and database "bhakti". Written by setup-postgres.sh.
 spring.datasource.url=jdbc:postgresql://localhost:5432/bhakti
