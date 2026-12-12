@@ -10,7 +10,10 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:seed;MODE=PostgreSQL;DB_CLOSE_DELAY=-1")
+@SpringBootTest(properties = {
+    "spring.datasource.url=jdbc:h2:mem:seed;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
+    "bhakti.admin.reviewers=Asha=change-me-12345",
+})
 @AutoConfigureMockMvc
 @ActiveProfiles("seed")
 class SeedProfileTest {
@@ -26,6 +29,7 @@ class SeedProfileTest {
     void seededLoginsWork() throws Exception {
         assertEquals(200, status("admin-seed-2026-test"));
         assertEquals(200, status("reviewer-seed-2026-test"));
+        assertEquals(200, status("change-me-12345")); // configured logins keep working
         assertEquals(401, status("not-the-seed-token"));
     }
 }

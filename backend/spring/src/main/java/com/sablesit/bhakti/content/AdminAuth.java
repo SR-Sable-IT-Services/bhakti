@@ -37,9 +37,18 @@ public class AdminAuth implements WebMvcConfigurer {
     private final Map<String, long[]> failures = new ConcurrentHashMap<>(); // ip -> {count, windowStart}
     private Clock clock = Clock.systemUTC();
 
+    /** Public test logins, added on top of whatever is configured while profile "seed" is active. */
+    static final String SEED = "Admin=admin-seed-2026-test,Reviewer=reviewer-seed-2026-test";
+
     @Autowired
     public AdminAuth(@Value("${bhakti.admin.token:}") String token,
-                     @Value("${bhakti.admin.reviewers:}") String reviewers) {
+                     @Value("${bhakti.admin.reviewers:}") String reviewers,
+                     org.springframework.core.env.Environment env) {
+        this(token, env.acceptsProfiles(org.springframework.core.env.Profiles.of("seed"))
+            ? (reviewers == null || reviewers.isBlank() ? SEED : reviewers + "," + SEED) : reviewers);
+    }
+
+    public AdminAuth(String token, String reviewers) {
         this.shared = token == null ? "" : token;
         for (String pair : (reviewers == null ? "" : reviewers).split(",")) {
             if (pair.isBlank()) continue;
